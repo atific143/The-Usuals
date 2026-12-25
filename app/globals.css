@@ -132,3 +132,25 @@ body{background:#fff5dc;color:#25203b}
     transform: translateX(28px) scale(1.1);
   }
 }
+
+
+/* Mobile priority: put the name finder immediately after the hero, before the long-form story */
+@media (max-width:760px) {
+  main { display:flex; flex-direction:column; }
+  main > .announcement { order:0; flex:0 0 auto; }
+  main > .nav { order:1; flex:0 0 auto; }
+  main > .hero { order:2; flex:0 0 auto; }
+  main > .people-section { order:3; flex:0 0 auto; }
+  main > .ticker { order:4; flex:0 0 auto; }
+  main > .intro-section { order:5; flex:0 0 auto; }
+  main > .quote-section { order:6; flex:0 0 auto; }
+  main > .footer { order:7; flex:0 0 auto; }
+  .hero { padding-top:34px; padding-bottom:20px; gap:8px; }
+  .hero-art { height:260px; margin-top:0; }
+  .photo-stack { transform:scale(.68) rotate(3deg); }
+  .scribble-note { top:18px; right:6px; }
+  .sunburst { top:0; left:8px; }
+  .floating-star { bottom:8px; left:8px; }
+  .people-section { padding-top:46px; padding-bottom:54px; }
+  .find-box { margin-top:24px; }
+}
