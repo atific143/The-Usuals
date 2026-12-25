@@ -69,7 +69,7 @@ export default function FriendJourney() {
           <path d="M -20 310 C 100 80 230 110 350 170 S 560 370 680 270 S 840 90 980 190 S 1190 360 1300 170 S 1470 80 1620 240" />
         </svg>
         <div className="hero-station-label hero-station-one"><span className="hero-station-dot"/>STRANGERS</div>
-        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:`${Math.min(28+index*23,76)}%`,top:index%2===0?"68%":"17%"}}>
+        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:`${Math.min(55+index*20,88)}%`,top:index%2===0?"68%":"22%"}}>
           <span className="hero-station-dot"/>
           {station.logo_url&&<img src={station.logo_url} alt=""/>}
           {station.name}
