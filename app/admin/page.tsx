@@ -131,7 +131,17 @@ export default function Backstage() {
       setAuthLoading(false);
     };
     check();
-    const {data:{subscription}}=db.auth.onAuthStateChange(()=>{check();});
+    const {data:{subscription}}=db.auth.onAuthStateChange((_event,session)=>{
+      // Defer the profile lookup so it doesn't run inside Supabase's auth event lock.
+      setTimeout(async()=>{
+        if(!alive)return;
+        const current=session?.user||null;
+        setUser(current);
+        if(!current){setIsAdmin(false);return;}
+        const {data}=await db.from("app_admins").select("user_id").eq("user_id",current.id).maybeSingle();
+        if(alive)setIsAdmin(!!data);
+      },0);
+    });
     return ()=>{alive=false;subscription.unsubscribe();};
   },[db]);
 
@@ -201,6 +211,9 @@ export default function Backstage() {
     setBusy(true);setError("");setNotice("");
     try{
       const payload:Row={...form};
+      delete payload.id;
+      delete payload.created_at;
+      delete payload.updated_at;
       const friendId=payload.friend_id||null;
       delete payload.friend_id;
       if(active.key==="memories"||active.key==="chaos") payload.image_urls=String(payload.image_urls||"").split("\n").map((x:string)=>x.trim()).filter(Boolean);
