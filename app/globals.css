@@ -549,32 +549,30 @@ body{background:#fff5dc;color:#25203b}
 }
 
 
-/* The friendship route belongs inside the yellow profile cover */
-.journey-hero{min-height:0;padding:54px 24px 58px}
-.journey-hero-inner{width:min(100%,1040px)}
-.hero-route-heading{margin:42px auto 0;max-width:760px;text-align:left}
-.hero-route-heading .journey-label{color:#806b39}
-.hero-route-heading h2{font:900 clamp(30px,5vw,48px)/1.05 'DM Sans',sans-serif;letter-spacing:-1.8px;color:#5938a8;margin:12px 0}
-.hero-route-heading h2 em{color:#e87952;font-style:italic}
-.hero-route-heading>p{font-size:12px;color:#806f48;margin:0}
-.hero-railway-route{margin:28px auto 0;max-width:900px}
-.journey-hero .railway-line{box-shadow:0 0 0 3px #ffdf48}
-.journey-hero .railway-card{background:#fffefa}
-.journey-hero .railway-origin .railway-card{background:#e8f4ec}
-.journey-hero .railway-finish{background:#b9e8dc}
-.journey-hero .journey-scroll{margin-top:32px;color:#806b39}
+
+/* Friendship route as artwork behind the existing cover — never adds height */
+.journey-hero{min-height:540px;padding:60px 20px;position:relative;isolation:isolate}
+.journey-hero-inner{position:relative;z-index:2}
+.hero-railway-background{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.26;overflow:hidden}
+.hero-railway-track{position:absolute;inset:8% 0 8%;max-width:1100px;margin:auto}
+.hero-railway-track:before{content:"";position:absolute;left:50%;top:4%;bottom:4%;width:7px;transform:translateX(-50%);border-radius:8px;background:repeating-linear-gradient(to bottom,#e87952 0 34px,#f4d65b 34px 68px,#b8dfd4 68px 102px,#5a3ba4 102px 136px)}
+.hero-track-stop{position:absolute;display:flex;align-items:center;justify-content:center;width:min(34%,300px);min-height:92px;padding:18px 22px;border:2px solid #342a42;border-radius:15px;background:#f9fff9;color:#352b42;box-shadow:7px 8px 0 #a88be0;font:600 17px 'Playfair Display',serif;letter-spacing:.3px}
+.hero-track-stop:after{content:"";position:absolute;width:24px;height:24px;border:4px solid #fff;border-radius:50%;background:#e87952;box-shadow:0 0 0 2px #5a3ba4}
+.hero-track-stop.stop-one{top:4%;left:4%}
+.hero-track-stop.stop-one:after,.hero-track-stop.stop-three:after{right:-42px}
+.hero-track-stop.stop-two{top:38%;right:4%;background:#e7f4eb}
+.hero-track-stop.stop-two:after{left:-42px}
+.hero-track-stop.stop-three{top:72%;left:4%;background:#fffaf0}
+.journey-hero .journey-scroll{position:relative;z-index:2}
 @media(max-width:700px){
- .journey-hero{padding:42px 18px 45px}
- .journey-avatar{margin-top:22px}
- .hero-route-heading{margin-top:32px;text-align:left}
- .hero-route-heading h2{font-size:32px}
- .hero-railway-route{margin-top:24px;padding-left:5px}
- .journey-hero .railway-line{left:22px;width:6px;box-shadow:none}
- .journey-hero .railway-station,.journey-hero .railway-station:nth-of-type(even){width:100%;margin:0;padding:0 0 0 57px;min-height:118px;justify-content:flex-start}
- .journey-hero .railway-marker,.journey-hero .railway-station:nth-of-type(even) .railway-marker{left:5px;right:auto;width:34px;height:34px}
- .journey-hero .railway-card,.journey-hero .railway-station:nth-of-type(even) .railway-card{width:100%;padding:15px;text-align:left;box-shadow:5px 6px 0 #c9b4f4}
- .journey-hero .railway-logo,.journey-hero .railway-station:nth-of-type(even) .railway-logo{justify-content:flex-start}
- .journey-hero .railway-card h3{font-size:20px}
- .journey-hero .railway-finish{margin-left:0;justify-self:start}
- .journey-hero .journey-scroll{margin-top:24px}
+ .journey-hero{min-height:540px;padding:42px 18px}
+ .hero-railway-track{inset:5% 0}
+ .hero-railway-track:before{left:50%;width:5px}
+ .hero-track-stop{width:42%;min-height:55px;padding:9px 7px;font-size:11px;border-width:1.5px;box-shadow:4px 5px 0 #a88be0}
+ .hero-track-stop:after{width:14px;height:14px;border-width:2px}
+ .hero-track-stop.stop-one{left:1%;top:5%}
+ .hero-track-stop.stop-one:after,.hero-track-stop.stop-three:after{right:-26px}
+ .hero-track-stop.stop-two{right:1%;top:42%}
+ .hero-track-stop.stop-two:after{left:-26px}
+ .hero-track-stop.stop-three{left:1%;top:78%}
 }
