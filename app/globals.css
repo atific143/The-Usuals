@@ -156,12 +156,11 @@ body{background:#fff5dc;color:#25203b}
 }
 
 
-/* Slightly stronger creator credit beside the logo */
+ 
+/* Keep the creator credit light and understated */
 .wordmark small {
-  font-weight: 700;
-  color: #655b50;
+  font-weight: 400;
 }
 .footer-top .wordmark small {
-  color: #e2d4c1;
-  font-weight: 700;
+  font-weight: 400;
 }
