@@ -23,16 +23,6 @@ const sections: Section[] = [
     {key:"is_featured",label:"Featured on the site",type:"boolean"},
     {key:"is_published",label:"Publish this person's page",type:"boolean"}
   ]},
-  { key:"stations",label:"Journey Stations",icon:FolderOpen,table:"friend_stations",description:"The railway stops along each person's story.",fields:[
-    {key:"friend_id",label:"Which person's route?",type:"select"},
-    {key:"name",label:"Station name",hint:"Example: Strangers, Ideal School, Hazera Taju College."},
-    {key:"station_type",label:"Station kind",type:"select",options:[{value:"beginning",label:"Beginning"},{value:"school",label:"School"},{value:"college",label:"College"},{value:"university",label:"University"},{value:"place",label:"Place / chapter"},{value:"milestone",label:"Milestone"}]},
-    {key:"description",label:"A little memory about this stop",type:"textarea"},
-    {key:"logo_url",label:"School / college logo",type:"file"},
-    {key:"happened_at",label:"Date (optional)",type:"date"},
-    {key:"sort_order",label:"Station order",type:"number",hint:"1, 2, 3... controls the railway order."},
-    {key:"is_published",label:"Show this station on their route",type:"boolean"}
-  ]},
   { key:"stories",label:"Stories",icon:FileHeart,table:"stories",description:"The chapters and incidents along a friendship trail.",fields:[
     {key:"title",label:"Story title"},{key:"body",label:"Tell the story",type:"textarea"},
     {key:"happened_at",label:"When did it happen?",type:"date"},
@@ -47,17 +37,9 @@ const sections: Section[] = [
     {key:"name",label:"Group name"},{key:"slug",label:"Group link (slug)"},
     {key:"description",label:"What's this group?",type:"textarea"},
     {key:"inside_jokes",label:"Inside jokes / group lore",type:"textarea"},
-    {key:"friend_id",label:"Add a person to this group",type:"select"},
     {key:"cover_url",label:"Cover photo",type:"file"},
     {key:"group_photo_url",label:"Group photo",type:"file"},
     {key:"is_published",label:"Publish this group",type:"boolean"}
-  ]},
-  { key:"institutions",label:"Places & schools",icon:FolderOpen,table:"institutions",description:"Where you crossed paths.",fields:[
-    {key:"name",label:"School / place name"},{key:"location",label:"Location"},
-    {key:"description",label:"A little context",type:"textarea"},
-    {key:"friend_id",label:"Connect to a person",type:"select"},
-    {key:"note",label:"Their connection to this place",type:"textarea"},
-    {key:"from_year",label:"From year",type:"number"},{key:"to_year",label:"To year",type:"number"}
   ]},
   { key:"letters",label:"Open when notes",icon:FileHeart,table:"open_when_messages",description:"Little notes for the days they need them.",fields:[
     {key:"title",label:"Open when..."},{key:"message",label:"Write your note",type:"textarea"},
@@ -91,6 +73,10 @@ export default function Backstage() {
   const [friends,setFriends] = useState<Row[]>([]);
   const [groups,setGroups] = useState<Row[]>([]);
   const [institutions,setInstitutions] = useState<Row[]>([]);
+  const [personStations,setPersonStations] = useState<Row[]>([]);
+  const [stationDraft,setStationDraft] = useState<Row>({name:"",station_type:"school",description:"",logo_url:"",sort_order:1,is_published:true});
+  const [stationEditing,setStationEditing] = useState<string|null>(null);
+  const [groupPeople,setGroupPeople] = useState<string[]>([]);
   const [editing,setEditing] = useState<string|null>(null);
   const [form,setForm] = useState<Row>({});
   const [search,setSearch] = useState("");
@@ -191,7 +177,7 @@ export default function Backstage() {
     setUploading(null);
   }
 
-  function startNew(){setEditing(null);setForm(blank(active));setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");}
+  function startNew(){setEditing(null);setForm(blank(active));setPersonStations([]);setStationDraft({name:"",station_type:"school",description:"",logo_url:"",sort_order:1,is_published:true});setStationEditing(null);setGroupPeople([]);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");}
 
   async function loadPeoplePhotos(friendId:string){
     if(!db)return;
@@ -224,13 +210,13 @@ export default function Backstage() {
       db?.from(relTable).select("friend_id").eq(fk,row.id).maybeSingle().then(({data})=>setForm((v:Row)=>({...v,friend_id:data?.friend_id||""})));
     }
     if(active.key==="groups"){
-      db?.from("friend_group_members").select("friend_id").eq("group_id",row.id).maybeSingle().then(({data})=>setForm((v:Row)=>({...v,friend_id:data?.friend_id||""})));
+      db?.from("friend_group_members").select("friend_id").eq("group_id",row.id).then(({data})=>setGroupPeople((data||[]).map((x:Row)=>x.friend_id)));
     }
-    if(active.key==="institutions"){
-      db?.from("friend_institutions").select("friend_id,note,from_year,to_year").eq("institution_id",row.id).maybeSingle().then(({data})=>setForm((v:Row)=>({...v,...data})));
+    if(active.key==="friends"){
+      db?.from("friend_stations").select("*").eq("friend_id",row.id).order("sort_order").then(({data,error})=>{if(error)setError(error.message);setPersonStations(data||[]);});
     }
     if(active.key==="memories"||active.key==="chaos") next.image_urls=(row.image_urls||[]).join("\n");
-    setEditing(row.id);setForm(next);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");
+    setEditing(row.id);setForm(next);setStationDraft({name:"",station_type:"school",description:"",logo_url:"",sort_order:1,is_published:true});setStationEditing(null);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");
     if(active.key==="friends")loadPeoplePhotos(row.id);
     window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -243,12 +229,10 @@ export default function Backstage() {
       delete payload.id;
       delete payload.created_at;
       delete payload.updated_at;
-      const friendId=payload.friend_id||null;
-      if(active.key!=="stations")delete payload.friend_id;
+      delete payload.friend_id;
       if(active.key==="memories"||active.key==="chaos") payload.image_urls=String(payload.image_urls||"").split("\n").map((x:string)=>x.trim()).filter(Boolean);
       if(active.key==="friends"&&!payload.slug)payload.slug=slugify(payload.name||"");
       if(active.key==="groups"&&!payload.slug)payload.slug=slugify(payload.name||"");
-      if(active.key==="institutions"){delete payload.note;delete payload.from_year;delete payload.to_year;}
       Object.keys(payload).forEach(k=>{if(payload[k]==="")payload[k]=null;});
       let saved:Row;
       if(editing){
@@ -280,14 +264,7 @@ export default function Backstage() {
       }
       if(active.key==="groups"){
         const {error:deleteError}=await db.from("friend_group_members").delete().eq("group_id",saved.id);if(deleteError)throw deleteError;
-        if(friendId){const {error}=await db.from("friend_group_members").insert({group_id:saved.id,friend_id:friendId});if(error)throw error;}
-      }
-      if(active.key==="institutions"){
-        const {error:deleteError}=await db.from("friend_institutions").delete().eq("institution_id",saved.id);if(deleteError)throw deleteError;
-        if(friendId){
-          const {error}=await db.from("friend_institutions").insert({institution_id:saved.id,friend_id:friendId,note:form.note||null,from_year:form.from_year?Number(form.from_year):null,to_year:form.to_year?Number(form.to_year):null});
-          if(error)throw error;
-        }
+        if(groupPeople.length){const {error}=await db.from("friend_group_members").insert(groupPeople.map(friend_id=>({group_id:saved.id,friend_id})));if(error)throw error;}
       }
       setNotice(editing?"Changes saved.":"Added to the archive.");
       setEditing(null);setForm(blank(active));setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");await refresh();
@@ -303,7 +280,6 @@ export default function Backstage() {
       if(active.key==="stories")await db.from("story_friends").delete().eq("story_id",id);
       if(active.key==="memories")await db.from("memory_friends").delete().eq("memory_id",id);
       if(active.key==="groups")await db.from("friend_group_members").delete().eq("group_id",id);
-      if(active.key==="institutions")await db.from("friend_institutions").delete().eq("institution_id",id);
       const {error}=await db.from(active.table).delete().eq("id",id);if(error)throw error;
       setNotice("Entry deleted.");await refresh();
     }catch(e:any){setError(e.message||"Could not delete this entry.");}
