@@ -70,6 +70,33 @@ export default function FriendJourney() {
         <p className="journey-pretitle">THIS ONE'S FOR</p>
         <h1>{friend.name}<span>.</span></h1>
         {friend.short_intro&&<p className="journey-intro">{friend.short_intro}</p>}
+        <div className="hero-route-heading">
+          <div className="journey-label">02 / THE ROUTE WE TOOK</div>
+          <h2>Every friendship<br/>has its <em>own trail.</em></h2>
+          <p>A few places, moments and memories that make up our chapter.</p>
+        </div>
+        <div className="railway-route hero-railway-route">
+          <div className="railway-line"><span/><span/><span/><span/><span/><span/></div>
+          <article className="railway-station railway-origin">
+            <div className="railway-marker">01</div>
+            <div className="railway-card">
+              <div className="railway-kind">THE BEGINNING</div>
+              <h3>Strangers</h3>
+              <p>Before we knew each other, we were just two people yet to meet.</p>
+            </div>
+          </article>
+          {stations.map((station:any,index:number)=><article className="railway-station" key={station.id}>
+            <div className="railway-marker">{String(index+2).padStart(2,"0")}</div>
+            <div className="railway-card">
+              <div className="railway-kind">{String(station.station_type||"place").replace(/_/g," ").toUpperCase()}</div>
+              {station.logo_url&&<div className="railway-logo"><img src={station.logo_url} alt={station.name+" logo"}/></div>}
+              <h3>{station.name}</h3>
+              {station.happened_at&&<time>{String(station.happened_at).slice(0,10)}</time>}
+              {station.description&&<p>{station.description}</p>}
+            </div>
+          </article>)}
+          <div className="railway-finish"><Mountain size={24}/><span>THE STORY CONTINUES</span></div>
+        </div>
         <div className="journey-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
       </div>
       <div className="hero-orbit orbit-a"/><div className="hero-orbit orbit-b"/>
@@ -80,33 +107,9 @@ export default function FriendJourney() {
       <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>in my story.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atifur Rahman</span></div>
     </section>
 
-    <section className="journey-track-section">
-      <div className="journey-label">02 / THE ROUTE WE TOOK</div>
-      <h2>Every friendship<br/>has its <em>own trail.</em></h2>
-      <p className="track-lede">A few places, moments and memories that make up our chapter.</p>
-      <div className="railway-route">
-        <div className="railway-line"><span/><span/><span/><span/><span/><span/></div>
-        <article className="railway-station railway-origin">
-          <div className="railway-marker">01</div>
-          <div className="railway-card">
-            <div className="railway-kind">THE BEGINNING</div>
-            <h3>Strangers</h3>
-            <p>Before we knew each other, we were just two people yet to meet.</p>
-          </div>
-        </article>
-        {stations.map((station:any,index:number)=><article className="railway-station" key={station.id}>
-          <div className="railway-marker">{String(index+2).padStart(2,"0")}</div>
-          <div className="railway-card">
-            <div className="railway-kind">{String(station.station_type||"place").replace(/_/g," ").toUpperCase()}</div>
-            {station.logo_url&&<div className="railway-logo"><img src={station.logo_url} alt={station.name+" logo"}/></div>}
-            <h3>{station.name}</h3>
-            {station.happened_at&&<time>{String(station.happened_at).slice(0,10)}</time>}
-            {station.description&&<p>{station.description}</p>}
-          </div>
-        </article>)}
-        <div className="railway-finish"><Mountain size={24}/><span>THE STORY CONTINUES</span></div>
-      </div>
-      {moments.length>0&&<div className="route-moments">
+    {moments.length>0&&<section className="journey-track-section">
+      <div className="route-moments">
+        <div className="journey-label">03 / MOMENTS ALONG THE WAY</div>
         <div className="journey-label">MOMENTS ALONG THE WAY</div>
         {moments.map((item:any,index:number)=><article className={"trail-stop stop-"+(index%2===0?"left":"right")} key={item.kind+index}>
           <div className="trail-dot"><span>{String(index+1).padStart(2,"0")}</span></div>
@@ -117,8 +120,8 @@ export default function FriendJourney() {
             {item.images?.length>0&&<div className="trail-gallery">{item.images.map((src:string,i:number)=><img src={src} alt={item.title+" "+(i+1)} key={src+i}/>)}</div>}
           </div>
         </article>)}
-      </div>}
-    </section>
+      </div>
+    </section>}
 
     <section className="journey-extra photos-of-us-section">
       <div className="journey-label">03 / THE CAMERA ROLL</div>
