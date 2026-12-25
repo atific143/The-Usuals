@@ -680,3 +680,18 @@ body{background:#fff5dc;color:#25203b}
 @media(max-width:760px){
  .hero-station-one{left:48%!important;top:44%!important}
 }
+
+
+/* Final cover palette and railway treatment from Atif's latest reference */
+.journey-hero{background:#f8f3e7!important}
+.hero-railway-background{opacity:1!important}
+.hero-railway-svg path{stroke:url(#routeGradient)!important;stroke-width:13!important;opacity:.82!important;fill:none!important;filter:drop-shadow(0 2px 0 #ffffff70)!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.hero-station-one{left:47%!important;top:39%!important}
+.hero-station-label{background:#fffaf0!important;border:2px solid #b7a16e!important;color:#55472f!important;box-shadow:3px 4px 0 #d5c49b!important;opacity:1!important;z-index:2!important;font-size:12px!important;font-weight:800!important;border-radius:13px!important}
+.journey-hero-inner{z-index:3!important}
+@media(max-width:760px){
+ .journey-hero{background:#f8f3e7!important}
+ .hero-railway-svg path{stroke-width:8!important;opacity:.68!important}
+ .hero-station-one{left:48%!important;top:44%!important}
+ .hero-station-label{font-size:9px!important;padding:6px 8px!important}
+}
