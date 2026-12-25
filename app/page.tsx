@@ -21,8 +21,8 @@ export default function Home() {
     <section className="hero wrap">
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-dot"/> a little corner made by Atifur Rahman</div>
-        <h1>Ordinary days.<br/><em>Unusual</em> people<span className="period">.</span></h1>
-        <p className="hero-lede">I made this little corner for the people who found a way into my life — the ones around today, the ones from another chapter, and everyone who left a little something behind.</p>
+        <h1>Ordinary days.<br/><em>Extraordinary</em> people<span className="period">.</span></h1>
+        <p className="hero-lede">A little corner for the extraordinary people who became The Usuals in Atifur’s life — the ones around today, the ones from another chapter, and everyone who left a little something behind.</p>
         <div className="hero-actions"><a className="button-dark" href="#people">Find your name <ArrowUpRight size={17}/></a><span className="hand-note">come find your little corner <span>♡</span></span></div>
         <div className="hero-foot"><span>COLLECTED WITH LOVE, NOT IN ORDER</span><span>ATIFUR'S LITTLE ARCHIVE · 2026</span></div>
       </div>
