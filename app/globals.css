@@ -230,3 +230,47 @@ body{background:#fff5dc;color:#25203b}
   .hero-station-dot{width:11px!important;height:11px!important;flex-basis:11px!important}
   .hero-station-label img{width:20px!important;height:20px!important}
 }
+
+
+/* Keep every original photo fully visible in the Little Moments trail */
+.trail-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  background:#f6f2e9!important;
+}
+.trail-gallery{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
+  align-items:start!important;
+  gap:12px!important;
+}
+.trail-gallery img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:520px!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  background:#f6f2e9!important;
+  border-radius:8px!important;
+}
+/* School and college stops can carry their uploaded crests/logos */
+.hero-station-label img{
+  display:block!important;
+  width:38px!important;
+  height:38px!important;
+  flex:0 0 38px!important;
+  object-fit:contain!important;
+  padding:4px!important;
+  border:1px solid #d7c9a6!important;
+  border-radius:7px!important;
+  background:#fffdf7!important;
+}
+@media(max-width:760px){
+ .trail-gallery{grid-template-columns:1fr!important}
+ .trail-gallery img{max-height:none!important}
+ .hero-station-label img{width:30px!important;height:30px!important;flex-basis:30px!important}
+}
