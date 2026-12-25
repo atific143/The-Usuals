@@ -34,15 +34,6 @@ const sections: Section[] = [
     {key:"cover_url",label:"Story photo",type:"file"},
     {key:"is_published",label:"Show on their page",type:"boolean"}
   ]},
-  { key:"memories",label:"Photos of Us",icon:Camera,table:"memories",description:"Upload photos for a specific friend. They will appear in that person’s Photos of Us gallery and along the friendship trail.",fields:[
-    {key:"title",label:"Memory title"},{key:"caption",label:"Caption / context",type:"textarea"},
-    {key:"memory_date",label:"When was this?",type:"date"},
-    {key:"category",label:"Category",type:"select",options:[{value:"memory",label:"Memory"},{value:"funny",label:"Funny"},{value:"school",label:"School"},{value:"trip",label:"Trip"},{value:"celebration",label:"Celebration"}]},
-    {key:"friend_id",label:"Whose Photos of Us?",type:"select",hint:"Choose the friend whose personal page should show these photos. Each upload is kept on that friend’s page only."},
-    {key:"group_id",label:"Related group (optional)",type:"select"},
-    {key:"image_urls",label:"Upload photos together",type:"images",hint:"Choose multiple photos at once. Add a title and caption, then save to place them in the selected friend’s gallery."},
-    {key:"is_published",label:"Show on their page",type:"boolean"}
-  ]},
   { key:"groups",label:"Friend groups",icon:FolderOpen,table:"friend_groups",description:"The little gangs, group chats and shared chaos.",fields:[
     {key:"name",label:"Group name"},{key:"slug",label:"Group link (slug)"},
     {key:"description",label:"What's this group?",type:"textarea"},
@@ -98,6 +89,10 @@ export default function Backstage() {
   const [notice,setNotice] = useState("");
   const [error,setError] = useState("");
   const [uploading,setUploading] = useState<string|null>(null);
+  const [peoplePhotos,setPeoplePhotos] = useState<string[]>([]);
+  const [existingPeoplePhotos,setExistingPeoplePhotos] = useState<string[]>([]);
+  const [peoplePhotoTitle,setPeoplePhotoTitle] = useState("");
+  const [peoplePhotoCaption,setPeoplePhotoCaption] = useState("");
 
   const active = sections.find(s=>s.key===sectionKey) || sections[0];
   const refresh = useCallback(async () => {
@@ -187,7 +182,31 @@ export default function Backstage() {
     setUploading(null);
   }
 
-  function startNew(){setEditing(null);setForm(blank(active));setNotice("");setError("");}
+  function startNew(){setEditing(null);setForm(blank(active));setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");}
+
+  async function loadPeoplePhotos(friendId:string){
+    if(!db)return;
+    setExistingPeoplePhotos([]);
+    const {data:links,error:linkError}=await db.from("memory_friends").select("memory_id").eq("friend_id",friendId);
+    if(linkError){setError(linkError.message);return;}
+    const ids=(links||[]).map((x:Row)=>x.memory_id);
+    if(!ids.length)return;
+    const {data,error:memoryError}=await db.from("memories").select("image_urls").in("id",ids);
+    if(memoryError){setError(memoryError.message);return;}
+    setExistingPeoplePhotos((data||[]).flatMap((m:Row)=>Array.isArray(m.image_urls)?m.image_urls:[]));
+  }
+
+  async function handlePeoplePhotos(files:FileList|null){
+    if(!files?.length)return;
+    setUploading("people-photos");setError("");setNotice("");
+    try{
+      const urls:string[]=[];
+      for(const file of Array.from(files))urls.push(await uploadOne(file,"memories"));
+      setPeoplePhotos(v=>[...v,...urls]);
+      setNotice("Photos uploaded. Save the person’s profile to add them to their gallery.");
+    }catch(e:any){setError(e.message||"Photo upload failed.");}
+    setUploading(null);
+  }
   function startEdit(row:Row){
     const next:Row={...blank(active),...row};
     if(active.key==="stories"||active.key==="memories"){
@@ -202,7 +221,8 @@ export default function Backstage() {
       db?.from("friend_institutions").select("friend_id,note,from_year,to_year").eq("institution_id",row.id).maybeSingle().then(({data})=>setForm((v:Row)=>({...v,...data})));
     }
     if(active.key==="memories"||active.key==="chaos") next.image_urls=(row.image_urls||[]).join("\n");
-    setEditing(row.id);setForm(next);setNotice("");setError("");
+    setEditing(row.id);setForm(next);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");
+    if(active.key==="friends")loadPeoplePhotos(row.id);
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
@@ -229,6 +249,18 @@ export default function Backstage() {
         const {data,error}=await db.from(active.table).insert(payload).select().single();
         if(error)throw error;saved=data;
       }
+      if(active.key==="friends"&&peoplePhotos.length){
+        const {data:memory,error:memoryError}=await db.from("memories").insert({
+          title:peoplePhotoTitle.trim()||"Photos of Us",
+          caption:peoplePhotoCaption.trim()||null,
+          category:"memory",
+          image_urls:peoplePhotos,
+          is_published:true
+        }).select().single();
+        if(memoryError)throw memoryError;
+        const {error:relationError}=await db.from("memory_friends").insert({memory_id:memory.id,friend_id:saved.id});
+        if(relationError)throw relationError;
+      }
       if(active.key==="stories"){
         const {error:deleteError}=await db.from("story_friends").delete().eq("story_id",saved.id);if(deleteError)throw deleteError;
         if(friendId){const {error}=await db.from("story_friends").insert({story_id:saved.id,friend_id:friendId});if(error)throw error;}
@@ -249,7 +281,7 @@ export default function Backstage() {
         }
       }
       setNotice(editing?"Changes saved.":"Added to the archive.");
-      setEditing(null);setForm(blank(active));await refresh();
+      setEditing(null);setForm(blank(active));setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");await refresh();
     }catch(e:any){setError(e.message||"Could not save this entry.");}
     setBusy(false);
   }
@@ -295,6 +327,15 @@ export default function Backstage() {
                 {field.hint&&<small className="backstage-hint">{field.hint}</small>}
               </label>)}
             </div>
+            {active.key==="friends"&&<section className="backstage-people-gallery">
+              <div className="backstage-people-gallery-heading"><Camera size={18}/><div><strong>Photos of Us</strong><small>Upload shared photos right here while editing this person.</small></div></div>
+              {existingPeoplePhotos.length>0&&<div className="backstage-existing-photos"><span>ALREADY IN THIS PERSON’S GALLERY</span><div>{existingPeoplePhotos.map((url,i)=><img key={url+i} src={url} alt="Existing gallery photo"/> )}</div></div>}
+              <label className="backstage-photo-picker"><span>ADD PHOTOS TO THEIR GALLERY</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple onChange={e=>handlePeoplePhotos(e.target.files)}/><small>{uploading==="people-photos"?"Uploading photos…":"Choose multiple photos · max 10 MB each"}</small></label>
+              {peoplePhotos.length>0&&<div className="backstage-new-photos">{peoplePhotos.map((url,i)=><img key={url+i} src={url} alt="New gallery upload"/> )}</div>}
+              <label className="backstage-gallery-field"><span>Photo set title (optional)</span><input value={peoplePhotoTitle} onChange={e=>setPeoplePhotoTitle(e.target.value)} placeholder="e.g. Our CUET visit"/></label>
+              <label className="backstage-gallery-field"><span>Caption (optional)</span><textarea rows={2} value={peoplePhotoCaption} onChange={e=>setPeoplePhotoCaption(e.target.value)} placeholder="A little story behind these photos…"/></label>
+              <small className="backstage-hint">New photos are attached to this person when you save the profile. They will appear in their own Photos of Us gallery.</small>
+            </section>}
             <button className="backstage-save" disabled={busy||!!uploading}><Save size={17}/>{busy?"SAVING…":editing?"SAVE CHANGES":"SAVE TO THE ARCHIVE"}</button>
           </form>
           <section className="backstage-list"><div className="backstage-list-head"><div><span>ALREADY HERE</span><h2>The files.</h2></div><button onClick={startNew}><Plus size={16}/> New</button></div><div className="backstage-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Find an entry…"/></div><div className="backstage-records">{filtered.map((row,i)=><article key={row.id} className="backstage-record"><div className="backstage-record-no">{String(i+1).padStart(2,"0")}</div><div className="backstage-record-main"><strong>{row.name||row.title||row.slug||"Untitled entry"}</strong><span>{row.slug?"/friends/"+row.slug:row.is_published===true?"PUBLISHED":row.is_published===false?"DRAFT":row.location||row.category||"IN THE ARCHIVE"}</span></div><button onClick={()=>startEdit(row)} aria-label="Edit entry"><Settings2 size={16}/></button><button onClick={()=>removeRecord(row)} aria-label="Delete entry"><Trash2 size={16}/></button></article>)}{filtered.length===0&&<div className="backstage-empty">Nothing here yet. Add the first one. ✳</div>}</div></section>
