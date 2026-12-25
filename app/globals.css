@@ -671,3 +671,12 @@ body{background:#fff5dc;color:#25203b}
 .trail-copy time{font-size:9px;opacity:.55}
 .trail-copy p{font-size:12px!important;line-height:1.55!important;color:#918a7d!important;margin:4px 0 0!important}
 .photos-of-us-section figure figcaption{display:none!important}
+
+
+/* Keep all station labels on the route and out of the profile copy */
+.hero-station-one{left:47%!important;top:39%!important}
+.hero-station-label{z-index:2!important;opacity:1!important}
+.hero-railway-svg path{stroke:#d5a45f!important;stroke-width:13!important;opacity:.62!important}
+@media(max-width:760px){
+ .hero-station-one{left:48%!important;top:44%!important}
+}
