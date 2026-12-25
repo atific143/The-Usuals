@@ -82,3 +82,53 @@ body{background:#fff5dc;color:#25203b}
 .letters-section{background:#ffdf48}
 .journey-footer{background:#5938a8}
 @media(max-width:760px){.wordmark{font-size:29px}.hero h1{letter-spacing:-3px}.find-box{transform:none}.ticker{transform:none}.people-section:before{content:"✳ ♡ ✿";position:absolute;right:12px;top:14px;color:#5938a8;font-size:24px}.quote-section:before{font-size:58px}.quote-section:after{font-size:64px}}
+
+
+/* Let the landing page breathe across the screen instead of floating in a narrow column */
+@media (min-width: 761px) {
+  .wrap {
+    width: min(1640px, calc(100% - 112px));
+  }
+  .nav {
+    min-height: 82px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    column-gap: clamp(36px, 4vw, 88px);
+    min-height: 650px;
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .hero-copy {
+    padding-left: clamp(0px, 2.2vw, 38px);
+  }
+  .hero h1 {
+    font-size: clamp(64px, 6.6vw, 102px);
+    letter-spacing: -5.5px;
+  }
+  .hero-lede {
+    max-width: 470px;
+  }
+  .hero-art {
+    transform: translateX(clamp(12px, 2.5vw, 42px)) scale(1.04);
+    transform-origin: center right;
+  }
+  .photo-stack {
+    transform: rotate(3deg) scale(1.08);
+  }
+  .scribble-note {
+    right: clamp(0px, 2vw, 32px);
+  }
+}
+@media (min-width: 1500px) {
+  .wrap {
+    width: min(1720px, calc(100% - 144px));
+  }
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 690px;
+  }
+  .hero-art {
+    transform: translateX(28px) scale(1.1);
+  }
+}
