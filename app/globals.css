@@ -154,3 +154,14 @@ body{background:#fff5dc;color:#25203b}
   .people-section { padding-top:46px; padding-bottom:54px; }
   .find-box { margin-top:24px; }
 }
+
+
+/* Slightly stronger creator credit beside the logo */
+.wordmark small {
+  font-weight: 700;
+  color: #655b50;
+}
+.footer-top .wordmark small {
+  color: #e2d4c1;
+  font-weight: 700;
+}
