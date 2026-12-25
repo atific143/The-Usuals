@@ -547,3 +547,34 @@ body{background:#fff5dc;color:#25203b}
  .railway-card h3{font-size:21px}
  .railway-finish{margin-left:0;justify-self:start;margin-left:-3px}
 }
+
+
+/* The friendship route belongs inside the yellow profile cover */
+.journey-hero{min-height:0;padding:54px 24px 58px}
+.journey-hero-inner{width:min(100%,1040px)}
+.hero-route-heading{margin:42px auto 0;max-width:760px;text-align:left}
+.hero-route-heading .journey-label{color:#806b39}
+.hero-route-heading h2{font:900 clamp(30px,5vw,48px)/1.05 'DM Sans',sans-serif;letter-spacing:-1.8px;color:#5938a8;margin:12px 0}
+.hero-route-heading h2 em{color:#e87952;font-style:italic}
+.hero-route-heading>p{font-size:12px;color:#806f48;margin:0}
+.hero-railway-route{margin:28px auto 0;max-width:900px}
+.journey-hero .railway-line{box-shadow:0 0 0 3px #ffdf48}
+.journey-hero .railway-card{background:#fffefa}
+.journey-hero .railway-origin .railway-card{background:#e8f4ec}
+.journey-hero .railway-finish{background:#b9e8dc}
+.journey-hero .journey-scroll{margin-top:32px;color:#806b39}
+@media(max-width:700px){
+ .journey-hero{padding:42px 18px 45px}
+ .journey-avatar{margin-top:22px}
+ .hero-route-heading{margin-top:32px;text-align:left}
+ .hero-route-heading h2{font-size:32px}
+ .hero-railway-route{margin-top:24px;padding-left:5px}
+ .journey-hero .railway-line{left:22px;width:6px;box-shadow:none}
+ .journey-hero .railway-station,.journey-hero .railway-station:nth-of-type(even){width:100%;margin:0;padding:0 0 0 57px;min-height:118px;justify-content:flex-start}
+ .journey-hero .railway-marker,.journey-hero .railway-station:nth-of-type(even) .railway-marker{left:5px;right:auto;width:34px;height:34px}
+ .journey-hero .railway-card,.journey-hero .railway-station:nth-of-type(even) .railway-card{width:100%;padding:15px;text-align:left;box-shadow:5px 6px 0 #c9b4f4}
+ .journey-hero .railway-logo,.journey-hero .railway-station:nth-of-type(even) .railway-logo{justify-content:flex-start}
+ .journey-hero .railway-card h3{font-size:20px}
+ .journey-hero .railway-finish{margin-left:0;justify-self:start}
+ .journey-hero .journey-scroll{margin-top:24px}
+}
