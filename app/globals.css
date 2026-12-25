@@ -513,3 +513,37 @@ body{background:#fff5dc;color:#25203b}
 .backstage-gallery-field{display:grid;gap:6px;font-size:11px;color:#4a425c}
 .backstage-gallery-field input,.backstage-gallery-field textarea{width:100%;border:1px solid #d8cde8;background:#fffdf8;border-radius:7px;padding:10px;font:12px inherit;color:#30283f}
 @media(max-width:700px){.backstage-people-gallery{padding:14px}.backstage-new-photos img,.backstage-existing-photos img{width:76px;height:68px}}
+
+
+/* Friendship railway: station-by-station route */
+.railway-route{position:relative;max-width:900px;margin:52px auto 30px;padding:0 0 24px;display:grid;gap:30px}
+.railway-line{position:absolute;left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%);border-radius:8px;background:repeating-linear-gradient(to bottom,#ed704d 0 22px,#f5d45b 22px 44px,#bfe5dc 44px 66px,#5843a2 66px 88px);box-shadow:0 0 0 3px #fff7e6}
+.railway-line span{display:none}
+.railway-station{position:relative;width:50%;padding:0 46px 0 0;min-height:150px;display:flex;justify-content:flex-end;align-items:center}
+.railway-station:nth-of-type(even){margin-left:50%;padding:0 0 0 46px;justify-content:flex-start}
+.railway-marker{position:absolute;right:-19px;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ed704d;border:5px solid #fff4dc;color:white;font:10px 'DM Mono',monospace;box-shadow:0 0 0 1px #ed704d}
+.railway-station:nth-of-type(even) .railway-marker{right:auto;left:-19px}
+.railway-card{position:relative;width:min(100%,390px);min-height:130px;padding:24px 25px;background:#fffefa;border:2px solid #30283f;border-radius:18px 8px 18px 8px;box-shadow:7px 8px 0 #c9b4f4;text-align:right}
+.railway-station:nth-of-type(even) .railway-card{text-align:left;box-shadow:-7px 8px 0 #c9b4f4}
+.railway-kind{font:9px 'DM Mono',monospace;letter-spacing:1.3px;color:#e87952}
+.railway-card h3{font:500 25px 'Playfair Display',serif;color:#30283f;margin:9px 0}
+.railway-card p{font-size:12px;line-height:1.75;color:#777064;margin:7px 0 0;white-space:pre-wrap}
+.railway-card time{font:9px 'DM Mono',monospace;color:#928979}
+.railway-logo{display:flex;justify-content:flex-end;margin:0 0 8px}
+.railway-station:nth-of-type(even) .railway-logo{justify-content:flex-start}
+.railway-logo img{width:58px;height:58px;object-fit:contain;padding:5px;background:white;border:1px solid #eee5d8;border-radius:10px}
+.railway-origin .railway-card{background:#e8f4ec}
+.railway-origin .railway-marker{background:#5843a2;border-color:#fff4dc;box-shadow:0 0 0 1px #5843a2}
+.railway-finish{position:relative;z-index:2;justify-self:center;margin:8px auto 0;padding:18px 25px;border:2px dashed #5843a2;border-radius:50%;background:#c8e8df;display:flex;align-items:center;gap:10px;color:#e87952}
+.railway-finish span{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#5f5b55}
+.route-moments{position:relative;margin-top:55px;padding-top:28px;border-top:1px dashed #d6cbb7}
+@media(max-width:700px){
+ .railway-route{margin:36px 0 22px;gap:20px;padding-left:5px}
+ .railway-line{left:22px;transform:none;width:6px}
+ .railway-station,.railway-station:nth-of-type(even){width:100%;margin:0;padding:0 0 0 57px;min-height:125px;justify-content:flex-start}
+ .railway-marker,.railway-station:nth-of-type(even) .railway-marker{left:5px;right:auto;width:34px;height:34px}
+ .railway-card,.railway-station:nth-of-type(even) .railway-card{width:100%;padding:17px;text-align:left;box-shadow:5px 6px 0 #c9b4f4}
+ .railway-logo,.railway-station:nth-of-type(even) .railway-logo{justify-content:flex-start}
+ .railway-card h3{font-size:21px}
+ .railway-finish{margin-left:0;justify-self:start;margin-left:-3px}
+}
