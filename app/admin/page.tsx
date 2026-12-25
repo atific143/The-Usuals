@@ -18,7 +18,6 @@ const sections: Section[] = [
     {key:"slug",label:"Page link (slug)",hint:"Example: nuren or takrim — no spaces."},
     {key:"short_intro",label:"Little introduction",type:"textarea"},
     {key:"personal_thoughts",label:"What you want to say about them",type:"textarea"},
-    {key:"school_label",label:"School / where you met"},
     {key:"avatar_url",label:"Profile photo",type:"file"},
     {key:"is_featured",label:"Featured on the site",type:"boolean"},
     {key:"is_published",label:"Publish this person's page",type:"boolean"}
