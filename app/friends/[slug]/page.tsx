@@ -12,6 +12,7 @@ export default function FriendJourney() {
   const [memories,setMemories] = useState<Item[]>([]);
   const [groups,setGroups] = useState<Item[]>([]);
   const [schools,setSchools] = useState<Item[]>([]);
+  const [stations,setStations] = useState<Item[]>([]);
   const [letters,setLetters] = useState<Item[]>([]);
   const [chaos,setChaos] = useState<Item[]>([]);
   const [loading,setLoading] = useState(true);
@@ -25,18 +26,20 @@ export default function FriendJourney() {
       if (!alive) return;
       if (!f) { setFriend(null); setLoading(false); return; }
       setFriend(f);
-      const [s,m,g,i,l] = await Promise.all([
+      const [s,m,g,i,l,st] = await Promise.all([
         supabase.from("story_friends").select("story:stories(*)").eq("friend_id",f.id),
         supabase.from("memory_friends").select("memory:memories(*)").eq("friend_id",f.id),
         supabase.from("friend_group_members").select("group:friend_groups(*)").eq("friend_id",f.id),
         supabase.from("friend_institutions").select("note,from_year,to_year,institution:institutions(*)").eq("friend_id",f.id),
-        supabase.from("open_when_messages").select("*").eq("friend_id",f.id).eq("is_published",true)
+        supabase.from("open_when_messages").select("*").eq("friend_id",f.id).eq("is_published",true),
+        supabase.from("friend_stations").select("*").eq("friend_id",f.id).eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:true})
       ]);
       if (!alive) return;
       setStories((s.data||[]).map((x:any)=>x.story).filter(Boolean).filter((x:any)=>x.is_published));
       setMemories((m.data||[]).map((x:any)=>x.memory).filter(Boolean).filter((x:any)=>x.is_published));
       setGroups((g.data||[]).map((x:any)=>x.group).filter(Boolean).filter((x:any)=>x.is_published));
       setSchools((i.data||[]).filter((x:any)=>x.institution));
+      setStations(st.data||[]);
       setLetters(l.data||[]);
       const {data:chaosData} = await supabase.from("chaos_entries").select("*").eq("is_published",true);
       if (alive) setChaos((chaosData||[]).filter((x:any)=>x.group_id && (g.data||[]).some((y:any)=>y.group?.id===x.group_id)));
@@ -81,21 +84,39 @@ export default function FriendJourney() {
       <div className="journey-label">02 / THE ROUTE WE TOOK</div>
       <h2>Every friendship<br/>has its <em>own trail.</em></h2>
       <p className="track-lede">A few places, moments and memories that make up our chapter.</p>
-      {moments.length===0 ? <div className="empty-trail"><Mountain size={32}/><p>Our trail is waiting for its first marker.</p><span>More memories will find their place here.</span></div> :
-      <div className="mountain-track">
-        <div className="mountain-line"/>
+      <div className="railway-route">
+        <div className="railway-line"><span/><span/><span/><span/><span/><span/></div>
+        <article className="railway-station railway-origin">
+          <div className="railway-marker">01</div>
+          <div className="railway-card">
+            <div className="railway-kind">THE BEGINNING</div>
+            <h3>Strangers</h3>
+            <p>Before we knew each other, we were just two people yet to meet.</p>
+          </div>
+        </article>
+        {stations.map((station:any,index:number)=><article className="railway-station" key={station.id}>
+          <div className="railway-marker">{String(index+2).padStart(2,"0")}</div>
+          <div className="railway-card">
+            <div className="railway-kind">{String(station.station_type||"place").replace(/_/g," ").toUpperCase()}</div>
+            {station.logo_url&&<div className="railway-logo"><img src={station.logo_url} alt={station.name+" logo"}/></div>}
+            <h3>{station.name}</h3>
+            {station.happened_at&&<time>{String(station.happened_at).slice(0,10)}</time>}
+            {station.description&&<p>{station.description}</p>}
+          </div>
+        </article>)}
+        <div className="railway-finish"><Mountain size={24}/><span>THE STORY CONTINUES</span></div>
+      </div>
+      {moments.length>0&&<div className="route-moments">
+        <div className="journey-label">MOMENTS ALONG THE WAY</div>
         {moments.map((item:any,index:number)=><article className={"trail-stop stop-"+(index%2===0?"left":"right")} key={item.kind+index}>
           <div className="trail-dot"><span>{String(index+1).padStart(2,"0")}</span></div>
-          <div className="trail-card">
-            <div className="trail-tag">{item.tag}</div>
-            <h3>{item.title}</h3>
+          <div className="trail-card"><div className="trail-tag">{item.tag}</div><h3>{item.title}</h3>
             {item.date&&<time>{String(item.date).slice(0,10)}</time>}
             {item.body&&<p>{item.body}</p>}
             {item.image&&<img className="trail-image" src={item.image} alt={item.title}/>}
             {item.images?.length>0&&<div className="trail-gallery">{item.images.map((src:string,i:number)=><img src={src} alt={item.title+" "+(i+1)} key={src+i}/>)}</div>}
           </div>
         </article>)}
-        <div className="trail-finish"><Mountain size={25}/><span>THE STORY CONTINUES</span></div>
       </div>}
     </section>
 
