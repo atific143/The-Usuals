@@ -20,7 +20,6 @@ const sections: Section[] = [
     {key:"personal_thoughts",label:"What you want to say about them",type:"textarea"},
     {key:"school_label",label:"School / where you met"},
     {key:"avatar_url",label:"Profile photo",type:"file"},
-    {key:"cover_url",label:"Cover photo",type:"file"},
     {key:"is_featured",label:"Featured on the site",type:"boolean"},
     {key:"is_published",label:"Publish this person's page",type:"boolean"}
   ]},
@@ -245,7 +244,7 @@ export default function Backstage() {
       delete payload.created_at;
       delete payload.updated_at;
       const friendId=payload.friend_id||null;
-      delete payload.friend_id;
+      if(active.key!=="stations")delete payload.friend_id;
       if(active.key==="memories"||active.key==="chaos") payload.image_urls=String(payload.image_urls||"").split("\n").map((x:string)=>x.trim()).filter(Boolean);
       if(active.key==="friends"&&!payload.slug)payload.slug=slugify(payload.name||"");
       if(active.key==="groups"&&!payload.slug)payload.slug=slugify(payload.name||"");
