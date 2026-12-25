@@ -33,7 +33,7 @@ const sections: Section[] = [
     {key:"cover_url",label:"Story photo",type:"file"},
     {key:"is_published",label:"Show on their page",type:"boolean"}
   ]},
-  { key:"groups",label:"Friend groups",icon:FolderOpen,table:"friend_groups",description:"The little gangs, group chats and shared chaos.",fields:[
+  { key:"groups",label:"Groups",icon:FolderOpen,table:"friend_groups",description:"The little gangs, group chats and shared chaos.",fields:[
     {key:"name",label:"Group name"},{key:"slug",label:"Group link (slug)"},
     {key:"description",label:"What's this group?",type:"textarea"},
     {key:"inside_jokes",label:"Inside jokes / group lore",type:"textarea"},
