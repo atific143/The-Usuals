@@ -30,3 +30,55 @@
 .quote-inner blockquote{transform:rotate(-1deg)}
 .footer-top .wordmark small{color:#c8bca9}
 @media(max-width:760px){.wordmark small{font-size:9px;margin-left:4px}.hero h1{transform:rotate(-.5deg)}.find-box{transform:none}.ticker{transform:none}.intro-grid h2{transform:none}.hero-art{overflow:visible}}
+
+
+/* Loud, playful, slightly chaotic art direction */
+:root{--ink:#25203b;--paper:#fff5dc;--orange:#ff5b35}
+body{background:#fff5dc;color:#25203b}
+.announcement{background:#5938a8;color:#fff5dc}
+.nav{border-bottom:2px dashed #e7a18d}
+.wordmark{font:900 34px 'DM Sans',sans-serif;transform:rotate(-2deg)}
+.wordmark span,.hero h1 em{color:#ff5b35}
+.nav-cta{border:2px solid #25203b;border-radius:99px;padding:10px 16px;background:#b9e8dc;transform:rotate(2deg)}
+.eyebrow{background:#ffdf48;display:inline-flex;padding:9px 13px;border-radius:99px;transform:rotate(-3deg);color:#493b65}
+.hero h1{font:900 clamp(54px,6.2vw,84px)/.99 'DM Sans',sans-serif;letter-spacing:-5px;transform:rotate(-2deg)}
+.hero-lede{color:#594e68;font-size:16px}
+.button-dark{background:#5938a8;border-radius:99px;box-shadow:5px 5px 0 #ff9b75}
+.photo-main{border:3px solid #25203b;box-shadow:9px 10px 0 #ff9b75;transform:rotate(-9deg)}
+.photo-placeholder{background:linear-gradient(135deg,#ffd2c4,#ffdf48 55%,#b9e8dc);color:#5938a8;font-family:'DM Sans',sans-serif;font-weight:900}
+.photo-small{background:#c9b6ff;color:#5938a8}
+.tape-one{background:#ffdf48}.tape-two{background:#b9e8dc}
+.scribble-note{background:#c9b6ff;padding:12px 15px;color:#35234f;border-radius:45% 55% 48% 52%}
+.ticker{background:#ffdf48;color:#5938a8;border-block:3px solid #25203b;transform:rotate(-.8deg) scale(1.01)}
+.ticker span{color:#ff5b35}
+.section-kicker{color:#ff5b35;font-weight:bold}
+.intro-grid h2,.section-top h2{font:900 clamp(36px,4vw,52px)/1.1 'DM Sans',sans-serif;letter-spacing:-2px}
+.intro-grid h2 em,.section-top h2 em{color:#5938a8}
+.people-section{background:#c9b6ff;position:relative}
+.count-pill{background:#ffdf48;border:2px solid #25203b;border-radius:99px;color:#35234f}
+.find-box{background:#fff0c7;border:3px solid #25203b;border-radius:28px 8px 30px 12px;box-shadow:9px 9px 0 #ff5b35;transform:rotate(-.7deg)}
+.find-copy h3{font:900 34px/1.12 'DM Sans',sans-serif;color:#5938a8}
+.find-form label{color:#5938a8;font-weight:bold}
+.input-row{border-bottom:3px solid #ff5b35}
+.input-row button{background:#ffdf48;border:2px solid #25203b;border-radius:50%;width:43px;height:43px}
+.find-doodle{color:#ff5b35;font-size:52px;transform:rotate(22deg)}
+.quote-section{background:#5938a8;position:relative;overflow:hidden}
+.quote-section:before{content:"✳";position:absolute;left:4%;top:8%;font-size:100px;color:#ffdf48}
+.quote-section:after{content:"♡";position:absolute;right:6%;bottom:3%;font-size:110px;color:#b9e8dc}
+.quote-mark,.quote-inner blockquote em{color:#ffdf48}
+.quote-credit{color:#e3d5ff}
+.footer{background:#25203b}
+.journey-page{background:#fff5dc;color:#25203b}
+.journey-nav{background:#b9e8dc;border-bottom:2px dashed #5938a8}
+.journey-hero{background:#ffdf48}
+.journey-hero h1,.journey-track-section>h2,.journey-extra>h2{font-family:'DM Sans',sans-serif;font-weight:900;color:#5938a8}
+.journey-avatar{background:#c9b6ff;box-shadow:7px 7px 0 #ff5b35}
+.thought-card,.trail-card,.group-card,.letter-card{background:#fff;border:2px solid #25203b;border-radius:18px 6px 20px 8px;box-shadow:6px 7px 0 #c9b6ff}
+.trail-tag,.group-card span,.letter-card span{color:#ff5b35}
+.mountain-line{width:5px;border-radius:99px;background:repeating-linear-gradient(to bottom,#ff5b35 0 18px,#ffdf48 18px 36px,#5938a8 36px 54px,#b9e8dc 54px 72px)}
+.trail-dot{background:#ff5b35}
+.trail-finish{background:#b9e8dc;border:2px dashed #5938a8;border-radius:50%}
+.empty-trail{background:#c9b6ff;border-radius:24px}
+.letters-section{background:#ffdf48}
+.journey-footer{background:#5938a8}
+@media(max-width:760px){.wordmark{font-size:29px}.hero h1{letter-spacing:-3px}.find-box{transform:none}.ticker{transform:none}.people-section:before{content:"✳ ♡ ✿";position:absolute;right:12px;top:14px;color:#5938a8;font-size:24px}.quote-section:before{font-size:58px}.quote-section:after{font-size:64px}}
