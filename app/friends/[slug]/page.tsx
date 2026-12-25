@@ -99,11 +99,23 @@ export default function FriendJourney() {
       </div>}
     </section>
 
-    {groups.length>0&&<section className="journey-extra"><div className="journey-label">03 / OUR CORNERS OF THE WORLD</div><h2>Where we <em>belonged.</em></h2><div className="group-cards">{groups.map((g:any)=><article className="group-card" key={g.id}>{g.cover_url&&<img src={g.cover_url} alt={g.name}/>}<div><span>OUR PEOPLE</span><h3>{g.name}</h3><p>{g.description}</p>{g.inside_jokes&&<small>{g.inside_jokes}</small>}</div></article>)}</div></section>}
+    <section className="journey-extra photos-of-us-section">
+      <div className="journey-label">03 / THE CAMERA ROLL</div>
+      <h2>Photos <em>of us.</em></h2>
+      <p className="track-lede">Little moments, familiar faces, and memories I want to keep.</p>
+      {memories.some((m:any)=>Array.isArray(m.image_urls)&&m.image_urls.length>0) ? <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:"14px",marginTop:"28px"}}>
+        {memories.flatMap((m:any)=>(Array.isArray(m.image_urls)?m.image_urls:[]).map((src:string,i:number)=>({src,title:m.title,caption:m.caption,key:m.id+"-"+i}))).map((photo:any)=><figure key={photo.key} style={{margin:0,background:"var(--card, #fff)",padding:"10px",borderRadius:"14px",transform:"rotate(-0.5deg)"}}>
+          <img src={photo.src} alt={photo.title||"A photo of us"} loading="lazy" style={{display:"block",width:"100%",aspectRatio:"4 / 5",objectFit:"cover",borderRadius:"9px"}}/>
+          <figcaption style={{padding:"10px 3px 3px"}}><strong>{photo.title}</strong>{photo.caption&&<p style={{margin:"5px 0 0"}}>{photo.caption}</p>}</figcaption>
+        </figure>)}
+      </div> : <div className="empty-trail"><Camera size={30}/><p>Our photos are waiting to be added.</p><span>When I add pictures of us, they’ll live here.</span></div>}
+    </section>
 
-    {letters.length>0&&<section className="journey-extra letters-section"><div className="journey-label">04 / A NOTE FOR YOU</div><h2>Open when <em>you need it.</em></h2><div className="letter-grid">{letters.map((x:any)=><article className="letter-card" key={x.id}><span>✉ OPEN WHEN...</span><h3>{x.title}</h3><p>{x.message}</p></article>)}</div></section>}
+    {groups.length>0&&<section className="journey-extra"><div className="journey-label">04 / OUR CORNERS OF THE WORLD</div><h2>Where we <em>belonged.</em></h2><div className="group-cards">{groups.map((g:any)=><article className="group-card" key={g.id}>{g.cover_url&&<img src={g.cover_url} alt={g.name}/>}<div><span>OUR PEOPLE</span><h3>{g.name}</h3><p>{g.description}</p>{g.inside_jokes&&<small>{g.inside_jokes}</small>}</div></article>)}</div></section>}
 
-    {chaos.length>0&&<section className="journey-extra"><div className="journey-label">05 / THE UNOFFICIAL HISTORY</div><h2>A little <em>chaos.</em></h2><div className="letter-grid">{chaos.map((x:any)=><article className="letter-card" key={x.id}><span>THE HALL OF CHAOS</span><h3>{x.title}</h3><p>{x.quote||x.story}</p></article>)}</div></section>}
+    {letters.length>0&&<section className="journey-extra letters-section"><div className="journey-label">05 / A NOTE FOR YOU</div><h2>Open when <em>you need it.</em></h2><div className="letter-grid">{letters.map((x:any)=><article className="letter-card" key={x.id}><span>✉ OPEN WHEN...</span><h3>{x.title}</h3><p>{x.message}</p></article>)}</div></section>}
+
+    {chaos.length>0&&<section className="journey-extra"><div className="journey-label">06 / THE UNOFFICIAL HISTORY</div><h2>A little <em>chaos.</em></h2><div className="letter-grid">{chaos.map((x:any)=><article className="letter-card" key={x.id}><span>THE HALL OF CHAOS</span><h3>{x.title}</h3><p>{x.quote||x.story}</p></article>)}</div></section>}
 
     <footer className="journey-footer"><span>THE USUALS.</span><p>Not every chapter lasts forever. Every chapter leaves something behind.</p><small>WITH FONDNESS, ATIFUR RAHMAN ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
   </main>;
