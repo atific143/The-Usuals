@@ -94,15 +94,16 @@ export default function FriendJourney() {
 
     {moments.length>0&&<section className="journey-track-section">
       <div className="route-moments">
-        <div className="journey-label">03 / MOMENTS ALONG THE WAY</div>
-        <div className="journey-label">MOMENTS ALONG THE WAY</div>
+        <header className="moments-heading"><span className="journey-label">03 / THE LITTLE THINGS</span><h2>Little moments, <em>kept close.</em></h2><p>The places, days and memories that still feel like ours.</p></header>
         {moments.map((item:any,index:number)=><article className={"trail-stop stop-"+(index%2===0?"left":"right")} key={item.kind+index}>
           <div className="trail-dot"><span>{String(index+1).padStart(2,"0")}</span></div>
-          <div className="trail-card"><div className="trail-tag">{item.tag}</div><h3>{item.title}</h3>
-            {item.date&&<time>{String(item.date).slice(0,10)}</time>}
-            {item.body&&<p>{item.body}</p>}
+          <div className="trail-card">
             {item.image&&<img className="trail-image" src={item.image} alt={item.title}/>}
             {item.images?.length>0&&<div className="trail-gallery">{item.images.map((src:string,i:number)=><img src={src} alt={item.title+" "+(i+1)} key={src+i}/>)}</div>}
+            <div className="trail-copy"><div className="trail-tag">{item.tag}</div><h3>{item.title}</h3>
+              {item.date&&<time>{String(item.date).slice(0,10)}</time>}
+              {item.body&&<p>{item.body}</p>}
+            </div>
           </div>
         </article>)}
       </div>
@@ -115,7 +116,6 @@ export default function FriendJourney() {
       {memories.some((m:any)=>Array.isArray(m.image_urls)&&m.image_urls.length>0) ? <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:"14px",marginTop:"28px"}}>
         {memories.flatMap((m:any)=>(Array.isArray(m.image_urls)?m.image_urls:[]).map((src:string,i:number)=>({src,title:m.title,caption:m.caption,key:m.id+"-"+i}))).map((photo:any)=><figure key={photo.key} style={{margin:0,background:"var(--card, #fff)",padding:"10px",borderRadius:"14px",transform:"rotate(-0.5deg)"}}>
           <img src={photo.src} alt={photo.title||"A photo of us"} loading="lazy" style={{display:"block",width:"100%",aspectRatio:"4 / 5",objectFit:"cover",borderRadius:"9px"}}/>
-          <figcaption style={{padding:"10px 3px 3px"}}><strong>{photo.title}</strong>{photo.caption&&<p style={{margin:"5px 0 0"}}>{photo.caption}</p>}</figcaption>
         </figure>)}
       </div> : <div className="empty-trail"><Camera size={30}/><p>Our photos are waiting to be added.</p><span>When I add pictures of us, they’ll live here.</span></div>}
     </section>
