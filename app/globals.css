@@ -167,3 +167,66 @@ body{background:#fff5dc;color:#25203b}
   .hero-station-label img{width:21px!important;height:21px!important}
   .hero-station-one{left:49%!important;top:43%!important}
 }
+
+
+/* Friendship pages should breathe across the viewport like the homepage */
+.journey-nav{padding-left:clamp(24px,7.5vw,140px)!important;padding-right:clamp(24px,7.5vw,140px)!important}
+.thought-section,.journey-track-section,.journey-extra{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:clamp(58px,7vw,100px) clamp(24px,7.5vw,140px)!important;
+}
+.thought-card{
+  width:min(100%,980px)!important;
+  max-width:980px!important;
+  margin:28px 0 0!important;
+  text-align:left!important;
+  padding:clamp(26px,4vw,52px)!important;
+}
+.thought-card>span{text-align:left!important}
+.route-moments{width:100%!important;max-width:none!important;margin:0!important}
+.moments-heading{max-width:850px!important;margin:0 0 42px!important;text-align:left!important}
+.trail-stop{width:50%!important}
+.stop-left{text-align:left!important}
+.stop-right{text-align:left!important}
+.trail-card{max-width:760px!important}
+.group-cards,.letter-grid{max-width:1200px!important}
+.journey-footer{padding-left:7.5vw!important;padding-right:7.5vw!important}
+/* Stops are printed directly beside the railway, never inside floating pills */
+.hero-station-label{
+  position:absolute!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:max-content!important;
+  max-width:220px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#51452f!important;
+  box-shadow:none!important;
+  font:800 12px 'DM Sans',sans-serif!important;
+  letter-spacing:.5px!important;
+  white-space:nowrap!important;
+  transform:translate(-50%,-50%)!important;
+  text-shadow:0 1px 3px #f8f3e7,1px 0 3px #f8f3e7,-1px 0 3px #f8f3e7!important;
+  z-index:2!important;
+}
+.hero-station-dot{
+  width:15px!important;height:15px!important;flex:0 0 15px!important;
+  border:3px solid #f8f3e7!important;border-radius:50%!important;
+  background:#e87952!important;box-shadow:0 0 0 2px #5a3ba4!important;
+}
+.hero-station-label img{width:28px!important;height:28px!important;object-fit:contain!important;background:transparent!important;border-radius:0!important;padding:0!important}
+@media(max-width:760px){
+  .thought-section,.journey-track-section,.journey-extra{padding:54px 22px!important}
+  .thought-card{width:100%!important;padding:24px!important}
+  .trail-stop{width:100%!important;padding:0 0 28px!important;margin:0!important}
+  .stop-left,.stop-right{text-align:left!important}
+  .trail-dot{display:none!important}
+  .hero-station-label{font-size:9px!important;gap:5px!important;max-width:145px!important}
+  .hero-station-dot{width:11px!important;height:11px!important;flex-basis:11px!important}
+  .hero-station-label img{width:20px!important;height:20px!important}
+}
