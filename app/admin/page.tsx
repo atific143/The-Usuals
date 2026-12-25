@@ -83,8 +83,8 @@ export default function Backstage() {
   const [user,setUser] = useState<any>(null);
   const [isAdmin,setIsAdmin] = useState(false);
   const [authLoading,setAuthLoading] = useState(true);
-  const [email,setEmail] = useState("");
-  const [loginSent,setLoginSent] = useState(false);
+  const [email,setEmail] = useState("atiffortanisha@theusuals.com");
+  const [password,setPassword] = useState("");
   const [authError,setAuthError] = useState("");
   const [sectionKey,setSectionKey] = useState("friends");
   const [rows,setRows] = useState<Row[]>([]);
@@ -152,8 +152,8 @@ export default function Backstage() {
   async function sendLogin(e:React.FormEvent){
     e.preventDefault();if(!db)return;
     setBusy(true);setAuthError("");
-    const {error}=await db.auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:window.location.origin+"/admin"}});
-    if(error)setAuthError(error.message);else setLoginSent(true);
+    const {error}=await db.auth.signInWithPassword({email:email.trim(),password});
+    if(error)setAuthError(error.message);
     setBusy(false);
   }
 
@@ -270,7 +270,7 @@ export default function Backstage() {
   }
 
   if(authLoading)return <main className="backstage-screen"><div className="backstage-loading">OPENING THE BACKSTAGE…</div></main>;
-  if(!user)return <main className="backstage-screen"><section className="backstage-login"><a className="backstage-back" href="/"><ArrowLeft size={16}/> BACK TO THE USUALS</a><div className="backstage-sticker">PRIVATE ROOM · ATIF ONLY</div><p className="backstage-kicker">THE BACKSTAGE</p><h1>Come on in,<br/><em>Atif.</em></h1><p className="backstage-sub">Your little archive, your rules. Sign in with your email and we’ll send you a private magic link.</p>{loginSent?<div className="backstage-success"><Check size={20}/><div><strong>Check your inbox.</strong><span>We sent a sign-in link to {email}. Open it on this device to enter the backstage.</span></div></div>:<form onSubmit={sendLogin} className="backstage-login-form"><label htmlFor="admin-email">YOUR EMAIL ADDRESS</label><input id="admin-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><button disabled={busy}>{busy?"SENDING…":"SEND ME A LOGIN LINK"} <ArrowUpRight size={17}/></button></form>}{(authError||error)&&<p className="backstage-error">{authError||error}</p>}<small className="backstage-footnote">This door is private. Only approved admin accounts can edit the archive.</small></section></main>;
+  if(!user)return <main className="backstage-screen"><section className="backstage-login"><a className="backstage-back" href="/"><ArrowLeft size={16}/> BACK TO THE USUALS</a><div className="backstage-sticker">PRIVATE ROOM · ATIF ONLY</div><p className="backstage-kicker">THE BACKSTAGE</p><h1>Come on in,<br/><em>Atif.</em></h1><p className="backstage-sub">Your little archive, your rules. Sign in with your email and we’ll send you a private magic link.</p><form onSubmit={sendLogin} className="backstage-login-form"><label htmlFor="admin-email">EMAIL / USER ID</label><input id="admin-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label htmlFor="admin-password">PASSWORD</label><input id="admin-password" type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password"/><button disabled={busy}>{busy?"SIGNING IN…":"ENTER THE BACKSTAGE"} <ArrowUpRight size={17}/></button></form>{(authError||error)&&<p className="backstage-error">{authError||error}</p>}<small className="backstage-footnote">This door is private. Only approved admin accounts can edit the archive.</small></section></main>;
   if(!isAdmin)return <main className="backstage-screen"><section className="backstage-login"><div className="backstage-sticker">ALMOST THERE</div><p className="backstage-kicker">THE BACKSTAGE</p><h1>Not on<br/><em>the list.</em></h1><p className="backstage-sub">You’re signed in as {user.email}, but this account hasn’t been given backstage access yet. Ask Atif to approve this email address.</p><button className="backstage-secondary" onClick={()=>db?.auth.signOut()}>SIGN OUT <LogOut size={16}/></button></section></main>;
 
   return <main className="backstage-app">
