@@ -626,3 +626,31 @@ body{background:#fff5dc;color:#25203b}
  .hero-station-one{left:20%;top:76%}
  .thought-section,.journey-track-section,.journey-extra{padding:55px 20px!important}
 }
+
+
+/* Exact cover composition from Atif's marked-up reference */
+.journey-hero{min-height:560px!important}
+.hero-railway-background{opacity:1!important;z-index:1!important}
+.hero-railway-svg path{
+ stroke:#d7a45d!important;stroke-width:13!important;opacity:.72!important;
+ fill:none!important;filter:none!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+.hero-station-one{left:10%!important;top:70%!important}
+.hero-station-label{
+ opacity:.92!important;background:#fff0b5!important;border:2px solid #b28d4b!important;
+ color:#5a482b!important;box-shadow:3px 4px 0 #c8a75e!important;
+ font-size:12px!important;font-weight:800!important;z-index:2
+}
+.journey-hero-inner{z-index:3!important}
+.journey-avatar{width:154px!important;height:154px!important}
+.journey-hero h1{font-size:clamp(68px,8vw,116px)!important;font-weight:900!important}
+.journey-intro{font-size:clamp(19px,1.7vw,24px)!important;font-weight:700!important}
+@media(max-width:760px){
+ .journey-hero{min-height:640px!important}
+ .hero-railway-svg path{stroke-width:9!important;opacity:.5!important}
+ .hero-station-one{left:15%!important;top:77%!important}
+ .hero-station-label{font-size:9px!important;padding:6px 8px!important}
+ .journey-avatar{width:132px!important;height:132px!important}
+ .journey-hero h1{font-size:clamp(56px,15vw,78px)!important}
+ .journey-intro{font-size:17px!important}
+}
