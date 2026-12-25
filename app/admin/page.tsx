@@ -24,6 +24,16 @@ const sections: Section[] = [
     {key:"is_featured",label:"Featured on the site",type:"boolean"},
     {key:"is_published",label:"Publish this person's page",type:"boolean"}
   ]},
+  { key:"stations",label:"Journey Stations",icon:FolderOpen,table:"friend_stations",description:"The railway stops along each person's story.",fields:[
+    {key:"friend_id",label:"Which person's route?",type:"select"},
+    {key:"name",label:"Station name",hint:"Example: Strangers, Ideal School, Hazera Taju College."},
+    {key:"station_type",label:"Station kind",type:"select",options:[{value:"beginning",label:"Beginning"},{value:"school",label:"School"},{value:"college",label:"College"},{value:"university",label:"University"},{value:"place",label:"Place / chapter"},{value:"milestone",label:"Milestone"}]},
+    {key:"description",label:"A little memory about this stop",type:"textarea"},
+    {key:"logo_url",label:"School / college logo",type:"file"},
+    {key:"happened_at",label:"Date (optional)",type:"date"},
+    {key:"sort_order",label:"Station order",type:"number",hint:"1, 2, 3... controls the railway order."},
+    {key:"is_published",label:"Show this station on their route",type:"boolean"}
+  ]},
   { key:"stories",label:"Stories",icon:FileHeart,table:"stories",description:"The chapters and incidents along a friendship trail.",fields:[
     {key:"title",label:"Story title"},{key:"body",label:"Tell the story",type:"textarea"},
     {key:"happened_at",label:"When did it happen?",type:"date"},
