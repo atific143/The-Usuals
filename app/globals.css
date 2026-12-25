@@ -576,3 +576,53 @@ body{background:#fff5dc;color:#25203b}
  .hero-track-stop.stop-two:after{left:-26px}
  .hero-track-stop.stop-three{left:1%;top:78%}
 }
+
+
+/* Profile pages follow the same wide, left-to-right composition as the homepage */
+.journey-hero{
+ min-height:560px!important;padding:64px clamp(24px,6vw,100px)!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ text-align:left!important;background:#ffe66b!important;position:relative;isolation:isolate
+}
+.journey-hero-inner{
+ width:min(100%,1500px);margin:0 auto;display:grid;
+ grid-template-columns:minmax(340px,.85fr) minmax(0,1.15fr);
+ grid-template-areas:"eyebrow route" "avatar route" "pretitle route" "name route" "intro route" "scroll route";
+ align-content:center;align-items:center;column-gap:clamp(35px,6vw,100px);position:relative;z-index:3!important
+}
+.journey-eyebrow{grid-area:eyebrow;justify-content:flex-start!important;font-size:12px!important;font-weight:800!important;color:#66532c!important}
+.journey-avatar{grid-area:avatar;width:150px!important;height:150px!important;margin:24px 0 14px!important;border-width:7px!important;box-shadow:0 10px 28px #51452b30!important}
+.journey-avatar span{font-size:58px!important;font-weight:700!important}
+.journey-pretitle{grid-area:pretitle;text-align:left;font-size:12px!important;font-weight:800!important;color:#65502b!important}
+.journey-hero h1{grid-area:name;text-align:left;font:800 clamp(64px,8vw,112px)/.98 'DM Sans',sans-serif!important;letter-spacing:-4px!important;margin:8px 0 14px!important;color:#5634a3}
+.journey-intro{grid-area:intro;text-align:left!important;margin:0!important;max-width:540px!important;font:700 clamp(18px,1.6vw,23px)/1.55 'Playfair Display',serif!important;color:#695d45!important}
+.journey-scroll{grid-area:scroll;text-align:left;font-size:11px!important;font-weight:800!important;margin-top:25px!important;color:#6b5732!important}
+.hero-railway-background{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:1}
+.hero-railway-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-railway-svg path{fill:none;stroke:url(#routeGradient);stroke:#dc4939;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.35;filter:drop-shadow(0 3px 0 #ffffff55)}
+.hero-station-label{position:absolute;display:flex;align-items:center;gap:8px;max-width:210px;padding:8px 13px;border:2px solid #8e783d;border-radius:13px;background:#fff2ad;color:#57451f;box-shadow:3px 4px 0 #b89b55;font:800 12px 'DM Sans',sans-serif;letter-spacing:.5px;white-space:nowrap;transform:translate(-50%,-50%);opacity:.72}
+.hero-station-label img{width:30px;height:30px;object-fit:contain;background:white;border-radius:5px;padding:2px}
+.hero-station-dot{width:13px;height:13px;flex:0 0 13px;border:3px solid white;border-radius:50%;background:#e87952;box-shadow:0 0 0 2px #5a3ba4}
+.hero-station-one{left:13%;top:67%}
+.hero-orbit{z-index:0}
+.thought-section,.journey-track-section,.journey-extra{width:100%!important;max-width:none!important;margin:0!important;padding:clamp(55px,7vw,100px) clamp(24px,6vw,100px)!important}
+.thought-section>.journey-label,.journey-track-section>.journey-label,.journey-extra>.journey-label{font-size:12px!important;font-weight:800!important}
+.thought-card{max-width:980px!important;margin:28px 0 0!important;padding:clamp(28px,4vw,58px)!important}
+.thought-card h2,.journey-track-section>h2,.journey-extra>h2{font-weight:700!important;font-size:clamp(38px,4.5vw,62px)!important}
+.thought-card p,.trail-card p,.letter-card p,.track-lede{font-size:16px!important;font-weight:600!important;line-height:1.8!important}
+.trail-card h3,.group-card h3,.letter-card h3{font-weight:800!important;font-size:clamp(23px,2vw,30px)!important}
+.trail-tag,.trail-card time,.journey-label{font-weight:800!important}
+.journey-track-section .route-moments{max-width:1450px;margin:0 auto}
+.photos-of-us-section>div[style]{max-width:1450px}
+@media(max-width:760px){
+ .journey-hero{min-height:690px!important;padding:38px 20px!important}
+ .journey-hero-inner{grid-template-columns:1fr;grid-template-areas:"eyebrow" "avatar" "pretitle" "name" "intro" "scroll";row-gap:0;align-content:center}
+ .journey-avatar{width:128px!important;height:128px!important;margin:18px 0 13px!important}
+ .journey-hero h1{font-size:clamp(54px,15vw,76px)!important}
+ .journey-intro{font-size:17px!important;max-width:95%!important}
+ .hero-railway-svg path{stroke-width:7}
+ .hero-station-label{font-size:9px;padding:6px 8px;gap:5px;max-width:145px}
+ .hero-station-label img{width:22px;height:22px}
+ .hero-station-one{left:20%;top:76%}
+ .thought-section,.journey-track-section,.journey-extra{padding:55px 20px!important}
+}
