@@ -145,7 +145,7 @@ export default function Backstage() {
     return ()=>{alive=false;subscription.unsubscribe();};
   },[db]);
 
-  useEffect(()=>{refresh();setEditing(null);setForm(blank(active));},[refresh,active]);
+  useEffect(()=>{refresh();setEditing(null);setForm(blank(active));},[refresh,active.key]);
 
   const filtered=useMemo(()=>rows.filter(r=>JSON.stringify(r).toLowerCase().includes(search.toLowerCase())),[rows,search]);
 
