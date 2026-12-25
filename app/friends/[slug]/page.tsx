@@ -70,32 +70,8 @@ export default function FriendJourney() {
         <p className="journey-pretitle">THIS ONE'S FOR</p>
         <h1>{friend.name}<span>.</span></h1>
         {friend.short_intro&&<p className="journey-intro">{friend.short_intro}</p>}
-        <div className="hero-route-heading">
-          <div className="journey-label">02 / THE ROUTE WE TOOK</div>
-          <h2>Every friendship<br/>has its <em>own trail.</em></h2>
-          <p>A few places, moments and memories that make up our chapter.</p>
-        </div>
-        <div className="railway-route hero-railway-route">
-          <div className="railway-line"><span/><span/><span/><span/><span/><span/></div>
-          <article className="railway-station railway-origin">
-            <div className="railway-marker">01</div>
-            <div className="railway-card">
-              <div className="railway-kind">THE BEGINNING</div>
-              <h3>Strangers</h3>
-              <p>Before we knew each other, we were just two people yet to meet.</p>
-            </div>
-          </article>
-          {stations.map((station:any,index:number)=><article className="railway-station" key={station.id}>
-            <div className="railway-marker">{String(index+2).padStart(2,"0")}</div>
-            <div className="railway-card">
-              <div className="railway-kind">{String(station.station_type||"place").replace(/_/g," ").toUpperCase()}</div>
-              {station.logo_url&&<div className="railway-logo"><img src={station.logo_url} alt={station.name+" logo"}/></div>}
-              <h3>{station.name}</h3>
-              {station.happened_at&&<time>{String(station.happened_at).slice(0,10)}</time>}
-              {station.description&&<p>{station.description}</p>}
-            </div>
-          </article>)}
-          <div className="railway-finish"><Mountain size={24}/><span>THE STORY CONTINUES</span></div>
+        <div className="hero-railway-background" aria-hidden="true">
+          <div className="hero-railway-track"><span className="hero-track-stop stop-one">STRANGERS</span><span className="hero-track-stop stop-two">IDEAL SCHOOL</span><span className="hero-track-stop stop-three">HAZERA TAJU</span></div>
         </div>
         <div className="journey-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
       </div>
