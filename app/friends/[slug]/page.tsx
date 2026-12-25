@@ -64,15 +64,24 @@ export default function FriendJourney() {
   return <main className="journey-page">
     <header className="journey-nav"><a href="/" className="journey-brand">the usuals<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
     <section className="journey-hero">
+      <div className="hero-railway-background" aria-hidden="true">
+        <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
+          <path d="M -20 310 C 100 80 230 110 350 170 S 560 370 680 270 S 840 90 980 190 S 1190 360 1300 170 S 1470 80 1620 240" />
+        </svg>
+        <div className="hero-station-label hero-station-one"><span className="hero-station-dot"/>STRANGERS</div>
+        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:`${Math.min(28+index*23,76)}%`,top:index%2===0?"68%":"17%"}}>
+          <span className="hero-station-dot"/>
+          {station.logo_url&&<img src={station.logo_url} alt=""/>}
+          {station.name}
+        </div>)}
+      </div>
       <div className="journey-hero-inner">
         <div className="journey-eyebrow"><Sparkles size={14}/> A CHAPTER IN ATIFUR RAHMAN'S STORY</div>
         <div className="journey-avatar">{friend.avatar_url?<img src={friend.avatar_url} alt={friend.name}/>:<span>{friend.name.slice(0,1).toUpperCase()}</span>}</div>
         <p className="journey-pretitle">THIS ONE'S FOR</p>
         <h1>{friend.name}<span>.</span></h1>
         {friend.short_intro&&<p className="journey-intro">{friend.short_intro}</p>}
-        <div className="hero-railway-background" aria-hidden="true">
-          <div className="hero-railway-track"><span className="hero-track-stop stop-one">STRANGERS</span><span className="hero-track-stop stop-two">IDEAL SCHOOL</span><span className="hero-track-stop stop-three">HAZERA TAJU</span></div>
-        </div>
+
         <div className="journey-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
       </div>
       <div className="hero-orbit orbit-a"/><div className="hero-orbit orbit-b"/>
