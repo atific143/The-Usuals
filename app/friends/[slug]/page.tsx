@@ -66,6 +66,16 @@ export default function FriendJourney() {
     <section className="journey-hero">
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#e87952"/><stop offset="15%" stopColor="#e87952"/>
+              <stop offset="15.1%" stopColor="#f2cf55"/><stop offset="32%" stopColor="#f2cf55"/>
+              <stop offset="32.1%" stopColor="#b8dfd4"/><stop offset="49%" stopColor="#b8dfd4"/>
+              <stop offset="49.1%" stopColor="#5a3ba4"/><stop offset="66%" stopColor="#5a3ba4"/>
+              <stop offset="66.1%" stopColor="#e87952"/><stop offset="82%" stopColor="#e87952"/>
+              <stop offset="82.1%" stopColor="#f2cf55"/><stop offset="100%" stopColor="#b8dfd4"/>
+            </linearGradient>
+          </defs>
           <path d="M -20 300 C 90 100 210 115 340 185 S 560 390 680 270 S 860 100 1000 195 S 1210 380 1320 180 S 1500 90 1620 250" />
         </svg>
         <div className="hero-station-label hero-station-one"><span className="hero-station-dot"/>STRANGERS</div>
