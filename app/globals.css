@@ -274,3 +274,11 @@ body{background:#fff5dc;color:#25203b}
  .trail-gallery img{max-height:none!important}
  .hero-station-label img{width:30px!important;height:30px!important;flex-basis:30px!important}
 }
+
+
+.search-group-results{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.search-group-results>span:first-child{font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b7350;margin-right:3px}
+.search-group-chip{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid #d8c9a4;border-radius:999px;background:#fff8e8;color:#57418f;font-size:12px;font-weight:700}
+.backstage-group-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin-top:14px}
+.backstage-group-members label{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(55,43,73,.18);border-radius:10px;background:#fffdf7;cursor:pointer}
+.backstage-group-members input{width:17px;height:17px;accent-color:#5a3ba4}
