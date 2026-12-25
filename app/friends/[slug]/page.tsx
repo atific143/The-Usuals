@@ -66,10 +66,10 @@ export default function FriendJourney() {
     <section className="journey-hero">
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
-          <path d="M -20 310 C 100 80 230 110 350 170 S 560 370 680 270 S 840 90 980 190 S 1190 360 1300 170 S 1470 80 1620 240" />
+          <path d="M -20 300 C 90 100 210 115 340 185 S 560 390 680 270 S 860 100 1000 195 S 1210 380 1320 180 S 1500 90 1620 250" />
         </svg>
         <div className="hero-station-label hero-station-one"><span className="hero-station-dot"/>STRANGERS</div>
-        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:`${Math.min(55+index*20,88)}%`,top:index%2===0?"68%":"22%"}}>
+        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:index===0?"53%":"75%",top:index===0?"72%":"26%"}}>
           <span className="hero-station-dot"/>
           {station.logo_url&&<img src={station.logo_url} alt=""/>}
           {station.name}
