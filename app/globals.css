@@ -654,3 +654,20 @@ body{background:#fff5dc;color:#25203b}
  .journey-hero h1{font-size:clamp(56px,15vw,78px)!important}
  .journey-intro{font-size:17px!important}
 }
+
+
+/* A softer, closer-to-the-photo treatment for memory moments */
+.moments-heading{margin:0 0 26px;max-width:780px}
+.moments-heading .journey-label{display:block;margin-bottom:8px;color:#a29a8a;font-size:9px;letter-spacing:1.5px}
+.moments-heading h2{font:700 clamp(30px,4vw,46px)/1.08 'DM Sans',sans-serif;color:#51409a;letter-spacing:-1px;margin:0}
+.moments-heading h2 em{color:#d98568;font-style:italic}
+.moments-heading>p{font-size:13px;color:#999184;margin:8px 0 0}
+.trail-card{padding:12px!important;display:flex;flex-direction:column;gap:0}
+.trail-image{display:block;width:100%;max-height:360px;object-fit:cover;margin:0!important;border-radius:8px}
+.trail-gallery{margin:0 0 10px!important}
+.trail-copy{padding:10px 4px 3px;text-align:left}
+.trail-copy .trail-tag{font-size:8px;opacity:.7;letter-spacing:1px}
+.trail-copy h3{font-size:19px!important;margin:4px 0 2px!important;font-weight:600!important}
+.trail-copy time{font-size:9px;opacity:.55}
+.trail-copy p{font-size:12px!important;line-height:1.55!important;color:#918a7d!important;margin:4px 0 0!important}
+.photos-of-us-section figure figcaption{display:none!important}
