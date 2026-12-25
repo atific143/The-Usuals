@@ -63,11 +63,11 @@ export default function FriendJourney() {
 
   return <main className="journey-page">
     <header className="journey-nav"><a href="/" className="journey-brand">the usuals<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
-    <section className="journey-hero">
+    <section className="journey-hero" style={{backgroundColor:"#f8f3e7"}}>
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="routeGradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
               <stop offset="0%" stopColor="#e87952"/><stop offset="15%" stopColor="#e87952"/>
               <stop offset="15.1%" stopColor="#f2cf55"/><stop offset="32%" stopColor="#f2cf55"/>
               <stop offset="32.1%" stopColor="#b8dfd4"/><stop offset="49%" stopColor="#b8dfd4"/>
@@ -76,10 +76,10 @@ export default function FriendJourney() {
               <stop offset="82.1%" stopColor="#f2cf55"/><stop offset="100%" stopColor="#b8dfd4"/>
             </linearGradient>
           </defs>
-          <path d="M -20 300 C 90 100 210 115 340 185 S 560 390 680 270 S 860 100 1000 195 S 1210 380 1320 180 S 1500 90 1620 250" />
+          <path d="M -20 300 C 90 100 210 115 340 185 S 560 390 680 270 S 860 100 1000 195 S 1210 380 1320 180 S 1500 90 1620 250" stroke="url(#routeGradient)" strokeWidth="13" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <div className="hero-station-label hero-station-one"><span className="hero-station-dot"/>STRANGERS</div>
-        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:index===0?"68%":"88%",top:index===0?"70%":"31%"}}>
+        {stations.map((station:any,index:number)=><div className="hero-station-label" key={station.id} style={{left:index===0?"80%":"90%",top:index===0?"75%":"34%"}}>
           <span className="hero-station-dot"/>
           {station.logo_url&&<img src={station.logo_url} alt=""/>}
           {station.name}
