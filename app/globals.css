@@ -157,10 +157,10 @@ body{background:#fff5dc;color:#25203b}
 
 
  
-/* Keep the creator credit light and understated */
+/* Make the creator credit bold while retaining its italic style */
 .wordmark small {
-  font-weight: 400;
+  font-weight: 700;
 }
 .footer-top .wordmark small {
-  font-weight: 400;
+  font-weight: 700;
 }
