@@ -229,6 +229,7 @@ export default function Backstage() {
       delete payload.id;
       delete payload.created_at;
       delete payload.updated_at;
+      const friendId=payload.friend_id||null;
       delete payload.friend_id;
       if(active.key==="memories"||active.key==="chaos") payload.image_urls=String(payload.image_urls||"").split("\n").map((x:string)=>x.trim()).filter(Boolean);
       if(active.key==="friends"&&!payload.slug)payload.slug=slugify(payload.name||"");
@@ -312,6 +313,25 @@ export default function Backstage() {
                 {field.hint&&<small className="backstage-hint">{field.hint}</small>}
               </label>)}
             </div>
+            {active.key==="friends"&&editing&&<section className="backstage-people-gallery backstage-stations-editor">
+              <div className="backstage-people-gallery-heading"><FolderOpen size={18}/><div><strong>School & college journey</strong><small>Manage every railway stop for this person. Rename it, change its logo or reorder it here.</small></div></div>
+              {personStations.map((station,index)=><article className="backstage-record" key={station.id}>
+                <div className="backstage-record-no">{String(index+1).padStart(2,"0")}</div><div className="backstage-record-main"><strong>{station.name}</strong><span>{station.station_type||"PLACE"} · {station.is_published?"VISIBLE":"HIDDEN"}</span></div>
+                {station.logo_url&&<img src={station.logo_url} alt="" style={{width:36,height:36,objectFit:"contain"}}/>}
+                <button type="button" onClick={()=>{setStationEditing(station.id);setStationDraft({...station});}} aria-label="Edit station"><Settings2 size={15}/></button>
+                <button type="button" onClick={async()=>{const {error}=await db!.from("friend_stations").delete().eq("id",station.id);if(error)setError(error.message);else setPersonStations(v=>v.filter(x=>x.id!==station.id));}} aria-label="Delete station"><Trash2 size={15}/></button>
+              </article>)}
+              <div className="backstage-fields">
+                <label><span>Station name</span><input value={stationDraft.name||""} onChange={e=>setStationDraft(v=>({...v,name:e.target.value}))} placeholder="e.g. Ideal School"/></label>
+                <label><span>Station type</span><select value={stationDraft.station_type||"school"} onChange={e=>setStationDraft(v=>({...v,station_type:e.target.value}))}>{["beginning","school","college","university","place","milestone"].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+                <label className="wide"><span>Memory at this stop</span><textarea rows={2} value={stationDraft.description||""} onChange={e=>setStationDraft(v=>({...v,description:e.target.value}))}/></label>
+                <label><span>Railway order</span><input type="number" value={stationDraft.sort_order??1} onChange={e=>setStationDraft(v=>({...v,sort_order:Number(e.target.value)}))}/></label>
+                <label><span>School / college logo</span><div className="backstage-upload"><input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;setUploading("station-logo");try{const url=await uploadOne(file,"stations");setStationDraft(v=>({...v,logo_url:url}));}catch(err:any){setError(err.message||"Logo upload failed.");}setUploading(null);}}/><small>{uploading==="station-logo"?"Uploading…":"Upload or replace logo"}</small>{stationDraft.logo_url&&<img className="backstage-preview" src={stationDraft.logo_url} alt="Station logo"/>}</div></label>
+                <label><span>Visible on route</span><span className="backstage-toggle"><input type="checkbox" checked={stationDraft.is_published!==false} onChange={e=>setStationDraft(v=>({...v,is_published:e.target.checked}))}/><span>{stationDraft.is_published!==false?"Yes":"No"}</span></span></label>
+              </div>
+              <button type="button" className="backstage-save" disabled={!stationDraft.name?.trim()||!!uploading} onClick={async()=>{const payload={...stationDraft,friend_id:editing,sort_order:Number(stationDraft.sort_order)||1,happened_at:stationDraft.happened_at||null};const q=stationEditing?db!.from("friend_stations").update(payload).eq("id",stationEditing):db!.from("friend_stations").insert(payload);const {data,error}=await q.select().single();if(error){setError(error.message);return;}setPersonStations(v=>(stationEditing?v.map(x=>x.id===data.id?data:x):[...v,data]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)));setStationEditing(null);setStationDraft({name:"",station_type:"school",description:"",logo_url:"",sort_order:personStations.length+2,is_published:true});setNotice("Journey station saved.");}}><Save size={15}/>{stationEditing?"Save station changes":"Add station"}</button>
+              <small className="backstage-hint">Save the person first. Then add or edit their school and college stops here. No separate Journey Stations section.</small>
+            </section>}
             {active.key==="friends"&&<section className="backstage-people-gallery">
               <div className="backstage-people-gallery-heading"><Camera size={18}/><div><strong>Photos of Us</strong><small>Upload shared photos right here while editing this person.</small></div></div>
               {existingPeoplePhotos.length>0&&<div className="backstage-existing-photos"><span>ALREADY IN THIS PERSON’S GALLERY</span><div>{existingPeoplePhotos.map((url,i)=><img key={url+i} src={url} alt="Existing gallery photo"/> )}</div></div>}
@@ -320,6 +340,11 @@ export default function Backstage() {
               <label className="backstage-gallery-field"><span>Photo set title (optional)</span><input value={peoplePhotoTitle} onChange={e=>setPeoplePhotoTitle(e.target.value)} placeholder="e.g. Our CUET visit"/></label>
               <label className="backstage-gallery-field"><span>Caption (optional)</span><textarea rows={2} value={peoplePhotoCaption} onChange={e=>setPeoplePhotoCaption(e.target.value)} placeholder="A little story behind these photos…"/></label>
               <small className="backstage-hint">New photos are attached to this person when you save the profile. They will appear in their own Photos of Us gallery.</small>
+            </section>}
+            {active.key==="groups"&&<section className="backstage-people-gallery">
+              <div className="backstage-people-gallery-heading"><Users size={18}/><div><strong>Who's in this group?</strong><small>Select as many people as belong to this group.</small></div></div>
+              <div className="backstage-group-members">{friends.map(person=><label key={person.id}><input type="checkbox" checked={groupPeople.includes(person.id)} onChange={e=>setGroupPeople(v=>e.target.checked?[...v,person.id]:v.filter(id=>id!==person.id))}/><span>{person.name}</span></label>)}</div>
+              <small className="backstage-hint">Every selected person will show this group on their profile.</small>
             </section>}
             <button className="backstage-save" disabled={busy||!!uploading}><Save size={17}/>{busy?"SAVING…":editing?"SAVE CHANGES":"SAVE TO THE ARCHIVE"}</button>
           </form>
