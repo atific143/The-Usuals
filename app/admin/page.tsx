@@ -34,13 +34,13 @@ const sections: Section[] = [
     {key:"cover_url",label:"Story photo",type:"file"},
     {key:"is_published",label:"Show on their page",type:"boolean"}
   ]},
-  { key:"memories",label:"Memories",icon:Camera,table:"memories",description:"Photo moments, captions and dates.",fields:[
+  { key:"memories",label:"Photos of Us",icon:Camera,table:"memories",description:"Upload photos for a specific friend. They will appear in that person’s Photos of Us gallery and along the friendship trail.",fields:[
     {key:"title",label:"Memory title"},{key:"caption",label:"Caption / context",type:"textarea"},
     {key:"memory_date",label:"When was this?",type:"date"},
     {key:"category",label:"Category",type:"select",options:[{value:"memory",label:"Memory"},{value:"funny",label:"Funny"},{value:"school",label:"School"},{value:"trip",label:"Trip"},{value:"celebration",label:"Celebration"}]},
-    {key:"friend_id",label:"Belongs to which person?",type:"select"},
+    {key:"friend_id",label:"Whose Photos of Us?",type:"select",hint:"Choose the friend whose personal page should show these photos. Each upload is kept on that friend’s page only."},
     {key:"group_id",label:"Related group (optional)",type:"select"},
-    {key:"image_urls",label:"Photos",type:"images",hint:"Choose multiple photos. They'll be uploaded to your media library."},
+    {key:"image_urls",label:"Upload photos together",type:"images",hint:"Choose multiple photos at once. Add a title and caption, then save to place them in the selected friend’s gallery."},
     {key:"is_published",label:"Show on their page",type:"boolean"}
   ]},
   { key:"groups",label:"Friend groups",icon:FolderOpen,table:"friend_groups",description:"The little gangs, group chats and shared chaos.",fields:[
