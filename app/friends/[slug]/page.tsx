@@ -125,7 +125,7 @@ export default function FriendJourney() {
       <p className="track-lede">Little moments, familiar faces, and memories I want to keep.</p>
       {memories.some((m:any)=>Array.isArray(m.image_urls)&&m.image_urls.length>0) ? <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:"14px",marginTop:"28px"}}>
         {memories.flatMap((m:any)=>(Array.isArray(m.image_urls)?m.image_urls:[]).map((src:string,i:number)=>({src,title:m.title,caption:m.caption,key:m.id+"-"+i}))).map((photo:any)=><figure key={photo.key} style={{margin:0,background:"var(--card, #fff)",padding:"10px",borderRadius:"14px",transform:"rotate(-0.5deg)"}}>
-          <img src={photo.src} alt={photo.title||"A photo of us"} loading="lazy" style={{display:"block",width:"100%",aspectRatio:"4 / 5",objectFit:"cover",borderRadius:"9px"}}/>
+          <img src={photo.src} alt={photo.title||"A photo of us"} loading="lazy" style={{display:"block",width:"100%",height:"auto",maxHeight:"520px",aspectRatio:"auto",objectFit:"contain",background:"#f6f2e9",borderRadius:"9px"}}/>
         </figure>)}
       </div> : <div className="empty-trail"><Camera size={30}/><p>Our photos are waiting to be added.</p><span>When I add pictures of us, they’ll live here.</span></div>}
     </section>
