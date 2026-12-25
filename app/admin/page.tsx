@@ -276,7 +276,7 @@ export default function Backstage() {
   return <main className="backstage-app">
     <header className="backstage-topbar"><a className="backstage-brand" href="/">the usuals<span>.</span><small> / BACKSTAGE</small></a><div className="backstage-user"><span>ATIF / ADMIN</span><button onClick={()=>db?.auth.signOut()} aria-label="Sign out"><LogOut size={17}/></button></div></header>
     <div className="backstage-layout">
-      <aside className="backstage-sidebar"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.map(s=><button key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/>{s.label}<ChevronDown size={13}/></button>)}<div className="backstage-sidebar-note">Made with a lot of memories<br/>and very little organisation. ♡</div></aside>
+      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.map(s=><button type="button" key={s.key} aria-current={sectionKey===s.key?"page":undefined} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>)}</nav>
       <section className="backstage-content">
         <div className="backstage-heading"><div><p className="backstage-kicker">THE BACKSTAGE / {active.key.toUpperCase()}</p><h1>{active.label}<span>.</span></h1><p>{active.description}</p></div><div className="backstage-total">{String(rows.length).padStart(2,"0")}<small>IN THE FILES</small></div></div>
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
