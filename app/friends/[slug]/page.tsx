@@ -78,8 +78,8 @@ export default function FriendJourney() {
           </defs>
           <path d="M -20 300 C 90 100 210 115 340 185 S 560 390 680 270 S 860 100 1000 195 S 1210 380 1320 180 S 1500 90 1620 250" stroke="url(#routeGradient)" strokeWidth="13" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <div className="hero-station-label hero-station-one"><span className="hero-station-dot"/>STRANGERS</div>
-        {stations.map((station:any,index:number)=><div className={"hero-station-label hero-station-"+index} key={station.id} style={{left:index===0?"70%":"88%",top:index===0?"58%":"24%"}}>
+        <div className="hero-station-label hero-station-one" style={{left:"50%",top:"33%"}}><span className="hero-station-dot"/>STRANGERS</div>
+        {stations.map((station:any,index:number)=><div className={"hero-station-label hero-station-"+index} key={station.id} style={{left:index===0?"70%":"88%",top:index===0?"57%":"17%"}}>
           <span className="hero-station-dot"/>
           {station.logo_url&&<img src={station.logo_url} alt=""/>}
           {station.name}
