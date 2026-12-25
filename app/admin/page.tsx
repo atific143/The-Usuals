@@ -216,21 +216,24 @@ export default function Backstage() {
         const {data,error}=await db.from(active.table).insert(payload).select().single();
         if(error)throw error;saved=data;
       }
-      if(active.key==="stories"&&friendId){
-        await db.from("story_friends").delete().eq("story_id",saved.id);
-        const {error}=await db.from("story_friends").insert({story_id:saved.id,friend_id:friendId});if(error)throw error;
+      if(active.key==="stories"){
+        const {error:deleteError}=await db.from("story_friends").delete().eq("story_id",saved.id);if(deleteError)throw deleteError;
+        if(friendId){const {error}=await db.from("story_friends").insert({story_id:saved.id,friend_id:friendId});if(error)throw error;}
       }
-      if(active.key==="memories"&&friendId){
-        await db.from("memory_friends").delete().eq("memory_id",saved.id);
-        const {error}=await db.from("memory_friends").insert({memory_id:saved.id,friend_id:friendId});if(error)throw error;
+      if(active.key==="memories"){
+        const {error:deleteError}=await db.from("memory_friends").delete().eq("memory_id",saved.id);if(deleteError)throw deleteError;
+        if(friendId){const {error}=await db.from("memory_friends").insert({memory_id:saved.id,friend_id:friendId});if(error)throw error;}
       }
-      if(active.key==="groups"&&friendId){
-        await db.from("friend_group_members").delete().eq("group_id",saved.id);
-        const {error}=await db.from("friend_group_members").insert({group_id:saved.id,friend_id:friendId});if(error)throw error;
+      if(active.key==="groups"){
+        const {error:deleteError}=await db.from("friend_group_members").delete().eq("group_id",saved.id);if(deleteError)throw deleteError;
+        if(friendId){const {error}=await db.from("friend_group_members").insert({group_id:saved.id,friend_id:friendId});if(error)throw error;}
       }
-      if(active.key==="institutions"&&friendId){
-        const {error}=await db.from("friend_institutions").upsert({institution_id:saved.id,friend_id:friendId,note:form.note||null,from_year:form.from_year?Number(form.from_year):null,to_year:form.to_year?Number(form.to_year):null});
-        if(error)throw error;
+      if(active.key==="institutions"){
+        const {error:deleteError}=await db.from("friend_institutions").delete().eq("institution_id",saved.id);if(deleteError)throw deleteError;
+        if(friendId){
+          const {error}=await db.from("friend_institutions").insert({institution_id:saved.id,friend_id:friendId,note:form.note||null,from_year:form.from_year?Number(form.from_year):null,to_year:form.to_year?Number(form.to_year):null});
+          if(error)throw error;
+        }
       }
       setNotice(editing?"Changes saved.":"Added to the archive.");
       setEditing(null);setForm(blank(active));await refresh();
