@@ -473,3 +473,7 @@ body{background:#fff5dc;color:#25203b}
 .friend-transition-dots i:nth-child(2){animation-delay:.18s}.friend-transition-dots i:nth-child(3){animation-delay:.36s}
 @keyframes transitionDot{to{opacity:.25;transform:translateY(-4px)}}
 @media(max-width:760px){.wordmark small{font-size:10px}.ticker-track{animation-duration:16s}.footer .wordmark small{display:none}}
+
+/* A separate lavender highlight for the friendships that became memories. */
+.intro-grid p.intro-memory-highlight{color:#70519a;background:#eee7f6;border-left:4px solid #9b79c4;padding:18px 20px;margin:22px 0;font-weight:600;line-height:1.9;box-shadow:4px 5px 0 #d9cbe9;transform:rotate(-.35deg)}
+@media(max-width:760px){.intro-grid p.intro-memory-highlight{padding:15px 16px;margin:18px 0;}}
