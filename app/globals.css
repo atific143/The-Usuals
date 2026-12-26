@@ -749,3 +749,9 @@ body{background:#fff5dc;color:#25203b}
   .photos-of-us-section .photo-memory-item,
   .photos-of-us-section figure { padding: 0 !important; }
 }
+
+
+/* The full Takrim hero introduction is intentionally bold. */
+.journey-pretitle{font-weight:800!important}
+.journey-hero h1{font-weight:800!important}
+.journey-intro{font-weight:700!important}
