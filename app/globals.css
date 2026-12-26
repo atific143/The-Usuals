@@ -457,8 +457,8 @@ body{background:#fff5dc;color:#25203b}
 .wordmark small{display:inline-block;margin-left:7px;font:700 12px 'DM Sans',sans-serif;letter-spacing:.1px;color:var(--ink)}
 .footer .wordmark small{color:#f4f0e7}
 .ticker{overflow:hidden!important}
-.ticker-track{display:flex;width:max-content;align-items:center;will-change:transform;animation:marqueeLoop 18s linear infinite}
-.ticker-track>span{display:block;flex:0 0 auto;padding-right:32px}
+.ticker .ticker-track{display:flex;width:max-content;align-items:center;will-change:transform;animation:marqueeLoop 18s linear infinite!important}
+.ticker-track>span{display:block;flex:0 0 auto;padding-right:32px;margin:0!important;color:inherit!important}
 .ticker-track span span{display:inline;margin:0 24px;color:#fff}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes marqueeLoop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
