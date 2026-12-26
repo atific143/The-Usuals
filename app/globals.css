@@ -710,3 +710,42 @@ body{background:#fff5dc;color:#25203b}
  .photo-memory-grid:has(.photo-memory-item:only-child) .photo-memory-item{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.photo-memory-item{transition:none!important}}
+
+
+/* Photos of Us: keep the outline tight to the actual photo, with no extra mat/frame. */
+.photos-of-us-section .photo-memory-item,
+.photos-of-us-section figure {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  border: 2px solid #fff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+.photos-of-us-section .photo-memory-item img,
+.photos-of-us-section figure img {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 720px !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.photos-of-us-section .photo-memory-grid {
+  align-items: start !important;
+  justify-items: start !important;
+}
+.photos-of-us-section .photo-memory-grid:has(.photo-memory-item:only-child) .photo-memory-item {
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+@media(max-width:760px) {
+  .photos-of-us-section .photo-memory-item,
+  .photos-of-us-section figure { padding: 0 !important; }
+}
