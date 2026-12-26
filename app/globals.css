@@ -411,3 +411,15 @@ body{background:#fff5dc;color:#25203b}
 .hero-station-dot{position:absolute!important;left:50%!important;bottom:-18px!important;transform:translateX(-50%)!important;width:12px!important;height:12px!important;flex:0 0 12px!important;border:2px solid #fff!important;border-radius:50%!important;background:#e87952!important;box-shadow:0 0 0 2px #5a3ba4!important}
 @media(max-width:760px){.journey-hero-inner{grid-template-columns:104px minmax(0,1fr)!important;column-gap:16px!important;padding:0 20px!important}.journey-avatar{width:100px!important;height:100px!important;grid-row:2/6!important}.journey-hero h1{font-size:clamp(36px,9vw,58px)!important}.journey-intro{font-size:14px!important}.journey-hero{min-height:640px!important}.hero-station-label{font-size:8px!important;padding:5px 6px!important;gap:4px!important;max-width:135px!important}.hero-station-label img{width:23px!important;height:23px!important;flex-basis:23px!important}}
 @media(max-width:420px){.journey-hero-inner{grid-template-columns:82px minmax(0,1fr)!important;column-gap:12px!important}.journey-avatar{width:80px!important;height:80px!important}.journey-hero h1{font-size:35px!important}.journey-eyebrow{font-size:9px!important}}
+
+
+/* Keep the STRANGERS station clear of the profile text while anchored to the route. */
+.hero-station-one{
+  left:64%!important;
+  top:41%!important;
+  z-index:6!important;
+  background:#fffaf0f5!important;
+  color:#51443a!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
