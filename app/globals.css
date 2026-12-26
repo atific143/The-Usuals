@@ -477,3 +477,7 @@ body{background:#fff5dc;color:#25203b}
 /* A separate lavender highlight for the friendships that became memories. */
 .intro-grid p.intro-memory-highlight{color:#70519a;background:#eee7f6;border-left:4px solid #9b79c4;padding:18px 20px;margin:22px 0;font-weight:600;line-height:1.9;box-shadow:4px 5px 0 #d9cbe9;transform:rotate(-.35deg)}
 @media(max-width:760px){.intro-grid p.intro-memory-highlight{padding:15px 16px;margin:18px 0;}}
+
+
+/* Playful Banglish welcome note beside the moving ticker. */
+.ticker-welcome{width:fit-content;max-width:calc(100% - 36px);margin:16px auto 10px;padding:9px 18px;background:#c9b6ff;color:#35234f;border:2px dashed #5938a8;border-radius:999px;font:600 12px 'DM Sans',sans-serif;letter-spacing:.1px;transform:rotate(-1deg);box-shadow:4px 4px 0 #ff5b35}.ticker-welcome>span{color:#ff5b35;margin-right:7px;font-size:15px}@media(max-width:600px){.ticker-welcome{font-size:10px;line-height:1.5;text-align:center;padding:8px 13px;border-radius:18px;margin-top:12px}}
