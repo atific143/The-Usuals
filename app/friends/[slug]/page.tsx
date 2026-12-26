@@ -51,13 +51,32 @@ export default function FriendJourney() {
     return () => { alive = false; };
   },[params.slug]);
 
+  const featuredStory = useMemo(() => {
+    const personal = String(friend?.personal_thoughts || "").toLowerCase();
+    if (!personal.trim()) return null;
+    const words = new Set(personal.match(/[a-z0-9]+/g) || []);
+    if (words.size < 12) return null;
+    return stories.find((story:any) => {
+      const body = String(story.body || "").toLowerCase();
+      const storyWords = new Set(body.match(/[a-z0-9]+/g) || []);
+      if (storyWords.size < 12) return false;
+      let shared = 0;
+      words.forEach((word:string) => { if (storyWords.has(word)) shared++; });
+      return shared / Math.min(words.size, storyWords.size) >= 0.28;
+    }) || null;
+  },[friend,stories]);
+
+  const featuredThought = featuredStory && String(featuredStory.body || "").length > String(friend?.personal_thoughts || "").length
+    ? featuredStory.body
+    : friend?.personal_thoughts;
+
   const moments = useMemo(() => {
     const all = [
-      ...stories.map((x:any)=>({kind:"story",date:x.happened_at||x.created_at,title:x.title,body:x.body,image:x.cover_url,tag:"A SHARED STORY"})),
+      ...stories.filter((x:any)=>!featuredStory || x.id!==featuredStory.id).map((x:any)=>({kind:"story",date:x.happened_at||x.created_at,title:x.title,body:x.body,image:x.cover_url,tag:"A SHARED STORY"})),
       ...memories.map((x:any)=>({kind:"memory",date:x.memory_date||x.created_at,title:x.title,body:x.caption,images:x.image_urls,tag:"A LITTLE MEMORY"})),
     ];
     return all.sort((a:any,b:any)=>String(a.date||"9999").localeCompare(String(b.date||"9999")));
-  },[stories,memories,schools]);
+  },[stories,memories,featuredStory]);
 
   if (loading) return <main className="journey-loading"><span>aYearOfUss</span><h1>Finding your chapter...</h1><div className="loading-path"/></main>;
   if (loadError) return <main className="journey-loading"><span>aYearOfUss</span><h1>My archive is taking a moment.</h1><p>{loadError}</p><a href="/">← Back to my little archive</a></main>;
@@ -101,7 +120,7 @@ export default function FriendJourney() {
 
     <section className="thought-section">
       <div className="journey-label">01 / WHAT YOU MEAN TO MY LIFE</div>
-      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>to my life.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atif</span></div>
+      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>to my life.</h2><p>{featuredThought||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atif</span></div>
     </section>
 
     {moments.length>0&&<section className="journey-track-section">
