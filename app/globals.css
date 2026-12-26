@@ -887,7 +887,7 @@ body{background:#fff5dc;color:#25203b}
    Keep Hazera Taju College and all other hero elements unchanged. */
 .journey-hero .hero-railway-background .hero-station-0 {
   left: 52% !important;
-  top: 74% !important;
+  top: 36% !important;
 }
 .journey-hero .hero-railway-background .hero-station-1 {
   left: 84% !important;
@@ -896,7 +896,7 @@ body{background:#fff5dc;color:#25203b}
 @media (max-width: 760px) {
   .journey-hero .hero-railway-background .hero-station-0 {
     left: 56% !important;
-    top: 74% !important;
+    top: 36% !important;
   }
   .journey-hero .hero-railway-background .hero-station-1 {
     left: 82% !important;
