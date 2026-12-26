@@ -41,7 +41,7 @@ export default function Home() {
       </div>
     </section>
 
-    <div className="ticker"><div>THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span></div></div>
+    <div className="ticker"><div className="ticker-track"><span>THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span><span aria-hidden="true">THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span></div></div>
 
     <section className="intro-section wrap" id="about">
       <div className="section-kicker">a note from me, Atifur <span>✳ written somewhere between memories</span></div>
