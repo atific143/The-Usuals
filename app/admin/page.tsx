@@ -111,17 +111,24 @@ export default function Backstage() {
     if(!db){setAuthLoading(false);setAuthError("Supabase connection is not configured for this deployment.");return;}
     let alive=true;
     const check=async()=>{
-      const {data:{user:current}}=await db.auth.getUser();
-      if(!alive)return;
-      setUser(current);
-      if(current){
-        const {data,error:roleError}=await db.from("app_admins").select("user_id").eq("user_id",current.id).maybeSingle();
+      try{
+        const {data:{user:current},error:authCheckError}=await db.auth.getUser();
+        if(authCheckError) throw authCheckError;
         if(!alive)return;
-        setIsAdmin(!!data && !roleError);
-      } else setIsAdmin(false);
-      setAuthLoading(false);
+        setUser(current);
+        if(current){
+          const {data,error:roleError}=await db.from("app_admins").select("user_id").eq("user_id",current.id).maybeSingle();
+          if(roleError) throw roleError;
+          if(!alive)return;
+          setIsAdmin(!!data);
+        } else setIsAdmin(false);
+      }catch(e:any){
+        if(alive){setIsAdmin(false);setAuthError(e?.message||"Could not connect to the admin service. Please reload and try again.");}
+      }finally{
+        if(alive)setAuthLoading(false);
+      }
     };
-    check();
+    void check();
     const {data:{subscription}}=db.auth.onAuthStateChange((_event,session)=>{
       // Defer the profile lookup so it doesn't run inside Supabase's auth event lock.
       setTimeout(async()=>{
@@ -144,9 +151,11 @@ export default function Backstage() {
     e.preventDefault();if(!db)return;
     setBusy(true);setAuthError("");
     if(loginId.trim().toLowerCase()!==ADMIN_LOGIN_ID){setAuthError("That administrator ID is not recognised.");setBusy(false);return;}
-    const {error}=await db.auth.signInWithPassword({email:ADMIN_LOGIN_EMAIL,password});
-    if(error)setAuthError(error.message);
-    setBusy(false);
+    try{
+      const {error}=await db.auth.signInWithPassword({email:ADMIN_LOGIN_EMAIL,password});
+      if(error)throw error;
+    }catch(e:any){setAuthError(e?.message||"Sign-in failed. Please try again.");}
+    finally{setBusy(false);}
   }
 
   async function uploadOne(file:File,folder:string){
@@ -307,8 +316,9 @@ export default function Backstage() {
   return <main className="backstage-app">
     <header className="backstage-topbar"><a className="backstage-brand" href="/">the usuals<span>.</span><small> / BACKSTAGE</small></a><div className="backstage-user"><span>ATIF / ADMIN</span><button onClick={()=>db?.auth.signOut()} aria-label="Sign out"><LogOut size={17}/></button></div></header>
     <div className="backstage-layout">
-      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.map(s=><button type="button" key={s.key} aria-current={sectionKey===s.key?"page":undefined} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>)}</nav>
+      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.filter(s=>s.key==="friends"||s.key==="groups").map(s=>{const selected=s.key==="groups"?sectionKey==="groups":sectionKey!=="groups";return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}</nav>
       <section className="backstage-content">
+        {sectionKey!=="groups"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","letters","chaos"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
         <div className="backstage-heading"><div><p className="backstage-kicker">THE BACKSTAGE / {active.key.toUpperCase()}</p><h1>{active.label}<span>.</span></h1><p>{active.description}</p></div><div className="backstage-total">{String(rows.length).padStart(2,"0")}<small>IN THE FILES</small></div></div>
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
         {error&&<div className="backstage-error">{error}</div>}
