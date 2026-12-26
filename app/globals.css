@@ -282,3 +282,11 @@ body{background:#fff5dc;color:#25203b}
 .backstage-group-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin-top:14px}
 .backstage-group-members label{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(55,43,73,.18);border-radius:10px;background:#fffdf7;cursor:pointer}
 .backstage-group-members input{width:17px;height:17px;accent-color:#5a3ba4}
+
+
+/* Keep the Backstage navigation simple: People and Groups only. */
+.backstage-people-subnav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0 0 16px;border-bottom:1px solid rgba(55,43,73,.14)}
+.backstage-people-subnav>span{font:10px 'DM Mono',monospace;letter-spacing:1.2px;color:#8b7350;margin-right:8px}
+.backstage-people-subnav button{border:1px solid rgba(55,43,73,.16);border-radius:999px;background:#fffdf7;color:#574b67;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.backstage-people-subnav button.active{background:#34294b;border-color:#34294b;color:#fff}
+@media(max-width:760px){.backstage-people-subnav{gap:6px}.backstage-people-subnav button{padding:7px 10px;font-size:11px}}
