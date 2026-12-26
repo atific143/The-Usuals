@@ -555,3 +555,133 @@ body{background:#fff5dc;color:#25203b}
  .people-section .input-row input{font-size:15px}
  .people-section .find-doodle{right:18px;top:12px;font-size:38px}
 }
+
+
+/* 2026 friendship pages: colourful scrapbook journey refresh */
+.journey-page{background:#fff8ec!important;color:#30243b!important;overflow:hidden}
+.journey-nav{height:76px!important;padding-inline:clamp(20px,5vw,84px)!important;background:#fff8ec!important;border-bottom:2px dashed #ddc9e9!important}
+.journey-brand{font-size:29px!important;color:#352445!important}
+.back-link{padding:11px 15px!important;border:1px solid #d8c4e9!important;border-radius:999px!important;background:#f0e8fb!important;color:#64458f!important;font-weight:700!important}
+.journey-hero{min-height:620px!important;isolation:isolate!important;background:radial-gradient(circle at 78% 18%,#ffe0a8 0 8%,transparent 8.5%),radial-gradient(circle at 12% 82%,#d6eddf 0 12%,transparent 12.5%),linear-gradient(125deg,#f7e9ff 0%,#fff3df 52%,#e5f1e5 100%)!important}
+.journey-hero:before{content:"";position:absolute;inset:18px;border:1.5px dashed #b99bd2;border-radius:34px;pointer-events:none;z-index:2;opacity:.65}
+.journey-hero-inner{max-width:1500px!important}
+.journey-eyebrow{display:inline-flex!important;width:max-content!important;padding:9px 13px!important;border-radius:999px!important;background:#fff9ed!important;color:#8056a8!important;font-weight:700!important;box-shadow:3px 3px 0 #dfc9ec!important}
+.journey-avatar{width:190px!important;height:190px!important;border-radius:28px 36px 24px 38px!important;border:9px solid #fffaf1!important;background:#f6c9b8!important;box-shadow:9px 12px 0 #c8b1df,0 18px 40px #5d3f7724!important;transform:rotate(-4deg) translateX(-12px)!important}
+.journey-avatar img{border-radius:18px!important}
+.journey-avatar span{font-size:76px!important;color:#7a4e8c!important}
+.journey-pretitle{color:#8d6aa8!important;font-weight:700!important}
+.journey-hero h1{font:800 clamp(58px,8vw,112px)/.92 'DM Sans',sans-serif!important;letter-spacing:-.075em!important;color:#342341!important;text-shadow:3px 4px 0 #fff7e9!important}
+.journey-hero h1 span{color:#ff684b!important}
+.journey-intro{font:italic 18px/1.65 'Playfair Display',serif!important;color:#735d7d!important;max-width:650px!important}
+.journey-scroll{display:inline-flex!important;align-items:center!important;gap:12px!important;padding:10px 15px!important;margin-top:26px!important;border-radius:999px!important;background:#fff8ed!important;color:#7d5d9b!important;font-weight:700!important}
+.journey-scroll span{margin:0!important}
+.hero-railway-background{opacity:.72!important}
+.hero-railway-svg{opacity:.5!important;filter:drop-shadow(0 5px 0 #fff9e9)!important}
+.hero-station-label{border:2px solid #fff!important;border-radius:15px!important;background:#fff9ed!important;box-shadow:4px 5px 0 #cdb8df!important;color:#5b426f!important;padding:8px 12px!important;font-weight:800!important}
+.hero-station-dot{background:#ff684b!important;box-shadow:0 0 0 3px #fff!important}
+.hero-orbit{border:2px dashed #b99bd2!important;opacity:.42!important}
+.thought-section{max-width:1180px!important;padding:88px 30px!important;position:relative}
+.thought-section>.journey-label,.journey-track-section>.route-moments>.moments-heading .journey-label,.journey-extra>.journey-label{display:inline-flex!important;padding:8px 13px!important;border-radius:999px!important;background:#e9def8!important;color:#77539a!important;font-weight:700!important}
+.thought-card{position:relative!important;max-width:900px!important;margin:24px 0 0 auto!important;padding:clamp(28px,5vw,58px)!important;border:2px solid #e8d9f3!important;border-radius:30px 30px 10px 30px!important;background:linear-gradient(135deg,#fffdf8,#fff3e9)!important;box-shadow:10px 12px 0 #e6d9f0!important}
+.thought-card>svg{width:42px!important;height:42px!important;padding:10px!important;border-radius:14px!important;background:#ffe0d2!important;color:#f06445!important}
+.thought-card h2{font:800 clamp(34px,5vw,58px)/1 'DM Sans',sans-serif!important;letter-spacing:-.06em!important;color:#392749!important}
+.thought-card p{font-size:15px!important;line-height:2!important;color:#74667b!important}
+.thought-card>span{display:inline-block!important;padding:9px 14px!important;border-radius:999px!important;background:#e2f0dc!important;color:#53744e!important}
+.journey-track-section{max-width:1200px!important;padding:78px 30px 100px!important}
+.moments-heading{position:relative!important;margin-bottom:42px!important;padding:clamp(25px,4vw,45px)!important;border-radius:30px!important;background:linear-gradient(110deg,#f9e1d6,#f5e9ff 65%,#e4f0df)!important}
+.moments-heading h2,.journey-extra>h2{font:800 clamp(38px,5vw,64px)/1 'DM Sans',sans-serif!important;letter-spacing:-.065em!important;color:#352342!important;margin:20px 0 12px!important}
+.moments-heading h2 em,.journey-extra>h2 em{color:#f06445!important;font-style:normal!important}
+.moments-heading p{font-size:14px!important;color:#7e6d82!important}
+.route-moments{position:relative}
+.trail-stop{padding-bottom:52px!important}
+.trail-card{position:relative!important;border:2px solid #eee1f4!important;border-radius:22px 22px 22px 8px!important;background:#fffdf8!important;box-shadow:7px 8px 0 #e6d9ef!important;padding:14px!important;transition:transform .2s ease,box-shadow .2s ease!important}
+.trail-card:hover{transform:translateY(-4px) rotate(-.4deg)!important;box-shadow:10px 12px 0 #dfcceb!important}
+.trail-dot{width:42px!important;height:42px!important;border:5px solid #fff8ec!important;background:#f06445!important;box-shadow:0 0 0 2px #bda4d6!important;font-weight:800!important}
+.trail-card h3{font:800 25px/1.1 'DM Sans',sans-serif!important;letter-spacing:-.04em!important;color:#392747!important}
+.trail-tag{display:inline-flex!important;padding:6px 9px!important;border-radius:999px!important;background:#e9def8!important;color:#79549d!important;font-weight:700!important}
+.trail-card time{display:inline-block!important;margin-top:4px!important;padding:5px 8px!important;border-radius:7px!important;background:#f8edcf!important;color:#92743a!important}
+.trail-card p{font-size:13px!important;line-height:1.85!important;color:#766b7a!important}
+.trail-image,.trail-gallery img{border-radius:13px!important}
+.mountain-line{width:4px!important;background:repeating-linear-gradient(to bottom,#ef987c 0 14px,#e1c9ef 14px 28px,#a9cfae 28px 42px)!important}
+.trail-finish{border:2px dashed #d5c2e8!important;border-radius:18px!important;background:#fff8ed!important;box-shadow:5px 5px 0 #e6d9ef!important}
+.journey-extra{max-width:1180px!important;padding:78px 30px!important;border-top:2px dashed #e3d5ec!important}
+.journey-extra>h2{margin-top:20px!important}
+.track-lede{font-size:14px!important;color:#7b6b7e!important}
+.photos-of-us-section{max-width:none!important;padding-left:max(30px,calc((100vw - 1120px)/2))!important;padding-right:max(30px,calc((100vw - 1120px)/2))!important;background:#f5edff!important}
+.photos-of-us-section figure{border:2px solid #fff!important;border-radius:18px!important;box-shadow:7px 8px 0 #d8c8ea!important;transition:transform .2s ease!important}
+.photos-of-us-section figure:nth-child(3n+1){transform:rotate(-1.5deg)!important}
+.photos-of-us-section figure:nth-child(3n+2){transform:rotate(1.2deg)!important}
+.photos-of-us-section figure:nth-child(3n){transform:rotate(-.4deg)!important}
+.photos-of-us-section figure:hover{transform:translateY(-5px) rotate(0)!important}
+.photos-of-us-section figure img{border-radius:10px!important}
+.group-card,.letter-card{border:2px solid #eee1f4!important;border-radius:20px!important;background:#fffdf8!important;box-shadow:6px 7px 0 #e8dcef!important}
+.group-card>img{height:210px!important}
+.group-card h3,.letter-card h3{font:800 24px 'DM Sans',sans-serif!important;letter-spacing:-.04em!important;color:#392747!important}
+.group-card p,.letter-card p{font-size:13px!important;line-height:1.8!important;color:#776b7d!important}
+.group-card span,.letter-card span{display:inline-flex!important;padding:6px 9px!important;border-radius:999px!important;background:#ffe2d5!important;color:#a6533d!important;font-weight:700!important}
+.letters-section{max-width:none!important;background:#fff0e5!important;padding-left:max(30px,calc((100vw - 1120px)/2))!important;padding-right:max(30px,calc((100vw - 1120px)/2))!important}
+.letters-section .letter-card{background:#fffaf3!important}
+.journey-footer{position:relative!important;overflow:hidden!important;background:#342442!important;padding:75px 20px!important}
+.journey-footer:before{content:"✳  ♡  ✳  ♡  ✳";position:absolute;top:12px;left:0;right:0;text-align:center;color:#a98ac5;font-size:25px;letter-spacing:20px;opacity:.45}
+.journey-footer>span{font:800 32px 'DM Sans',sans-serif!important;letter-spacing:-.05em!important}
+.journey-footer p{font-size:18px!important;color:#e5d5ef!important}
+.journey-footer small{padding:8px 13px!important;border-radius:999px!important;background:#514064!important;color:#ffd0b8!important}
+.journey-footer a{padding:12px 17px!important;border-radius:999px!important;background:#ffb18f!important;color:#402b4d!important;font-weight:800!important}
+.journey-loading{background:radial-gradient(circle at 20% 20%,#f9d9cb,transparent 35%),radial-gradient(circle at 80% 75%,#d9c8f0,transparent 35%),#fff8ec!important;color:#392747!important}
+.journey-loading>span{font:800 27px 'DM Sans',sans-serif!important}
+.journey-loading h1{font:800 clamp(30px,6vw,48px) 'DM Sans',sans-serif!important;letter-spacing:-.05em!important}
+.loading-path{height:7px!important;border-radius:999px!important;background:linear-gradient(90deg,#ff8b70,#b89ad7,#9dc99d)!important;box-shadow:0 4px 0 #e6d8ef!important}
+@media(max-width:760px){
+ .journey-nav{height:66px!important;padding:0 16px!important}
+ .journey-brand{font-size:23px!important}
+ .journey-hero{min-height:680px!important;padding:75px 14px 55px!important}
+ .journey-hero:before{inset:10px;border-radius:23px}
+ .journey-hero-inner{grid-template-columns:88px minmax(0,1fr)!important;column-gap:15px!important;padding:0 20px!important}
+ .journey-avatar{width:82px!important;height:82px!important;border-width:6px!important;transform:rotate(-4deg) translateX(-5px)!important}
+ .journey-avatar span{font-size:40px!important}
+ .journey-pretitle{font-size:8px!important}
+ .journey-hero h1{font-size:clamp(34px,9vw,54px)!important;letter-spacing:-.07em!important;overflow-wrap:anywhere}
+ .journey-intro{font-size:13px!important;line-height:1.55!important}
+ .journey-scroll{grid-column:1/-1!important;justify-self:start!important;margin-top:18px!important;font-size:8px!important}
+ .hero-station-label{font-size:8px!important;max-width:120px!important;white-space:normal!important;text-align:center}
+ .thought-section{padding:60px 20px!important}
+ .thought-card{margin:20px 0 0!important;padding:25px 21px!important;border-radius:22px 22px 8px 22px!important}
+ .thought-card h2{font-size:37px!important}
+ .thought-card p{font-size:13px!important}
+ .journey-track-section{padding:55px 18px 70px!important}
+ .moments-heading{padding:25px 20px!important;border-radius:22px!important}
+ .moments-heading h2,.journey-extra>h2{font-size:39px!important}
+ .trail-stop{width:100%!important;margin:0!important;padding:0 0 27px 39px!important;text-align:left!important}
+ .mountain-line{left:17px!important}
+ .stop-left .trail-dot,.stop-right .trail-dot{left:0!important;right:auto!important;top:12px!important}
+ .trail-card{padding:11px!important}
+ .trail-card h3{font-size:21px!important}
+ .trail-gallery img{height:110px!important}
+ .trail-finish{margin-left:0!important}
+ .journey-extra{padding:58px 20px!important}
+ .photos-of-us-section,.letters-section{padding-left:20px!important;padding-right:20px!important}
+ .group-cards,.letter-grid{grid-template-columns:1fr!important}
+ .group-card>img{height:190px!important}
+ .journey-footer{padding:65px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){.trail-card,.photos-of-us-section figure{transition:none!important}}
+/* A perforated, boarding-pass style reveal between the name search and a friend's page. */
+.friend-transition{background:rgba(44,31,57,.72)!important;backdrop-filter:blur(12px)!important}
+.friend-transition-card{position:relative!important;width:min(100%,540px)!important;overflow:hidden!important;padding:0!important;text-align:left!important;border:3px solid #fff8ed!important;border-radius:26px!important;background:#fff8ed!important;box-shadow:0 30px 100px #17101d70!important;animation:ticketArrive .58s cubic-bezier(.18,.85,.22,1) both!important}
+.transition-ticket-top,.transition-ticket-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 22px;background:#e9def8;color:#64458f;font:800 9px 'DM Mono',monospace;letter-spacing:1px}
+.transition-ticket-top{border-bottom:2px dashed #c9b4df}
+.transition-route{display:flex;align-items:center;gap:12px;padding:17px 23px 8px;color:#9879b4;font:800 8px 'DM Mono',monospace;letter-spacing:1px}
+.transition-rail{position:relative;flex:1;height:3px;border-radius:9px;background:repeating-linear-gradient(90deg,#f08065 0 10px,#d2bce8 10px 20px)}
+.transition-rail i{position:absolute;left:0;top:50%;width:9px;height:9px;border:2px solid #fff;background:#f08065;border-radius:50%;transform:translateY(-50%);animation:ticketTrain 1.2s ease-in-out infinite alternate}
+.transition-ticket-body{display:flex;align-items:center;gap:20px;padding:22px 26px 27px}
+.friend-transition-card> .transition-ticket-body>img,.transition-ticket-body .friend-transition-avatar{width:104px;height:104px;flex:0 0 104px;margin:0;border:6px solid #fff;border-radius:22px 28px 20px 28px;object-fit:cover;background:#f7d5c7;box-shadow:5px 6px 0 #d9c8ea;transform:rotate(-4deg)}
+.transition-found small{font:800 9px 'DM Mono',monospace;letter-spacing:1px;color:#e16d50}
+.transition-found h2{font:800 clamp(30px,6vw,43px)/1 'DM Sans',sans-serif;letter-spacing:-.06em;color:#392747;margin:8px 0}
+.transition-found p{font:italic 14px/1.5 'Playfair Display',serif;color:#796b81;margin:0}
+.transition-ticket-bottom{border-top:2px dashed #e3d2e9;background:#fff1e6;color:#9b6b5a;font-size:8px}
+.transition-ticket-stamp{position:absolute;right:18px;top:48%;width:58px;height:58px;display:grid;place-items:center;border:2px solid #f08065;border-radius:50%;color:#e16d50;text-align:center;font:800 9px/1.2 'DM Mono',monospace;transform:rotate(13deg);opacity:.85}
+.friend-transition-dots{margin:0!important}
+.friend-transition-dots i{background:#f08065!important}
+@keyframes ticketArrive{from{opacity:0;transform:translateY(28px) rotate(1.5deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes ticketTrain{from{left:0}to{left:calc(100% - 9px)}}
+@media(max-width:520px){.friend-transition-card{border-radius:20px!important}.transition-ticket-top,.transition-ticket-bottom{padding:13px 15px;font-size:7px}.transition-route{padding:14px 16px 6px}.transition-ticket-body{padding:18px 17px 22px;gap:14px}.friend-transition-card>.transition-ticket-body>img,.transition-ticket-body .friend-transition-avatar{width:78px;height:78px;flex-basis:78px}.transition-found h2{font-size:29px}.transition-found p{font-size:12px}.transition-ticket-stamp{width:46px;height:46px;font-size:7px;right:12px;top:52%}}
