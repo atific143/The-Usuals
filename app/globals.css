@@ -429,3 +429,15 @@ body{background:#fff5dc;color:#25203b}
 .hero-station-one{left:64%!important;top:41%!important}
 .hero-station-0{left:80%!important;top:36%!important}
 .hero-station-1{left:96%!important;top:31%!important}
+
+
+/* Friend hero: keep the name and short caption beside the portrait, with the portrait nudged left. */
+@media(min-width:761px){
+  .journey-hero-inner{padding-left:clamp(24px,4.5vw,82px)!important;padding-right:clamp(24px,6vw,110px)!important;column-gap:30px!important}
+  .journey-avatar{transform:translateX(-16px)!important}
+  .journey-pretitle,.journey-hero h1,.journey-intro{grid-column:2!important;text-align:left!important;justify-self:start!important}
+}
+@media(max-width:760px){
+  .journey-avatar{transform:translateX(-7px)!important}
+  .journey-pretitle,.journey-hero h1,.journey-intro{grid-column:2!important;text-align:left!important;justify-self:start!important}
+}
