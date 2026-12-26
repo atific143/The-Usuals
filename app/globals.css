@@ -886,7 +886,7 @@ body{background:#fff5dc;color:#25203b}
 /* Place Ideal School at the exact spot indicated by the user's red arrow.
    Keep Hazera Taju College and all other hero elements unchanged. */
 .journey-hero .hero-railway-background .hero-station-0 {
-  left: 56% !important;
+  left: 52% !important;
   top: 74% !important;
 }
 .journey-hero .hero-railway-background .hero-station-1 {
