@@ -17,7 +17,7 @@ export default function Home() {
   return <main>
     <div className="announcement"><span>✳</span> EST. IN THE LAST DAYS OF 2026 <span className="announce-right">A PLACE FOR OUR KIND OF PEOPLE ↗</span></div>
     <header className="nav wrap">
-      <a className="wordmark" href="#">the usuals<span>.</span><small> by Atifur Rahman</small></a>
+      <a className="wordmark" href="#">aYearOfUss<span>.</span><small> by Atifur Rahman</small></a>
       <a className="nav-cta" href="#people">Find your place <ArrowUpRight size={15}/></a>
     </header>
 
@@ -25,7 +25,7 @@ export default function Home() {
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-dot"/> a little corner made by me</div>
         <h1>Ordinary days.<br/><em>Extraordinary</em> people<span className="period">.</span></h1>
-        <p className="hero-lede">A little corner for the extraordinary people who became The Usuals in my life — the ones around today, the ones from another chapter, and everyone who left a little something behind.</p>
+        <p className="hero-lede">A little corner for the extraordinary people who became aYearOfUss in my life — the ones around today, the ones from another chapter, and everyone who left a little something behind.</p>
         <div className="hero-actions"><a className="button-dark" href="#people">Find your name <ArrowUpRight size={17}/></a><span className="hand-note">come find your little corner <span>♡</span></span></div>
         <div className="hero-foot"><span>COLLECTED WITH LOVE, NOT IN ORDER</span><span>MY LITTLE ARCHIVE · 2026</span></div>
       </div>
@@ -33,7 +33,7 @@ export default function Home() {
         <div className="sunburst">✳</div>
         <div className="photo-stack">
           <div className="photo-main"><div className="photo-placeholder"><span>ONE DAY<br/>WE WILL<br/>LOOK BACK<br/>AT ALL THIS.</span><Camera size={26}/></div><span className="photo-caption">a bunch of people, a million little stories.</span></div>
-          <div className="photo-small"><span>✳</span><small>THE<br/>USUAL<br/>SUSPECTS</small></div>
+          <div className="photo-small"><span>✳</span><small>aYearOfUss</small></div>
           <div className="tape tape-one"/><div className="tape tape-two"/>
         </div>
         <div className="scribble-note">put together by<br/>Atifur Rahman <span>♡</span></div>
@@ -55,7 +55,7 @@ export default function Home() {
 
     <section className="quote-section"><div className="wrap quote-inner"><span className="quote-mark">“</span><blockquote>Funny how people<br/>become <em>part of your story.</em></blockquote><span className="quote-credit">A LITTLE SOMETHING FROM ME · MADE WITH FONDNESS</span></div></section>
 
-    <footer className="footer"><div className="wrap footer-top"><a className="wordmark" href="#">the usuals<span>.</span><small> by Atifur Rahman</small></a><span>MY PEOPLE, MY MEMORIES, MY LITTLE CORNER OF THE INTERNET.</span><a href="/admin">THE BACKSTAGE ↗</a></div><div className="wrap footer-bottom"><span>© 2026 THE USUALS. ALL THE USUAL RIGHTS.</span><span>TO EVERYONE WHO LEFT A MARK. ♡</span></div></footer>
+    <footer className="footer"><div className="wrap footer-top"><a className="wordmark" href="#">aYearOfUss<span>.</span><small> by Atifur Rahman</small></a><span>MY PEOPLE, MY MEMORIES, MY LITTLE CORNER OF THE INTERNET.</span><a href="/admin">THE BACKSTAGE ↗</a></div><div className="wrap footer-bottom"><span>© 2026 aYearOfUss. ALL THE USUAL RIGHTS.</span><span>TO EVERYONE WHO LEFT A MARK. ♡</span></div></footer>
     {openingFriend&&<div className="friend-transition" role="status" aria-live="polite"><div className="friend-transition-card">{openingFriend.avatar_url?<img src={openingFriend.avatar_url} alt=""/>:<span className="friend-transition-avatar">{openingFriend.name.slice(0,1)}</span>}<small>FOUND YOU IN MY MEMORIES</small><h2>{openingFriend.name}</h2><p>Taking you to your chapter...</p><div className="friend-transition-dots"><i/><i/><i/></div></div></div>}
   </main>;
 }
