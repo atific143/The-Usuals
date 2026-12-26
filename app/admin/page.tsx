@@ -57,6 +57,8 @@ const sections: Section[] = [
 ];
 
 const blank = (section:Section) => Object.fromEntries(section.fields.map(f=>[f.key,f.type==="boolean"?false:f.type==="images"?"": ""]));
+const ADMIN_LOGIN_ID = "atif";
+const ADMIN_LOGIN_EMAIL = "atiffortanisha@theusuals.com";
 const slugify = (value:string) => value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
 export default function Backstage() {
@@ -64,7 +66,7 @@ export default function Backstage() {
   const [user,setUser] = useState<any>(null);
   const [isAdmin,setIsAdmin] = useState(false);
   const [authLoading,setAuthLoading] = useState(true);
-  const [email,setEmail] = useState("");
+  const [loginId,setLoginId] = useState("");
   const [password,setPassword] = useState("");
   const [authError,setAuthError] = useState("");
   const [sectionKey,setSectionKey] = useState("friends");
@@ -141,7 +143,8 @@ export default function Backstage() {
   async function sendLogin(e:React.FormEvent){
     e.preventDefault();if(!db)return;
     setBusy(true);setAuthError("");
-    const {error}=await db.auth.signInWithPassword({email:email.trim(),password});
+    if(loginId.trim().toLowerCase()!==ADMIN_LOGIN_ID){setAuthError("That administrator ID is not recognised.");setBusy(false);return;}
+    const {error}=await db.auth.signInWithPassword({email:ADMIN_LOGIN_EMAIL,password});
     if(error)setAuthError(error.message);
     setBusy(false);
   }
@@ -280,6 +283,17 @@ export default function Backstage() {
       if(active.key==="stories")await db.from("story_friends").delete().eq("story_id",id);
       if(active.key==="memories")await db.from("memory_friends").delete().eq("memory_id",id);
       if(active.key==="groups")await db.from("friend_group_members").delete().eq("group_id",id);
+      if(active.key==="friends"){
+        const cleanup=[
+          db.from("story_friends").delete().eq("friend_id",id),
+          db.from("memory_friends").delete().eq("friend_id",id),
+          db.from("friend_group_members").delete().eq("friend_id",id),
+          db.from("friend_institutions").delete().eq("friend_id",id),
+          db.from("friend_stations").delete().eq("friend_id",id),
+          db.from("open_when_messages").update({friend_id:null}).eq("friend_id",id)
+        ];
+        const results=await Promise.all(cleanup);const failed=results.find(x=>x.error);if(failed?.error)throw failed.error;
+      }
       const {error}=await db.from(active.table).delete().eq("id",id);if(error)throw error;
       setNotice("Entry deleted.");await refresh();
     }catch(e:any){setError(e.message||"Could not delete this entry.");}
@@ -287,7 +301,7 @@ export default function Backstage() {
   }
 
   if(authLoading)return <main className="backstage-screen"><div className="backstage-loading">OPENING THE BACKSTAGE…</div></main>;
-  if(!user)return <main className="backstage-screen"><section className="backstage-login"><a className="backstage-back" href="/"><ArrowLeft size={16}/> BACK TO THE USUALS</a><div className="backstage-sticker">PRIVATE ROOM · ATIF ONLY</div><p className="backstage-kicker">THE BACKSTAGE</p><h1>Come on in,<br/><em>Atif.</em></h1><p className="backstage-sub">Your private archive. Sign in with your administrator credentials.</p><form onSubmit={sendLogin} className="backstage-login-form"><label htmlFor="admin-email">ADMIN EMAIL</label><input id="admin-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Administrator email"/><label htmlFor="admin-password">PASSWORD</label><input id="admin-password" type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password"/><button disabled={busy}>{busy?"SIGNING IN…":"ENTER THE BACKSTAGE"} <ArrowUpRight size={17}/></button></form>{(authError||error)&&<p className="backstage-error">{authError||error}</p>}<small className="backstage-footnote">This door is private. Only approved admin accounts can edit the archive.</small></section></main>;
+  if(!user)return <main className="backstage-screen"><section className="backstage-login"><a className="backstage-back" href="/"><ArrowLeft size={16}/> BACK TO THE USUALS</a><div className="backstage-sticker">PRIVATE ROOM · ATIF ONLY</div><p className="backstage-kicker">THE BACKSTAGE</p><h1>Come on in,<br/><em>Atif.</em></h1><p className="backstage-sub">Your private archive. Sign in with your administrator credentials.</p><form onSubmit={sendLogin} className="backstage-login-form"><label htmlFor="admin-id">ADMIN ID</label><input id="admin-id" type="text" autoCapitalize="none" autoComplete="username" required value={loginId} onChange={e=>setLoginId(e.target.value)} placeholder="Your administrator ID"/><label htmlFor="admin-password">PASSWORD</label><input id="admin-password" type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password"/><button disabled={busy}>{busy?"SIGNING IN…":"ENTER THE BACKSTAGE"} <ArrowUpRight size={17}/></button></form>{(authError||error)&&<p className="backstage-error">{authError||error}</p>}<small className="backstage-footnote">This door is private. Only approved admin accounts can edit the archive.</small></section></main>;
   if(!isAdmin)return <main className="backstage-screen"><section className="backstage-login"><div className="backstage-sticker">ALMOST THERE</div><p className="backstage-kicker">THE BACKSTAGE</p><h1>Not on<br/><em>the list.</em></h1><p className="backstage-sub">This account does not have permission to enter the Backstage. Only the authorised administrator can access this room.</p><button className="backstage-secondary" onClick={()=>db?.auth.signOut()}>SIGN OUT <LogOut size={16}/></button></section></main>;
 
   return <main className="backstage-app">
