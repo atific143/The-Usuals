@@ -481,3 +481,35 @@ body{background:#fff5dc;color:#25203b}
 
 /* Playful Banglish welcome note beside the moving ticker. */
 .ticker-welcome{width:fit-content;max-width:calc(100% - 36px);margin:16px auto 10px;padding:9px 18px;background:#c9b6ff;color:#35234f;border:2px dashed #5938a8;border-radius:999px;font:600 12px 'DM Sans',sans-serif;letter-spacing:.1px;transform:rotate(-1deg);box-shadow:4px 4px 0 #ff5b35}.ticker-welcome>span{color:#ff5b35;margin-right:7px;font-size:15px}@media(max-width:600px){.ticker-welcome{font-size:10px;line-height:1.5;text-align:center;padding:8px 13px;border-radius:18px;margin-top:12px}}
+
+
+/* Make the homepage name-search CTA bigger and give it a playful bubbling pulse. */
+.hero-actions .button-dark{
+  position:relative;
+  padding:19px 27px!important;
+  min-height:62px;
+  gap:30px!important;
+  border:2px solid #25203b;
+  border-radius:18px 28px 20px 26px;
+  background:#5938a8!important;
+  color:#fff5dc!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  box-shadow:0 7px 0 #25203b,0 0 0 0 rgba(255,91,53,.35);
+  animation:nameButtonBubble 2.2s ease-in-out infinite;
+}
+.hero-actions .button-dark:hover{
+  background:#ff5b35!important;
+  transform:translateY(-4px) scale(1.04)!important;
+  box-shadow:0 10px 0 #25203b,0 0 0 9px rgba(255,91,53,.12);
+}
+@keyframes nameButtonBubble{
+  0%,100%{transform:translateY(0) scale(1);box-shadow:0 7px 0 #25203b,0 0 0 0 rgba(255,91,53,.28)}
+  50%{transform:translateY(-5px) scale(1.045);box-shadow:0 11px 0 #25203b,0 0 0 10px rgba(255,91,53,0)}
+}
+@media(max-width:600px){
+  .hero-actions .button-dark{padding:17px 22px!important;min-height:58px;font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions .button-dark{animation:none}
+}
