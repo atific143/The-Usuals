@@ -863,3 +863,21 @@ body{background:#fff5dc;color:#25203b}
   -webkit-text-stroke: .25px #000000 !important;
   text-shadow: 0 1px 0 #fff7e9 !important;
 }
+
+
+/* Backstage typography refresh: bold, high-contrast black throughout the admin portal. */
+.backstage-screen,.backstage-app{color:#080808!important}
+.backstage-screen :is(h1,h2,h3,strong,b,label,button),.backstage-app :is(h1,h2,h3,strong,b,label,button){font-weight:850!important}
+.backstage-login h1,.backstage-heading h1,.backstage-editor-head h2,.backstage-list-head h2{color:#050505!important;font-weight:950!important;-webkit-text-stroke:.45px #050505!important;text-shadow:2px 2px 0 #f4e5d5!important}
+.backstage-login h1 em,.backstage-heading h1 span{color:#e85f3d!important;-webkit-text-stroke:0!important}
+.backstage-kicker,.backstage-login-form label,.backstage-fields label>span:first-child,.backstage-gallery-field>span,.backstage-photo-picker>span,.backstage-side-title,.backstage-people-subnav>span,.backstage-editor-head>div>span,.backstage-list-head>div>span,.backstage-record-main span,.backstage-bottom-note,.backstage-user>span{color:#111!important;font-weight:900!important}
+.backstage-sub,.backstage-heading p:last-child,.backstage-footnote,.backstage-hint,.backstage-people-gallery-heading small,.backstage-upload small,.backstage-photo-picker small,.backstage-total small,.backstage-empty{color:#292929!important;font-weight:650!important}
+.backstage-record-main strong,.backstage-people-gallery-heading strong,.backstage-total,.backstage-sticker,.backstage-people-subnav button,.backstage-sidebar>button,.backstage-list-head>button,.backstage-record>button,.backstage-cancel,.backstage-secondary{color:#080808!important;font-weight:900!important}
+.backstage-sidebar>button.active,.backstage-people-subnav button.active{background:#080808!important;border-color:#080808!important;color:#fff!important}
+.backstage-login-form input,.backstage-fields input:not([type=checkbox]),.backstage-fields textarea,.backstage-fields select,.backstage-gallery-field input,.backstage-gallery-field textarea,.backstage-search input{color:#080808!important;font-weight:700!important}
+.backstage-login-form input::placeholder,.backstage-fields input::placeholder,.backstage-fields textarea::placeholder,.backstage-search input::placeholder{color:#666!important;font-weight:600!important}
+.backstage-save,.backstage-login-form button{background:#080808!important;color:#fff!important;font-weight:900!important;border:2px solid #080808!important;box-shadow:3px 4px 0 #e7a17f!important}
+.backstage-save:hover,.backstage-login-form button:hover{background:#242424!important;transform:translateY(-1px)}
+.backstage-notice{color:#14220f!important;font-weight:800!important}.backstage-error{color:#8b1d0d!important;font-weight:800!important}.backstage-record-no{color:#111!important;font-weight:900!important}
+.backstage-sticker{border:1px solid #111!important;background:#fff1e6!important}
+@media(max-width:700px){.backstage-heading h1{font-weight:950!important}.backstage-sidebar>button{font-weight:900!important}.backstage-people-subnav button{font-weight:850!important}}
