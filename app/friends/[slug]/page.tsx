@@ -16,14 +16,16 @@ export default function FriendJourney() {
   const [letters,setLetters] = useState<Item[]>([]);
   const [chaos,setChaos] = useState<Item[]>([]);
   const [loading,setLoading] = useState(true);
+  const [loadError,setLoadError] = useState<string|null>(null);
 
   useEffect(() => {
     let alive = true;
     async function load() {
-      if (!supabase || !params.slug) { setLoading(false); return; }
+      if (!supabase || !params.slug) { setLoadError("The connection to my memory archive is unavailable right now. Please refresh in a moment."); setLoading(false); return; }
       setLoading(true);
-      const {data:f} = await supabase.from("friends").select("*").eq("slug",params.slug).eq("is_published",true).maybeSingle();
+      const {data:f,error:fError} = await supabase.from("friends").select("*").eq("slug",params.slug).eq("is_published",true).maybeSingle();
       if (!alive) return;
+      if (fError) { setLoadError("I couldn’t load this chapter from my archive. Please refresh and try again."); setLoading(false); return; }
       if (!f) { setFriend(null); setLoading(false); return; }
       setFriend(f);
       const [s,m,g,i,l,st] = await Promise.all([
@@ -59,6 +61,7 @@ export default function FriendJourney() {
   },[stories,memories,schools]);
 
   if (loading) return <main className="journey-loading"><span>THE USUALS.</span><h1>Finding your chapter...</h1><div className="loading-path"/></main>;
+  if (loadError) return <main className="journey-loading"><span>THE USUALS.</span><h1>My archive is taking a moment.</h1><p>{loadError}</p><a href="/">← Back to my little archive</a></main>;
   if (!friend) return <main className="journey-loading"><a href="/">← Back to The Usuals</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
 
   return <main className="journey-page">
@@ -86,7 +89,7 @@ export default function FriendJourney() {
         </div>)}
       </div>
       <div className="journey-hero-inner">
-        <div className="journey-eyebrow"><Sparkles size={14}/> A CHAPTER IN ATIFUR RAHMAN'S STORY</div>
+        <div className="journey-eyebrow"><Sparkles size={14}/> A CHAPTER IN MY STORY</div>
         <div className="journey-avatar">{friend.avatar_url?<img src={friend.avatar_url} alt={friend.name}/>:<span>{friend.name.slice(0,1).toUpperCase()}</span>}</div>
         <p className="journey-pretitle">THIS ONE'S FOR</p>
         <h1>{friend.name}<span>.</span></h1>
@@ -99,7 +102,7 @@ export default function FriendJourney() {
 
     <section className="thought-section">
       <div className="journey-label">01 / A FEW WORDS FROM ATIF</div>
-      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>in my story.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atifur Rahman</span></div>
+      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>in my story.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Me</span></div>
     </section>
 
     {moments.length>0&&<section className="journey-track-section">
@@ -136,6 +139,6 @@ export default function FriendJourney() {
 
     {chaos.length>0&&<section className="journey-extra"><div className="journey-label">06 / THE UNOFFICIAL HISTORY</div><h2>A little <em>chaos.</em></h2><div className="letter-grid">{chaos.map((x:any)=><article className="letter-card" key={x.id}><span>THE HALL OF CHAOS</span><h3>{x.title}</h3><p>{x.quote||x.story}</p></article>)}</div></section>}
 
-    <footer className="journey-footer"><span>THE USUALS.</span><p>Not every chapter lasts forever. Every chapter leaves something behind.</p><small>WITH FONDNESS, ATIFUR RAHMAN ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
+    <footer className="journey-footer"><span>THE USUALS.</span><p>Not every chapter lasts forever. Every chapter leaves something with me.</p><small>WITH FONDNESS, ME ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
   </main>;
 }
