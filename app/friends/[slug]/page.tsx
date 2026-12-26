@@ -53,9 +53,8 @@ export default function FriendJourney() {
 
   const moments = useMemo(() => {
     const all = [
-      ...stories.map((x:any)=>({kind:"story",date:x.happened_at||x.created_at,title:x.title,body:x.body,image:x.cover_url,tag:"A CHAPTER"})),
-      ...memories.map((x:any)=>({kind:"memory",date:x.memory_date||x.created_at,title:x.title,body:x.caption,images:x.image_urls,tag:"A MEMORY"})),
-      ...schools.map((x:any)=>({kind:"school",date:x.from_year?String(x.from_year)+"-01-01":null,title:x.institution.name,body:x.note||x.institution.description,image:null,tag:"WHERE WE CROSSED PATHS"}))
+      ...stories.map((x:any)=>({kind:"story",date:x.happened_at||x.created_at,title:x.title,body:x.body,image:x.cover_url,tag:"A SHARED STORY"})),
+      ...memories.map((x:any)=>({kind:"memory",date:x.memory_date||x.created_at,title:x.title,body:x.caption,images:x.image_urls,tag:"A LITTLE MEMORY"})),
     ];
     return all.sort((a:any,b:any)=>String(a.date||"9999").localeCompare(String(b.date||"9999")));
   },[stories,memories,schools]);
@@ -101,13 +100,13 @@ export default function FriendJourney() {
     </section>
 
     <section className="thought-section">
-      <div className="journey-label">01 / A FEW WORDS FROM ATIF</div>
-      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>in my story.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atif</span></div>
+      <div className="journey-label">01 / WHAT YOU MEAN TO MY LIFE</div>
+      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>to my life.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atif</span></div>
     </section>
 
     {moments.length>0&&<section className="journey-track-section">
       <div className="route-moments">
-        <header className="moments-heading"><span className="journey-label">03 / THE LITTLE THINGS</span><h2>Little moments, <em>kept close.</em></h2><p>The places, days and memories that still feel like ours.</p></header>
+        <header className="moments-heading"><span className="journey-label">02 / OUR LITTLE MEMORIES</span><h2>Things we did, <em>places we went.</em></h2><p>Trips, hangouts, silly incidents and the little days I still remember.</p></header>
         {moments.map((item:any,index:number)=><article className={"trail-stop stop-"+(index%2===0?"left":"right")} key={item.kind+index}>
           <div className="trail-dot"><span>{String(index+1).padStart(2,"0")}</span></div>
           <div className="trail-card">
@@ -125,10 +124,9 @@ export default function FriendJourney() {
     <section className="journey-extra photos-of-us-section">
       <div className="journey-label">03 / THE CAMERA ROLL</div>
       <h2>Photos <em>of us.</em></h2>
-      <p className="track-lede">Little moments, familiar faces, and memories I want to keep.</p>
-      {memories.some((m:any)=>Array.isArray(m.image_urls)&&m.image_urls.length>0) ? <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:"14px",marginTop:"28px"}}>
-        {memories.flatMap((m:any)=>(Array.isArray(m.image_urls)?m.image_urls:[]).map((src:string,i:number)=>({src,title:m.title,caption:m.caption,key:m.id+"-"+i}))).map((photo:any)=><figure key={photo.key} style={{margin:0,background:"var(--card, #fff)",padding:"10px",borderRadius:"14px",transform:"rotate(-0.5deg)"}}>
-          <img src={photo.src} alt={photo.title||"A photo of us"} loading="lazy" style={{display:"block",width:"100%",height:"auto",maxHeight:"520px",aspectRatio:"auto",objectFit:"contain",background:"#f6f2e9",borderRadius:"9px"}}/>
+      {memories.some((m:any)=>Array.isArray(m.image_urls)&&m.image_urls.length>0) ? <div className="photo-memory-grid">
+        {memories.flatMap((m:any)=>(Array.isArray(m.image_urls)?m.image_urls:[]).map((src:string,i:number)=>({src,title:m.title,key:m.id+"-"+i}))).map((photo:any)=><figure className="photo-memory-item" key={photo.key}>
+          <img src={photo.src} alt={photo.title||"A photo of us"} loading="lazy"/>
         </figure>)}
       </div> : <div className="empty-trail"><Camera size={30}/><p>Our photos are waiting to be added.</p><span>When I add pictures of us, they’ll live here.</span></div>}
     </section>
