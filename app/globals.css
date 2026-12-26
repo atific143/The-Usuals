@@ -423,3 +423,9 @@ body{background:#fff5dc;color:#25203b}
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* Keep the station sequence evenly spaced along the existing railway route. */
+.hero-station-one{left:64%!important;top:41%!important}
+.hero-station-0{left:80%!important;top:36%!important}
+.hero-station-1{left:96%!important;top:31%!important}
