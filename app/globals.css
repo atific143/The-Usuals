@@ -881,3 +881,24 @@ body{background:#fff5dc;color:#25203b}
 .backstage-notice{color:#14220f!important;font-weight:800!important}.backstage-error{color:#8b1d0d!important;font-weight:800!important}.backstage-record-no{color:#111!important;font-weight:900!important}
 .backstage-sticker{border:1px solid #111!important;background:#fff1e6!important}
 @media(max-width:700px){.backstage-heading h1{font-weight:950!important}.backstage-sidebar>button{font-weight:900!important}.backstage-people-subnav button{font-weight:850!important}}
+
+
+/* Final station layout correction: keep Ideal and Hazera Taju distinct, with no label collision. */
+.journey-hero .hero-railway-background .hero-station-0 {
+  left: 61% !important;
+  top: 59% !important;
+}
+.journey-hero .hero-railway-background .hero-station-1 {
+  left: 87% !important;
+  top: 22% !important;
+}
+@media (max-width: 760px) {
+  .journey-hero .hero-railway-background .hero-station-0 {
+    left: 55% !important;
+    top: 61% !important;
+  }
+  .journey-hero .hero-railway-background .hero-station-1 {
+    left: 82% !important;
+    top: 22% !important;
+  }
+}
