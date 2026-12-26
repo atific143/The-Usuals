@@ -26,7 +26,7 @@ export default function Home() {
         <div className="eyebrow"><span className="eyebrow-dot"/> a little corner made by me</div>
         <h1>Ordinary days.<br/><em>Extraordinary</em> people<span className="period">.</span></h1>
         <p className="hero-lede">A little corner for the extraordinary people who became aYearOfUss in my life — the ones around today, the ones from another chapter, and everyone who left a little something behind.</p>
-        <div className="hero-actions"><a className="button-dark" href="#people">Find your name <ArrowUpRight size={17}/></a><span className="hand-note">come find your little corner <span>♡</span></span></div>
+        <div className="hero-actions"><a className="button-dark" href="#people">Find your name <ArrowUpRight size={17}/></a><span className="hand-note">come find your little corner in my heart dost! <span>♡</span></span></div>
         <div className="hero-foot"><span>COLLECTED WITH LOVE, NOT IN ORDER</span><span>MY LITTLE ARCHIVE · 2026</span></div>
       </div>
       <div className="hero-art">
