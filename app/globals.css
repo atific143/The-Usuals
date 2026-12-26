@@ -837,3 +837,29 @@ body{background:#fff5dc;color:#25203b}
     flex-basis: 24px !important;
   }
 }
+
+
+/* Friend hero copy: make the actual intro text (not station labels) bold, black and unmistakable. */
+.journey-hero .journey-hero-inner .journey-pretitle {
+  color: #000000 !important;
+  font-weight: 900 !important;
+  letter-spacing: .16em !important;
+  -webkit-text-stroke: .35px #000000 !important;
+  text-shadow: none !important;
+}
+.journey-hero .journey-hero-inner h1 {
+  color: #000000 !important;
+  font-weight: 950 !important;
+  -webkit-text-stroke: 1.1px #000000 !important;
+  text-shadow: 3px 4px 0 #fff7e9 !important;
+}
+.journey-hero .journey-hero-inner h1 span {
+  color: #ff684b !important;
+  -webkit-text-stroke: 0 !important;
+}
+.journey-hero .journey-hero-inner .journey-intro {
+  color: #000000 !important;
+  font-weight: 800 !important;
+  -webkit-text-stroke: .25px #000000 !important;
+  text-shadow: 0 1px 0 #fff7e9 !important;
+}
