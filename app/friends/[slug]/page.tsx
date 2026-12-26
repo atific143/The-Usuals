@@ -102,7 +102,7 @@ export default function FriendJourney() {
 
     <section className="thought-section">
       <div className="journey-label">01 / A FEW WORDS FROM ATIF</div>
-      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>in my story.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Me</span></div>
+      <div className="thought-card"><Heart size={19}/><h2>What you mean<br/>in my story.</h2><p>{friend.personal_thoughts||"Some people become part of your story in ways that are hard to put into words. Your chapter is still being written."}</p><span>— Atif</span></div>
     </section>
 
     {moments.length>0&&<section className="journey-track-section">
@@ -139,6 +139,6 @@ export default function FriendJourney() {
 
     {chaos.length>0&&<section className="journey-extra"><div className="journey-label">06 / THE UNOFFICIAL HISTORY</div><h2>A little <em>chaos.</em></h2><div className="letter-grid">{chaos.map((x:any)=><article className="letter-card" key={x.id}><span>THE HALL OF CHAOS</span><h3>{x.title}</h3><p>{x.quote||x.story}</p></article>)}</div></section>}
 
-    <footer className="journey-footer"><span>THE USUALS.</span><p>Not every chapter lasts forever. Every chapter leaves something with me.</p><small>WITH FONDNESS, ME ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
+    <footer className="journey-footer"><span>THE USUALS.</span><p>Not every chapter lasts forever. Every chapter leaves something with me.</p><small>WITH FONDNESS, ATIF ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
   </main>;
 }
