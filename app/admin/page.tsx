@@ -57,9 +57,7 @@ const sections: Section[] = [
 ];
 
 const blank = (section:Section) => Object.fromEntries(section.fields.map(f=>[f.key,f.type==="boolean"?false:f.type==="images"?"": ""]));
-const ADMIN_LOGIN_EMAIL = "atiffortanisha@theusuals.com";
-// Accept the requested Backstage login address as an alias for the verified Supabase admin email.
-const ADMIN_LOGIN_ALIASES = ["atiffortanisha@ayearofuss.vercel", ADMIN_LOGIN_EMAIL];
+const ADMIN_LOGIN_ALIASES = ["atiffortanisha@ayearofuss.vercel"];
 const slugify = (value:string) => value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
 export default function Backstage() {
@@ -154,7 +152,7 @@ export default function Backstage() {
     const submittedEmail=loginId.trim().toLowerCase();
     if(!ADMIN_LOGIN_ALIASES.includes(submittedEmail)){setAuthError("That administrator email is not recognised.");setBusy(false);return;}
     try{
-      const {error}=await db.auth.signInWithPassword({email:ADMIN_LOGIN_EMAIL,password});
+      const {error}=await db.auth.signInWithPassword({email:submittedEmail,password});
       if(error)throw error;
     }catch(e:any){setAuthError(e?.message||"Sign-in failed. Please try again.");}
     finally{setBusy(false);}
