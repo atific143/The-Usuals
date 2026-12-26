@@ -10,7 +10,7 @@ export default function Home() {
   const [found,setFound] = useState<Friend|null>(null);
   const [friendGroups,setFriendGroups] = useState<{friend_id:string;group:{id:string;name:string;slug:string|null;is_published:boolean}|null}[]>([]);
   const [searched,setSearched] = useState(false);
-  useEffect(()=>{ if(!supabase) return; Promise.all([supabase.from("friends").select("id,name,slug,short_intro,avatar_url,is_featured").eq("is_published",true).order("sort_order"),supabase.from("friend_group_members").select("friend_id,group:friend_groups(id,name,slug,is_published)").order("created_at")]).then(([people,links])=>{setFriends((people.data||[]) as Friend[]);setFriendGroups((links.data||[]) as any[]);}); },[]);
+  useEffect(()=>{ if(!supabase) return; Promise.all([supabase.from("friends").select("id,name,slug,short_intro,avatar_url,is_featured").eq("is_published",true).order("sort_order"),supabase.from("friend_group_members").select("friend_id,group:friend_groups(id,name,slug,is_published)")]).then(([people,links])=>{setFriends((people.data||[]) as Friend[]);setFriendGroups((links.data||[]) as any[]);}); },[]);
   function findFriend(e:React.FormEvent){e.preventDefault(); const match=friends.find(f=>f.name.toLowerCase()===name.trim().toLowerCase());setFound(match||null);setSearched(true);}
   return <main>
     <div className="announcement"><span>✳</span> EST. IN THE LAST DAYS OF 2026 <span className="announce-right">A PLACE FOR OUR KIND OF PEOPLE ↗</span></div>
