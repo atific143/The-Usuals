@@ -60,12 +60,12 @@ export default function FriendJourney() {
     return all.sort((a:any,b:any)=>String(a.date||"9999").localeCompare(String(b.date||"9999")));
   },[stories,memories,schools]);
 
-  if (loading) return <main className="journey-loading"><span>THE USUALS.</span><h1>Finding your chapter...</h1><div className="loading-path"/></main>;
-  if (loadError) return <main className="journey-loading"><span>THE USUALS.</span><h1>My archive is taking a moment.</h1><p>{loadError}</p><a href="/">← Back to my little archive</a></main>;
-  if (!friend) return <main className="journey-loading"><a href="/">← Back to The Usuals</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
+  if (loading) return <main className="journey-loading"><span>aYearOfUss</span><h1>Finding your chapter...</h1><div className="loading-path"/></main>;
+  if (loadError) return <main className="journey-loading"><span>aYearOfUss</span><h1>My archive is taking a moment.</h1><p>{loadError}</p><a href="/">← Back to my little archive</a></main>;
+  if (!friend) return <main className="journey-loading"><a href="/">← Back to aYearOfUss</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
 
   return <main className="journey-page">
-    <header className="journey-nav"><a href="/" className="journey-brand">the usuals<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
+    <header className="journey-nav"><a href="/" className="journey-brand">aYearOfUss<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
     <section className="journey-hero" style={{backgroundColor:"#f8f3e7"}}>
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
@@ -139,6 +139,6 @@ export default function FriendJourney() {
 
     {chaos.length>0&&<section className="journey-extra"><div className="journey-label">06 / THE UNOFFICIAL HISTORY</div><h2>A little <em>chaos.</em></h2><div className="letter-grid">{chaos.map((x:any)=><article className="letter-card" key={x.id}><span>THE HALL OF CHAOS</span><h3>{x.title}</h3><p>{x.quote||x.story}</p></article>)}</div></section>}
 
-    <footer className="journey-footer"><span>THE USUALS.</span><p>Not every chapter lasts forever. Every chapter leaves something with me.</p><small>WITH FONDNESS, ATIF ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
+    <footer className="journey-footer"><span>aYearOfUss</span><p>Not every chapter lasts forever. Every chapter leaves something with me.</p><small>WITH FONDNESS, ATIF ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
   </main>;
 }
