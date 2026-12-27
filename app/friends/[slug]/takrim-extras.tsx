@@ -7,7 +7,12 @@ type Note={id:string;visitor_name:string|null;message:string;entry_type:"note"|"
 const FRIEND_ID="7af6cf11-9683-433a-90ea-332913816121";
 const STATUS=["Active","No contact but friend","Closed"] as const;
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
-export function TakrimStatusBadge() {\n const [status,setStatus]=useState<string>("Active");\n useEffect(()=>{if(!supabase)return;let alive=true;const load=async()=>{const {data}=await supabase!.from("site_settings").select("value").eq("key","takrim_friendship_status").maybeSingle();if(alive&&data?.value?.status&&STATUS.includes(data.value.status))setStatus(data.value.status)};void load();const channel=supabase.channel("takrim-status-public").on("postgres_changes",{event:"*",schema:"public",table:"site_settings",filter:"key=eq.takrim_friendship_status"},()=>void load()).subscribe();return()=>{alive=false;supabase?.removeChannel(channel)}},[]);\n return <div className="takrim-status-row"><strong className={"takrim-status status-"+(status==="Active"?"active":status==="Closed"?"closed":"quiet")}>{status}</strong></div>;\n}\nexport default function TakrimExtras({stations}:{stations:Station[]}) {
+export function TakrimStatusBadge() {
+ const [status,setStatus]=useState<string>("Active");
+ useEffect(()=>{if(!supabase)return;let alive=true;const load=async()=>{const {data}=await supabase!.from("site_settings").select("value").eq("key","takrim_friendship_status").maybeSingle();if(alive&&data?.value?.status&&STATUS.includes(data.value.status))setStatus(data.value.status)};void load();const channel=supabase.channel("takrim-status-public").on("postgres_changes",{event:"*",schema:"public",table:"site_settings",filter:"key=eq.takrim_friendship_status"},()=>void load()).subscribe();return()=>{alive=false;supabase?.removeChannel(channel)}},[]);
+ return <div className="takrim-status-row"><strong className={"takrim-status status-"+(status==="Active"?"active":status==="Closed"?"closed":"quiet")}>{status}</strong></div>;
+}
+export default function TakrimExtras({stations}:{stations:Station[]}) {
  const [visitor,setVisitor]=useState(""),[showVisitor,setShowVisitor]=useState(false),[visitorDone,setVisitorDone]=useState(false);
  const [memories,setMemories]=useState<Memory[]>([]),[note,setNote]=useState(""),[guest,setGuest]=useState(""),[notice,setNotice]=useState(""),[guestTicket,setGuestTicket]=useState(false);
  const [opened,setOpened]=useState<string[]>([]),[chosen,setChosen]=useState<number[]>([]),[matched,setMatched]=useState<number[]>([]),[quiz,setQuiz]=useState(0),[stationStep,setStationStep]=useState(0),[confetti,setConfetti]=useState(false);
