@@ -82,9 +82,11 @@ export default function FriendJourney() {
   if (loadError) return <main className="journey-loading"><span>aYearOfUss</span><h1>My archive is taking a moment.</h1><p>{loadError}</p><a href="/">← Back to my little archive</a></main>;
   if (!friend) return <main className="journey-loading"><a href="/">← Back to aYearOfUss</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
 
+  const isTakrim = String(friend?.name || "").trim().toLowerCase() === "takrim";
+
   return <main className="journey-page">
     <header className="journey-nav"><a href="/" className="journey-brand">aYearOfUss<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
-    <section className="journey-hero" style={{backgroundColor:"#f8f3e7"}}>
+    <section className={`journey-hero ${isTakrim ? "journey-hero-takrim" : ""}`} style={{backgroundColor:"#f8f3e7"}}>
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
           <defs>
