@@ -9,7 +9,7 @@ const STATUS=["Active","No contact but friend","Closed"] as const;
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
 export function TakrimStatusBadge() {
  const [status,setStatus]=useState<string>("Active");
- useEffect(()=>{if(!supabase)return;let alive=true;const load=async()=>{const {data}=await supabase!.from("site_settings").select("value").eq("key","takrim_friendship_status").maybeSingle();if(alive&&data?.value?.status&&STATUS.includes(data.value.status))setStatus(data.value.status)};void load();const channel=supabase.channel("takrim-status-public").on("postgres_changes",{event:"*",schema:"public",table:"site_settings",filter:"key=eq.takrim_friendship_status"},()=>void load()).subscribe();return()=>{alive=false;supabase?.removeChannel(channel)}},[]);
+ useEffect(()=>{if(!supabase)return;let alive=true;const load=async()=>{const {data}=await supabase!.from("site_settings").select("value").eq("key","takrim_friendship_status").maybeSingle();if(alive&&data?.value?.status&&STATUS.includes(data.value.status))setStatus(data.value.status)};void load();const channel=supabase.channel("takrim-status-public").on("postgres_changes",{event:"*",schema:"public",table:"site_settings",filter:"key=eq.takrim_friendship_status"},()=>void load()).subscribe();const poll=window.setInterval(()=>void load(),5000);return()=>{alive=false;window.clearInterval(poll);supabase?.removeChannel(channel)}},[]);
  return <div className="takrim-status-row"><strong className={"takrim-status status-"+(status==="Active"?"active":status==="Closed"?"closed":"quiet")}>{status}</strong></div>;
 }
 export default function TakrimExtras({stations}:{stations:Station[]}) {
