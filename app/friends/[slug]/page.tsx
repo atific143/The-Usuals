@@ -83,10 +83,41 @@ export default function FriendJourney() {
   if (!friend) return <main className="journey-loading"><a href="/">← Back to aYearOfUss</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
 
   const isTakrim = String(friend?.name || "").trim().toLowerCase() === "takrim";
+  const extraStations = stations.filter((station:any) => !["strangers","ideal school","hazera taju college"].includes(String(station.name || "").trim().toLowerCase()));
 
   return <main className="journey-page">
     <header className="journey-nav"><a href="/" className="journey-brand">aYearOfUss<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
     <section className={`journey-hero ${isTakrim ? "journey-hero-takrim" : ""}`} style={{backgroundColor:"#f8f3e7"}}>
+      {isTakrim ? <div className="takrim-banner-scroll">
+        <div className="takrim-banner-stage">
+          <img className="takrim-banner-image" src="/images/takrim-hero-banner.webp" alt="Takrim — a chapter in my story"/>
+          <svg className="takrim-train-animation" viewBox="0 0 1986 792" preserveAspectRatio="none" aria-hidden="true">
+            <path id="takrim-train-route" d="M 1110 354 C 1210 365 1265 455 1390 510 S 1550 565 1645 470 S 1760 275 1870 280 S 1950 300 2010 325" fill="none"/>
+            <g className="takrim-moving-train">
+              <g transform="translate(-56,-28)">
+                <rect x="2" y="19" width="34" height="26" rx="5" fill="#9b7bc8" stroke="#65518b" strokeWidth="3"/>
+                <rect x="7" y="24" width="8" height="8" rx="1.5" fill="#fff8e9"/><rect x="20" y="24" width="9" height="8" rx="1.5" fill="#fff8e9"/>
+                <rect x="39" y="12" width="37" height="33" rx="5" fill="#a58bd0" stroke="#65518b" strokeWidth="3"/>
+                <rect x="45" y="18" width="9" height="9" rx="1.5" fill="#fff8e9"/><rect x="60" y="18" width="9" height="9" rx="1.5" fill="#fff8e9"/>
+                <path d="M77 45V22Q77 14 85 14H94V7H101V14H108Q116 14 116 23V45Z" fill="#a58bd0" stroke="#65518b" strokeWidth="3"/>
+                <rect x="84" y="21" width="10" height="9" rx="1.5" fill="#fff8e9"/>
+                <path d="M0 45H118" stroke="#594d61" strokeWidth="5" strokeLinecap="round"/>
+                <circle cx="18" cy="48" r="5" fill="#544a5d"/><circle cx="55" cy="48" r="5" fill="#544a5d"/><circle cx="91" cy="48" r="5" fill="#544a5d"/>
+              </g>
+              <animateMotion dur="30s" repeatCount="indefinite" rotate="auto"><mpath href="#takrim-train-route"/></animateMotion>
+            </g>
+          </svg>
+          {extraStations.map((station:any,index:number)=>{
+            const x = 54 + ((index+1)/(extraStations.length+1))*43;
+            const y = x < 64 ? 44 + (x-54)*1.1 : x < 78 ? 55 + (x-64)*0.9 : x < 90 ? 68 - (x-78)*2.1 : 43 - (x-90)*1.1;
+            return <div className="takrim-extra-station" key={station.id} style={{left:`${x}%`,top:`${y}%`}}>
+              <span className="takrim-extra-station-box">{station.logo_url&&<img src={station.logo_url} alt=""/>}{station.name}</span>
+              <span className="takrim-extra-station-pole"/>
+              <span className="takrim-extra-station-dot"/>
+            </div>;
+          })}
+        </div>
+      </div> : <>
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
           <defs>
@@ -118,6 +149,7 @@ export default function FriendJourney() {
         <div className="journey-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
       </div>
       <div className="hero-orbit orbit-a"/><div className="hero-orbit orbit-b"/>
+      </>}
     </section>
 
     <section className="thought-section">
