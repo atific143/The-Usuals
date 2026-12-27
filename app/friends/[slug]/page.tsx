@@ -106,6 +106,15 @@ export default function FriendJourney() {
 
   const railGeometry = useMemo(()=>buildTakrimRailGeometry(heroStations.length),[heroStations.length]);
   const trainRef = useRef<SVGGElement|null>(null);
+  const initialTrainPoint = railGeometry.samples.find(sample=>sample.distance>=railGeometry.total*0.24)||railGeometry.samples[0];
+  const initialTrainBefore = railGeometry.samples[Math.max(0,railGeometry.samples.indexOf(initialTrainPoint)-1)];
+  const initialTrainAfter = railGeometry.samples[Math.min(railGeometry.samples.length-1,railGeometry.samples.indexOf(initialTrainPoint)+1)];
+  const initialTrainAngle = initialTrainPoint&&initialTrainBefore&&initialTrainAfter
+    ? Math.atan2(initialTrainAfter.y-initialTrainBefore.y,initialTrainAfter.x-initialTrainBefore.x)*180/Math.PI
+    : 0;
+  const initialTrainTransform = initialTrainPoint
+    ? `translate(${initialTrainPoint.x} ${initialTrainPoint.y}) rotate(${initialTrainAngle})`
+    : "translate(450 640)";
   useEffect(() => {
     const train = trainRef.current;
     if (!isTakrim || !train || !railGeometry.samples.length) return;
@@ -188,7 +197,7 @@ export default function FriendJourney() {
             <path d={TAKRIM_RAIL_PATH} fill="none" stroke="#fff4e5" strokeWidth="3" opacity=".75" strokeLinecap="round"/>
             {railGeometry.sleepers.map((tie,index)=><rect key={index} x={tie.x-5} y={tie.y-18} width="10" height="36" rx="2" transform={`rotate(${tie.angle} ${tie.x} ${tie.y})`} fill="#b99b83" opacity=".78"/>)}
 
-            <g ref={trainRef} className="takrim-train">
+            <g ref={trainRef} className="takrim-train" transform={initialTrainTransform}>
               <g transform="translate(-58,-27)">
                 <rect x="0" y="17" width="39" height="28" rx="5" fill="#9b7bc8" stroke="#65518b" strokeWidth="3"/>
                 <rect x="6" y="22" width="9" height="9" rx="1.5" fill="#fff8e9"/><rect x="21" y="22" width="10" height="9" rx="1.5" fill="#fff8e9"/>
