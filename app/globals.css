@@ -1607,3 +1607,6 @@ body{background:#fff5dc;color:#25203b}
 .takrim-match-grid button{position:relative;overflow:hidden}
 .takrim-match-grid button.flipped::after,.takrim-match-grid button.matched::after{content:"[PHOTO]";display:block;font:700 8px 'DM Mono',monospace;letter-spacing:.5px}
 .takrim-match-grid button.flipped,.takrim-match-grid button.matched{font-size:0}
+
+.takrim-match-grid button.flipped::after,.takrim-match-grid button.matched::after{content:none}
+.takrim-match-grid button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
