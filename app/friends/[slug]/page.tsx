@@ -113,16 +113,7 @@ export default function FriendJourney() {
   if (loadError) return <main className="journey-loading"><span>aYearOfUss</span><h1>My archive is taking a moment.</h1><p>{loadError}</p><a href="/">← Back to my little archive</a></main>;
   if (!friend) return <main className="journey-loading"><a href="/">← Back to aYearOfUss</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
 
-  const isTakrim = String(friend?.name || "").trim().toLowerCase() === "takrim";
-  const defaultHeroStations = [
-    {id:"default-strangers",name:"STRANGERS",logo_url:null},
-    {id:"default-ideal-school",name:"Ideal School",logo_url:null},
-    {id:"default-hazera-taju",name:"Hazera Taju College",logo_url:null}
-  ];
-  const heroStations = isTakrim ? [
-    ...defaultHeroStations.map((base:any)=>stations.find((station:any)=>String(station.name||"").trim().toLowerCase()===base.name.toLowerCase())||base),
-    ...stations.filter((station:any)=>!defaultHeroStations.some((base:any)=>base.name.toLowerCase()===String(station.name||"").trim().toLowerCase()))
-  ] : stations;
+
 
   return <main className="journey-page">
     <header className="journey-nav"><a href="/" className="journey-brand">aYearOfUss<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
@@ -174,7 +165,7 @@ export default function FriendJourney() {
             </div>;
           })}
         </div></div>
-      </div> : <>>
+      </div> : <>
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
           <defs>
