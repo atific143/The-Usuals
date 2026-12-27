@@ -59,7 +59,7 @@ export default function FriendJourney() {
     if (!path) return;
     const measure = () => {
       const length = path.getTotalLength();
-      const stationCount = Math.max(stations.length,3);
+      const stationCount = Math.max(heroStations.length,3);
       const start = length * 0.17;
       const end = length * 0.97;
       const points = Array.from({length:stationCount},(_,index) => {
@@ -81,7 +81,7 @@ export default function FriendJourney() {
     const frame=requestAnimationFrame(measure);
     window.addEventListener("resize",measure);
     return () => {cancelAnimationFrame(frame);window.removeEventListener("resize",measure);};
-  },[stations]);
+  },[heroStations]);
   const featuredStory = useMemo(() => {
     const personal = String(friend?.personal_thoughts || "").toLowerCase();
     if (!personal.trim()) return null;
@@ -114,7 +114,15 @@ export default function FriendJourney() {
   if (!friend) return <main className="journey-loading"><a href="/">← Back to aYearOfUss</a><h1>This chapter is not here yet.</h1><p>Check the name you entered, or ask Atif to add your file.</p></main>;
 
   const isTakrim = String(friend?.name || "").trim().toLowerCase() === "takrim";
-  const extraStations = stations.filter((station:any) => !["strangers","ideal school","hazera taju college"].includes(String(station.name || "").trim().toLowerCase()));
+  const defaultHeroStations = [
+    {id:"default-strangers",name:"STRANGERS",logo_url:null},
+    {id:"default-ideal-school",name:"Ideal School",logo_url:null},
+    {id:"default-hazera-taju",name:"Hazera Taju College",logo_url:null}
+  ];
+  const heroStations = isTakrim ? [
+    ...defaultHeroStations.map((base:any)=>stations.find((station:any)=>String(station.name||"").trim().toLowerCase()===base.name.toLowerCase())||base),
+    ...stations.filter((station:any)=>!defaultHeroStations.some((base:any)=>base.name.toLowerCase()===String(station.name||"").trim().toLowerCase()))
+  ] : stations;
 
   return <main className="journey-page">
     <header className="journey-nav"><a href="/" className="journey-brand">aYearOfUss<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
@@ -156,7 +164,7 @@ export default function FriendJourney() {
               <animateMotion dur="55s" repeatCount="indefinite" rotate="auto"><mpath href="#takrim-rail-route"/></animateMotion>
             </g>
           </svg>
-          {stations.map((station:any,index:number)=>{
+          {heroStations.map((station:any,index:number)=>{
             const point=railwayStations[index];
             if(!point) return null;
             return <div className="takrim-live-station" key={station.id||station.name} style={{left:`${point.x/1986*100}%`,top:`${point.y/792*100}%`}}>
