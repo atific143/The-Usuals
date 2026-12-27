@@ -1,10 +1,51 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Camera, Heart, MapPin, Mountain, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 type Item = any;
+
+type RailSample = {x:number;y:number;angle:number;distance:number};
+const TAKRIM_RAIL_SEGMENTS = [
+  [[-30,480],[160,430],[250,650],[510,660]],
+  [[510,660],[790,675],[850,350],[1110,355]],
+  [[1110,355],[1300,355],[1350,565],[1530,545]],
+  [[1530,545],[1725,525],[1670,235],[1865,275]],
+  [[1865,275],[1940,290],[1980,340],[2030,365]]
+] as const;
+const TAKRIM_RAIL_PATH = "M -30 480 C 160 430 250 650 510 660 C 790 675 850 350 1110 355 C 1300 355 1350 565 1530 545 C 1725 525 1670 235 1865 275 C 1940 290 1980 340 2030 365";
+function buildTakrimRailGeometry(stopCount:number) {
+  const samples:RailSample[]=[];
+  let distance=0;
+  TAKRIM_RAIL_SEGMENTS.forEach((segment,segmentIndex)=>{
+    const [p0,p1,p2,p3]=segment;
+    const steps=180;
+    for(let step=segmentIndex===0?0:1;step<=steps;step++){
+      const t=step/steps,mt=1-t;
+      const x=mt**3*p0[0]+3*mt**2*t*p1[0]+3*mt*t**2*p2[0]+t**3*p3[0];
+      const y=mt**3*p0[1]+3*mt**2*t*p1[1]+3*mt*t**2*p2[1]+t**3*p3[1];
+      const dx=3*mt**2*(p1[0]-p0[0])+6*mt*t*(p2[0]-p1[0])+3*t**2*(p3[0]-p2[0]);
+      const dy=3*mt**2*(p1[1]-p0[1])+6*mt*t*(p2[1]-p1[1])+3*t**2*(p3[1]-p2[1]);
+      if(samples.length){const prev=samples[samples.length-1];distance+=Math.hypot(x-prev.x,y-prev.y);}
+      samples.push({x,y,angle:Math.atan2(dy,dx)*180/Math.PI+90,distance});
+    }
+  });
+  const total=samples[samples.length-1]?.distance||1;
+  const atDistance=(target:number)=>{
+    let low=0,high=samples.length-1;
+    while(low<high){const mid=(low+high)>>1;if(samples[mid].distance<target)low=mid+1;else high=mid;}
+    return samples[low]||samples[samples.length-1];
+  };
+  const stations=Array.from({length:stopCount},(_,index)=>{
+    // Keep the school sequence on the right-hand journey, clear of the story copy.
+    const ratio=0.48+(0.48*(index+0.5)/Math.max(1,stopCount));
+    return atDistance(total*ratio);
+  });
+  const sleepers:RailSample[]=[];
+  for(let d=8;d<total-8;d+=25)sleepers.push(atDistance(d));
+  return {stations,sleepers};
+}
 export default function FriendJourney() {
   const params = useParams<{slug:string}>();
   const [friend,setFriend] = useState<Item>(null);
@@ -63,37 +104,7 @@ export default function FriendJourney() {
     return () => { alive = false; };
   },[params.slug]);
 
-  const railwayPathRef = useRef<SVGPathElement|null>(null);
-  const [railwayStations,setRailwayStations] = useState<{x:number;y:number}[]>([]);
-  const [railwaySleepers,setRailwaySleepers] = useState<{x:number;y:number;angle:number}[]>([]);
-  useEffect(() => {
-    const path = railwayPathRef.current;
-    if (!path) return;
-    const measure = () => {
-      const length = path.getTotalLength();
-      const stationCount = Math.max(heroStations.length,3);
-      const start = length * 0.17;
-      const end = length * 0.97;
-      const points = Array.from({length:stationCount},(_,index) => {
-        const distance = start + (end-start) * ((index+0.5)/stationCount);
-        const point = path.getPointAtLength(distance);
-        return {x:point.x,y:point.y};
-      });
-      const sleepers = [];
-      for(let distance=0; distance<=length; distance+=24) {
-        const point=path.getPointAtLength(distance);
-        const before=path.getPointAtLength(Math.max(0,distance-1));
-        const after=path.getPointAtLength(Math.min(length,distance+1));
-        const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI+90;
-        sleepers.push({x:point.x,y:point.y,angle});
-      }
-      setRailwayStations(points);
-      setRailwaySleepers(sleepers);
-    };
-    const frame=requestAnimationFrame(measure);
-    window.addEventListener("resize",measure);
-    return () => {cancelAnimationFrame(frame);window.removeEventListener("resize",measure);};
-  },[heroStations]);
+  const railGeometry = useMemo(()=>buildTakrimRailGeometry(heroStations.length),[heroStations.length]);
   const featuredStory = useMemo(() => {
     const personal = String(friend?.personal_thoughts || "").toLowerCase();
     if (!personal.trim()) return null;
@@ -148,11 +159,11 @@ export default function FriendJourney() {
                 <stop offset="0%" stopColor="#e8a18d"/><stop offset="28%" stopColor="#aa8bcf"/><stop offset="52%" stopColor="#efc96c"/><stop offset="76%" stopColor="#e8a18d"/><stop offset="100%" stopColor="#b8d9c3"/>
               </linearGradient>
             </defs>
-            <path ref={railwayPathRef} id="takrim-rail-route" d="M -30 480 C 160 430 250 650 510 660 C 790 675 850 350 1110 355 C 1300 355 1350 565 1530 545 C 1725 525 1670 235 1865 275 C 1940 290 1980 340 2030 365" fill="none"/>
-            {railwaySleepers.map((tie,index)=><rect key={index} x={tie.x-5} y={tie.y-18} width="10" height="36" rx="2" transform={`rotate(${tie.angle} ${tie.x} ${tie.y})`} fill="#b99b83" opacity=".78"/>)}
-            <use href="#takrim-rail-route" fill="none" stroke="#9d826e" strokeWidth="18" opacity=".24"/>
-            <use href="#takrim-rail-route" fill="none" stroke="url(#takrimRailGradient)" strokeWidth="13" strokeLinecap="round"/>
-            <use href="#takrim-rail-route" fill="none" stroke="#fff4e5" strokeWidth="3" opacity=".75"/>
+            <path id="takrim-rail-route" d={TAKRIM_RAIL_PATH} fill="none" stroke="#9d826e" strokeWidth="18" opacity=".24" strokeLinecap="round"/>
+            <path d={TAKRIM_RAIL_PATH} fill="none" stroke="url(#takrimRailGradient)" strokeWidth="13" strokeLinecap="round"/>
+            <path d={TAKRIM_RAIL_PATH} fill="none" stroke="#fff4e5" strokeWidth="3" opacity=".75" strokeLinecap="round"/>
+            {railGeometry.sleepers.map((tie,index)=><rect key={index} x={tie.x-5} y={tie.y-18} width="10" height="36" rx="2" transform={`rotate(${tie.angle} ${tie.x} ${tie.y})`} fill="#b99b83" opacity=".78"/>)}
+
             <g className="takrim-train">
               <g transform="translate(-58,-27)">
                 <rect x="0" y="17" width="39" height="28" rx="5" fill="#9b7bc8" stroke="#65518b" strokeWidth="3"/>
@@ -164,11 +175,11 @@ export default function FriendJourney() {
                 <path d="M0 45H121" stroke="#594d61" strokeWidth="5" strokeLinecap="round"/>
                 <circle cx="20" cy="48" r="5" fill="#544a5d"/><circle cx="60" cy="48" r="5" fill="#544a5d"/><circle cx="99" cy="48" r="5" fill="#544a5d"/>
               </g>
-              <animateMotion dur="55s" repeatCount="indefinite" rotate="auto"><mpath href="#takrim-rail-route"/></animateMotion>
+              <animateMotion dur="72s" repeatCount="indefinite" rotate="auto" keyPoints="0.24;0.94" keyTimes="0;1" calcMode="linear"><mpath href="#takrim-rail-route"/></animateMotion>
             </g>
           </svg>
           {heroStations.map((station:any,index:number)=>{
-            const point=railwayStations[index];
+            const point=railGeometry.stations[index];
             if(!point) return null;
             return <div className={"takrim-live-station "+(index%2===1?"takrim-station-raised":"")} key={station.id||station.name} style={{left:`${point.x/1986*100}%`,top:`${point.y/792*100}%`}}>
               <span className="takrim-live-station-card">{station.logo_url&&<img src={station.logo_url} alt=""/>}{station.name}</span>
