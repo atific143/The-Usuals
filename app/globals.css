@@ -1610,3 +1610,5 @@ body{background:#fff5dc;color:#25203b}
 
 .takrim-match-grid button.flipped::after,.takrim-match-grid button.matched::after{content:none}
 .takrim-match-grid button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+
+.journey-page-takrim{overflow-x:clip;overflow-y:visible}
