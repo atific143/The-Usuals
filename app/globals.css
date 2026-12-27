@@ -1465,3 +1465,50 @@ body{background:#fff5dc;color:#25203b}
 }
 
 .takrim-live-station.takrim-station-raised { --station-lift:58px; }
+
+
+/* Guaranteed train motion: HTML overlay follows visible points along the same
+   normalized railway route. This intentionally avoids SVG animateMotion quirks. */
+.takrim-railway .takrim-train-overlay {
+  position:absolute;
+  z-index:5;
+  left:54.61%;
+  top:44.90%;
+  width:132px;
+  height:52px;
+  opacity:1;
+  visibility:visible;
+  pointer-events:none;
+  transform-origin:50% 94%;
+  transform:translate(-50%,-94%) rotate(-3.8deg);
+  animation:takrim-train-trip 72s linear infinite !important;
+  animation-play-state:running !important;
+  will-change:left,top,transform;
+}
+.takrim-railway .takrim-train-overlay svg {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 2px 1px rgba(60,45,70,.24));
+}
+@keyframes takrim-train-trip {
+  0% {left:54.61%;top:44.90%;transform:translate(-50%,-94%) rotate(-3.8deg);}
+  18% {left:63.61%;top:51.60%;transform:translate(-50%,-94%) rotate(35.7deg);}
+  40% {left:73.61%;top:68.33%;transform:translate(-50%,-94%) rotate(13.4deg);}
+  62% {left:83.87%;top:56.60%;transform:translate(-50%,-94%) rotate(-59.4deg);}
+  82% {left:91.31%;top:34.38%;transform:translate(-50%,-94%) rotate(-7.6deg);}
+  100% {left:98.19%;top:39.35%;transform:translate(-50%,-94%) rotate(33.3deg);}
+}
+@media(max-width:760px) {
+  .takrim-railway .takrim-train-overlay {
+    width:100px;
+    height:40px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .takrim-railway .takrim-train-overlay {
+    animation-duration:72s !important;
+    animation-play-state:running !important;
+  }
+}
