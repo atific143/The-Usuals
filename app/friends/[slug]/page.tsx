@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Camera, Heart, MapPin, Mountain, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import TakrimExtras, { TakrimStatusBadge } from "./takrim-extras";
 
 type Item = any;
 
@@ -149,6 +150,7 @@ export default function FriendJourney() {
             <p>THIS ONE'S FOR</p>
             <h1>{friend.name}<span>.</span></h1>
             {friend.short_intro&&<div className="takrim-built-subtitle">{friend.short_intro}</div>}
+            <TakrimStatusBadge/>
             <div className="takrim-built-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
           </div>
         </div>
@@ -227,6 +229,8 @@ export default function FriendJourney() {
       <div className="hero-orbit orbit-a"/><div className="hero-orbit orbit-b"/>
       </>}
     </section>
+
+    {isTakrim&&<TakrimExtras stations={heroStations}/>}
 
     <section className="thought-section">
       <div className="journey-label">01 / WHAT YOU MEAN TO MY LIFE</div>
