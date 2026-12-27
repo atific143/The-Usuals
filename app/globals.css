@@ -1464,3 +1464,5 @@ body{background:#fff5dc;color:#25203b}
   .takrim-railway-svg {position:absolute;inset:0;width:100%;height:100%;}
   .takrim-live-station {transform:scale(.92);transform-origin:top left;}
 }
+
+.takrim-live-station.takrim-station-raised { --station-lift:58px; }
