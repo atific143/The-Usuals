@@ -139,7 +139,7 @@ export default function FriendJourney() {
 
 
 
-  return <main className="journey-page">
+  return <main className={`journey-page ${isTakrim ? "journey-page-takrim" : ""}`}>
     <header className="journey-nav"><a href="/" className="journey-brand">aYearOfUss<span>.</span></a><a href="/" className="back-link"><ArrowLeft size={15}/> ALL CHAPTERS</a></header>
     <section className={`journey-hero ${isTakrim ? "journey-hero-takrim" : ""}`} style={{backgroundColor:"#f8f3e7"}}>
       {isTakrim ? <div className="takrim-built-hero">
