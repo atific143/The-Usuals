@@ -1512,3 +1512,90 @@ body{background:#fff5dc;color:#25203b}
     animation-play-state:running !important;
   }
 }
+
+
+/* Takrim keeps the existing hero intact; these styles apply only to the added journey. */
+.takrim-built-heading .takrim-status-row{display:flex;align-items:center;gap:9px;margin-top:14px;justify-content:flex-start}
+.takrim-status-row>span{font:700 8px 'DM Mono',monospace;letter-spacing:1px;color:#81776d}
+.takrim-status{display:inline-flex;align-items:center;border-radius:999px;padding:7px 13px;font:800 10px 'DM Sans',sans-serif;letter-spacing:.15px}
+.takrim-status.status-active{background:#d8f0e2;color:#245b3d}
+.takrim-status.status-quiet{background:#fff0bd;color:#79520b}
+.takrim-status.status-closed{background:#f9dddd;color:#8c3030}
+.takrim-extras{position:relative;max-width:920px;margin:0 auto;padding:62px 28px;color:#292820}
+.takrim-visitor-card{position:relative;margin:0 auto 28px;max-width:560px;padding:18px 20px;background:#fffaf0;border:1px solid #e9ddca;box-shadow:0 8px 24px #4c40200c;border-radius:16px}
+.takrim-visitor-card>span,.takrim-memory-kicker{font:800 8px 'DM Mono',monospace;letter-spacing:1.3px;color:#9a7bb8}
+.takrim-visitor-card>p{font:italic 19px 'Playfair Display',serif;margin:8px 0 13px}
+.takrim-visitor-card>div{display:flex;gap:8px;flex-wrap:wrap}
+.takrim-extras input,.takrim-extras textarea,.takrim-admin-page input,.takrim-admin-page textarea{width:100%;border:1px solid #ded4c6;background:#fffdf8;border-radius:10px;padding:12px 13px;color:#302b28;font:13px 'DM Sans',sans-serif;outline:none}
+.takrim-visitor-card input{flex:1;min-width:150px}
+.takrim-extras button,.takrim-admin-page button{border:0;border-radius:999px;padding:11px 17px;background:#65518b;color:white;font:700 11px 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.takrim-extras button:hover,.takrim-admin-page button:hover{transform:translateY(-2px);box-shadow:0 5px 12px #66518b22}
+.takrim-extras .takrim-skip{background:#eee8f3;color:#66518b}
+.takrim-station-journey,.takrim-games,.takrim-note-section,.takrim-guestbook{padding:42px 0;border-top:1px solid #e9e0d3}
+.takrim-extras .journey-label{font:800 9px 'DM Mono',monospace;letter-spacing:1.3px;color:#bd806c}
+.takrim-extras h2{font:500 clamp(28px,4vw,42px)/1.15 'Playfair Display',serif;margin:12px 0 22px}
+.takrim-extras h2 em{color:#e87952}
+.takrim-feature-intro{color:#81786c;font-size:13px;margin-top:-10px;margin-bottom:28px}
+.takrim-memory-stop{position:relative;margin:28px 0 38px;padding-left:28px;border-left:2px solid #e8c9b7}
+.takrim-stop-marker{position:absolute;left:-15px;top:20px;width:28px;height:28px;border:4px solid #f8f3e7;border-radius:50%;background:#f18a70;color:white;display:grid;place-items:center;font:8px 'DM Mono',monospace}
+.takrim-memory-card{background:#fffdf7;border:1px solid #ebe4d8;padding:22px 24px;box-shadow:0 9px 26px #51452b0a;border-radius:4px 16px 16px 16px}
+.takrim-memory-card h3,.takrim-game-card h3{font:500 23px 'Playfair Display',serif;margin:8px 0}
+.takrim-memory-card>p{font-size:13px;line-height:1.8;color:#6e6a60;white-space:pre-wrap}
+.takrim-station-description{font-style:italic}
+.takrim-memory-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.takrim-memory-photos img{width:100%;height:180px;object-fit:cover;border-radius:9px}
+.takrim-photo-placeholder{min-height:155px;display:grid;place-items:center;background:#eee8dc;color:#9b8e7c;font:10px 'DM Mono',monospace;letter-spacing:1px;border:1px dashed #cbbba6;border-radius:9px}
+.takrim-memory-card .takrim-personal-note{font:italic 14px 'Playfair Display',serif;color:#9b735f}
+.takrim-envelope{margin-top:9px!important;background:#f0e8f6!important;color:#66518b!important}
+.takrim-letter-open{margin-top:14px;padding:16px;background:#fff5df;border-left:3px solid #e9a17f;font:italic 15px/1.7 'Playfair Display',serif;color:#63584c;animation:takrim-open-letter .35s ease both}
+@keyframes takrim-open-letter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.takrim-games{display:grid;grid-template-columns:1fr;gap:18px}
+.takrim-games>h2{margin-bottom:0}
+.takrim-game-card{background:#fffdf7;border:1px solid #ebe4d8;padding:22px;border-radius:14px}
+.takrim-game-card>p{font-size:12px;color:#81786c}
+.takrim-match-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:15px}
+.takrim-match-grid button{aspect-ratio:1;padding:0;border-radius:10px;background:#d8c9ed;color:#554273;font:700 23px 'Playfair Display',serif}
+.takrim-match-grid button.flipped{background:#ffedc2;color:#76551a}
+.takrim-match-grid button.matched{background:#d7eee0;color:#316547}
+.takrim-game-reveal{padding:12px;background:#fff3df;border-radius:8px}
+.takrim-quiz-options,.takrim-station-taps{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.takrim-quiz-options button,.takrim-station-taps button{background:#eee8f3;color:#5f4a80}
+.takrim-station-taps button.done{background:#d7eee0;color:#316547}
+.takrim-game-card>small{color:#8c8275;font:10px 'DM Mono',monospace}
+.takrim-confetti{padding:15px;text-align:center;font-size:25px;color:#e87952;animation:takrim-confetti .6s ease-in-out infinite alternate}
+@keyframes takrim-confetti{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
+.takrim-note-section textarea,.takrim-guestbook textarea{resize:vertical;min-height:100px}
+.takrim-note-actions{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.takrim-note-actions small{font:10px 'DM Mono',monospace;color:#938878}
+.takrim-note-confirm{font-size:12px;color:#316547}
+.takrim-guestbook>button{margin-top:10px}
+.takrim-ticket{margin-top:20px;padding:20px;border:1px dashed #bba98e;background:repeating-linear-gradient(0deg,#fff9eb,#fff9eb 5px,#fff5e3 6px);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#51463b}
+.takrim-ticket span,.takrim-ticket small{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:#9c8063}
+.takrim-ticket strong{font:italic 19px 'Playfair Display',serif}
+.takrim-admin-link{display:block;width:max-content;margin:34px auto 0;color:#8a7c6e;font:9px 'DM Mono',monospace;letter-spacing:1px;text-decoration:underline;text-underline-offset:4px}
+.takrim-admin-page{min-height:100vh;background:#f7f2e8;padding:30px max(20px,calc((100vw - 850px)/2));color:#302b28}
+.takrim-admin-page>header{display:flex;justify-content:space-between;align-items:center}
+.takrim-admin-page a{color:#705a8d;font:11px 'DM Mono',monospace}
+.takrim-admin-page h1{font:500 clamp(36px,6vw,54px) 'Playfair Display',serif;margin:35px 0}
+.takrim-admin-page section{margin:25px 0;padding:23px;background:#fffdf7;border:1px solid #ebe4d8;border-radius:14px}
+.takrim-admin-page h2{font:500 25px 'Playfair Display',serif;margin:0 0 16px}
+.takrim-admin-status{display:flex;gap:10px;flex-wrap:wrap}
+.takrim-admin-status button{background:#eee8f3;color:#5f4a80}
+.takrim-admin-status button.selected{outline:3px solid #d7c8e8;background:#66518b;color:white}
+.takrim-admin-heading,.takrim-admin-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.takrim-admin-row{padding:12px 0;border-top:1px solid #eee7dc}
+.takrim-admin-row>div{min-width:0;flex:1}
+.takrim-admin-row small{display:block;margin-top:5px;color:#968b7c;font-size:10px}
+.takrim-admin-row p{font-size:13px;white-space:pre-wrap}
+.takrim-admin-row button,.takrim-admin-heading button{background:#f4e5e1;color:#8a4e43}
+.takrim-admin-memory{padding:18px 0;border-top:1px solid #eee7dc}
+.takrim-admin-memory label,.takrim-admin-login label{display:block;margin:12px 0;font:700 11px 'DM Sans',sans-serif;color:#6e6255}
+.takrim-admin-memory textarea{display:block;margin-top:6px}
+.takrim-admin-memory button{margin-top:8px}
+.takrim-admin-login{max-width:420px;margin:10vh auto;padding:30px;background:#fffdf7;border:1px solid #ebe4d8;border-radius:16px}
+.takrim-admin-login>span{display:block;margin-top:24px;font:9px 'DM Mono',monospace;letter-spacing:1px;color:#a77b6b}
+.takrim-admin-login h1{margin:8px 0 20px}
+.takrim-admin-login button{width:100%;margin-top:12px}
+.takrim-admin-login p,.takrim-admin-error{color:#a33}
+.takrim-admin-notice{color:#316547}
+@media(max-width:650px){.takrim-extras{padding:45px 19px}.takrim-memory-card{padding:18px}.takrim-memory-photos img{height:120px}.takrim-match-grid{gap:6px}.takrim-game-card{padding:17px}.takrim-admin-page{padding:20px 14px}.takrim-admin-page section{padding:16px}.takrim-admin-row{align-items:flex-start}.takrim-admin-row button{padding:8px 11px}}
