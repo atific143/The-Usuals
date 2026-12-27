@@ -138,7 +138,7 @@ export default function FriendJourney() {
             <div className="takrim-built-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
           </div>
         </div>
-        <div className="takrim-railway">
+        <div className="takrim-railway-scroll"><div className="takrim-railway">
           <svg className="takrim-railway-svg" viewBox="0 0 1986 792" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="takrimRailGradient" x1="0" y1="0" x2="1" y2="0">
@@ -173,7 +173,7 @@ export default function FriendJourney() {
               <span className="takrim-live-station-dot"/>
             </div>;
           })}
-        </div>
+        </div></div>
       </div> : <>>
       <div className="hero-railway-background" aria-hidden="true">
         <svg className="hero-railway-svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
