@@ -106,7 +106,7 @@ export default function FriendJourney() {
 
   const railGeometry = useMemo(()=>buildTakrimRailGeometry(heroStations.length),[heroStations.length]);
   const trainRef = useRef<SVGGElement|null>(null);
-  const initialTrainPoint = railGeometry.samples.find(sample=>sample.distance>=railGeometry.total*0.24)||railGeometry.samples[0];
+  const initialTrainPoint = railGeometry.samples.find(sample=>sample.distance>=railGeometry.total*0.52)||railGeometry.samples[0];
   const initialTrainBefore = railGeometry.samples[Math.max(0,railGeometry.samples.indexOf(initialTrainPoint)-1)];
   const initialTrainAfter = railGeometry.samples[Math.min(railGeometry.samples.length-1,railGeometry.samples.indexOf(initialTrainPoint)+1)];
   const initialTrainAngle = initialTrainPoint&&initialTrainBefore&&initialTrainAfter
@@ -120,8 +120,8 @@ export default function FriendJourney() {
     if (!isTakrim || !train || !railGeometry.samples.length) return;
     let frame = 0;
     const duration = 72000;
-    const startDistance = railGeometry.total * 0.24;
-    const endDistance = railGeometry.total * 0.94;
+    const startDistance = railGeometry.total * 0.52;
+    const endDistance = railGeometry.total * 0.96;
     const startedAt = performance.now();
     const animate = (now:number) => {
       const progress = ((now-startedAt)%duration)/duration;
@@ -198,7 +198,7 @@ export default function FriendJourney() {
             {railGeometry.sleepers.map((tie,index)=><rect key={index} x={tie.x-5} y={tie.y-18} width="10" height="36" rx="2" transform={`rotate(${tie.angle} ${tie.x} ${tie.y})`} fill="#b99b83" opacity=".78"/>)}
 
             <g ref={trainRef} className="takrim-train" transform={initialTrainTransform}>
-              <g transform="translate(-58,-27)">
+              <g transform="translate(-60,-48)">
                 <rect x="0" y="17" width="39" height="28" rx="5" fill="#9b7bc8" stroke="#65518b" strokeWidth="3"/>
                 <rect x="6" y="22" width="9" height="9" rx="1.5" fill="#fff8e9"/><rect x="21" y="22" width="10" height="9" rx="1.5" fill="#fff8e9"/>
                 <rect x="42" y="10" width="39" height="35" rx="5" fill="#a58bd0" stroke="#65518b" strokeWidth="3"/>
