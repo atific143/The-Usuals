@@ -1599,3 +1599,11 @@ body{background:#fff5dc;color:#25203b}
 .takrim-admin-login p,.takrim-admin-error{color:#a33}
 .takrim-admin-notice{color:#316547}
 @media(max-width:650px){.takrim-extras{padding:45px 19px}.takrim-memory-card{padding:18px}.takrim-memory-photos img{height:120px}.takrim-match-grid{gap:6px}.takrim-game-card{padding:17px}.takrim-admin-page{padding:20px 14px}.takrim-admin-page section{padding:16px}.takrim-admin-row{align-items:flex-start}.takrim-admin-row button{padding:8px 11px}}
+
+
+.takrim-station-journey{position:relative}
+.takrim-scroll-train{position:sticky;top:43vh;z-index:6;width:36px;height:0;margin-left:-18px;margin-bottom:0;transform:translateY(0);font-size:25px;line-height:1;filter:drop-shadow(0 2px 1px #7d6b5530);pointer-events:none}
+.takrim-memory-stop{margin-top:24px}
+.takrim-match-grid button{position:relative;overflow:hidden}
+.takrim-match-grid button.flipped::after,.takrim-match-grid button.matched::after{content:"[PHOTO]";display:block;font:700 8px 'DM Mono',monospace;letter-spacing:.5px}
+.takrim-match-grid button.flipped,.takrim-match-grid button.matched{font-size:0}
