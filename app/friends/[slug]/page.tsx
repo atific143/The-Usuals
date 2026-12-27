@@ -164,28 +164,25 @@ export default function FriendJourney() {
             <path d={TAKRIM_RAIL_PATH} fill="none" stroke="#fff4e5" strokeWidth="3" opacity=".75" strokeLinecap="round"/>
             {railGeometry.sleepers.map((tie,index)=><rect key={index} x={tie.x-5} y={tie.y-18} width="10" height="36" rx="2" transform={`rotate(${tie.angle} ${tie.x} ${tie.y})`} fill="#b99b83" opacity=".78"/>)}
 
-            <g className="takrim-train">
-              <g transform="translate(-60,-48)">
-                <rect x="0" y="17" width="39" height="28" rx="5" fill="#9b7bc8" stroke="#65518b" strokeWidth="3"/>
-                <rect x="6" y="22" width="9" height="9" rx="1.5" fill="#fff8e9"/><rect x="21" y="22" width="10" height="9" rx="1.5" fill="#fff8e9"/>
-                <rect x="42" y="10" width="39" height="35" rx="5" fill="#a58bd0" stroke="#65518b" strokeWidth="3"/>
-                <rect x="49" y="17" width="9" height="10" rx="1.5" fill="#fff8e9"/><rect x="65" y="17" width="9" height="10" rx="1.5" fill="#fff8e9"/>
-                <path d="M82 45V22Q82 14 90 14H98V7H106V14H113Q121 14 121 23V45Z" fill="#a58bd0" stroke="#65518b" strokeWidth="3"/>
-                <rect x="90" y="21" width="10" height="9" rx="1.5" fill="#fff8e9"/>
-                <path d="M0 45H121" stroke="#594d61" strokeWidth="5" strokeLinecap="round"/>
-                <circle cx="20" cy="48" r="5" fill="#544a5d"/><circle cx="60" cy="48" r="5" fill="#544a5d"/><circle cx="99" cy="48" r="5" fill="#544a5d"/>
-              </g>
-              <animateMotion
-                path={TAKRIM_RAIL_PATH}
-                dur="72s"
-                repeatCount="indefinite"
-                rotate="auto"
-                keyPoints="0.52;0.96"
-                keyTimes="0;1"
-                calcMode="linear"
-              />
-            </g>
           </svg>
+          <div className="takrim-train-overlay" aria-hidden="true">
+            <svg viewBox="0 0 132 52" role="presentation">
+              <g stroke="#65518b" strokeWidth="2.5" strokeLinejoin="round">
+                <rect x="2" y="15" width="34" height="27" rx="5" fill="#9b7bc8"/>
+                <rect x="8" y="20" width="9" height="9" rx="1.5" fill="#fff8e9" stroke="none"/>
+                <rect x="21" y="20" width="9" height="9" rx="1.5" fill="#fff8e9" stroke="none"/>
+                <rect x="39" y="10" width="39" height="32" rx="5" fill="#a58bd0"/>
+                <rect x="45" y="16" width="9" height="10" rx="1.5" fill="#fff8e9" stroke="none"/>
+                <rect x="61" y="16" width="9" height="10" rx="1.5" fill="#fff8e9" stroke="none"/>
+                <path d="M81 42V20Q81 12 89 12H98V5H106V12H115Q124 12 124 21V42Z" fill="#a58bd0"/>
+                <rect x="90" y="18" width="10" height="10" rx="1.5" fill="#fff8e9" stroke="none"/>
+                <path d="M0 42H126" stroke="#594d61" strokeWidth="3.5" strokeLinecap="round"/>
+                <circle cx="17" cy="44" r="5" fill="#544a5d" stroke="#fff3e5" strokeWidth="1.5"/>
+                <circle cx="58" cy="44" r="5" fill="#544a5d" stroke="#fff3e5" strokeWidth="1.5"/>
+                <circle cx="104" cy="44" r="5" fill="#544a5d" stroke="#fff3e5" strokeWidth="1.5"/>
+              </g>
+            </svg>
+          </div>
           {heroStations.map((station:any,index:number)=>{
             const point=railGeometry.stations[index];
             if(!point) return null;
