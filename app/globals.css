@@ -1446,9 +1446,8 @@ body{background:#fff5dc;color:#25203b}
   .takrim-live-station-card img {width:17px;height:17px;flex-basis:17px;}
   .takrim-live-station-dot {width:13px;height:13px;}
 }
-@media(prefers-reduced-motion:reduce) {
-  .journey-hero-takrim .takrim-train {display:none !important;}
-}
+/* The custom train motion is intentional for this journey; keep it visible even when the OS reduces other motion. */
+.journey-hero-takrim .takrim-train {display:inline !important;visibility:visible !important;opacity:1 !important;}
 
 
 @media(max-width:760px) {
