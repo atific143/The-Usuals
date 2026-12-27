@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Camera, Heart, MapPin, Mountain, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -105,39 +105,6 @@ export default function FriendJourney() {
   },[params.slug]);
 
   const railGeometry = useMemo(()=>buildTakrimRailGeometry(heroStations.length),[heroStations.length]);
-  const trainRef = useRef<SVGGElement|null>(null);
-  const initialTrainPoint = railGeometry.samples.find(sample=>sample.distance>=railGeometry.total*0.52)||railGeometry.samples[0];
-  const initialTrainBefore = railGeometry.samples[Math.max(0,railGeometry.samples.indexOf(initialTrainPoint)-1)];
-  const initialTrainAfter = railGeometry.samples[Math.min(railGeometry.samples.length-1,railGeometry.samples.indexOf(initialTrainPoint)+1)];
-  const initialTrainAngle = initialTrainPoint&&initialTrainBefore&&initialTrainAfter
-    ? Math.atan2(initialTrainAfter.y-initialTrainBefore.y,initialTrainAfter.x-initialTrainBefore.x)*180/Math.PI
-    : 0;
-  const initialTrainTransform = initialTrainPoint
-    ? `translate(${initialTrainPoint.x} ${initialTrainPoint.y}) rotate(${initialTrainAngle})`
-    : "translate(450 640)";
-  useEffect(() => {
-    const train = trainRef.current;
-    if (!isTakrim || !train || !railGeometry.samples.length) return;
-    let frame = 0;
-    const duration = 72000;
-    const startDistance = railGeometry.total * 0.52;
-    const endDistance = railGeometry.total * 0.96;
-    const startedAt = performance.now();
-    const animate = (now:number) => {
-      const progress = ((now-startedAt)%duration)/duration;
-      const distance = startDistance + (endDistance-startDistance)*progress;
-      let low=0,high=railGeometry.samples.length-1;
-      while(low<high){const mid=(low+high)>>1;if(railGeometry.samples[mid].distance<distance)low=mid+1;else high=mid;}
-      const point=railGeometry.samples[low];
-      const previous=railGeometry.samples[Math.max(0,low-1)];
-      const next=railGeometry.samples[Math.min(railGeometry.samples.length-1,low+1)];
-      const angle=Math.atan2(next.y-previous.y,next.x-previous.x)*180/Math.PI;
-      train.setAttribute("transform",`translate(${point.x} ${point.y}) rotate(${angle})`);
-      frame=requestAnimationFrame(animate);
-    };
-    frame=requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  },[isTakrim,railGeometry]);
   const featuredStory = useMemo(() => {
     const personal = String(friend?.personal_thoughts || "").toLowerCase();
     if (!personal.trim()) return null;
@@ -197,7 +164,7 @@ export default function FriendJourney() {
             <path d={TAKRIM_RAIL_PATH} fill="none" stroke="#fff4e5" strokeWidth="3" opacity=".75" strokeLinecap="round"/>
             {railGeometry.sleepers.map((tie,index)=><rect key={index} x={tie.x-5} y={tie.y-18} width="10" height="36" rx="2" transform={`rotate(${tie.angle} ${tie.x} ${tie.y})`} fill="#b99b83" opacity=".78"/>)}
 
-            <g ref={trainRef} className="takrim-train" transform={initialTrainTransform}>
+            <g className="takrim-train">
               <g transform="translate(-60,-48)">
                 <rect x="0" y="17" width="39" height="28" rx="5" fill="#9b7bc8" stroke="#65518b" strokeWidth="3"/>
                 <rect x="6" y="22" width="9" height="9" rx="1.5" fill="#fff8e9"/><rect x="21" y="22" width="10" height="9" rx="1.5" fill="#fff8e9"/>
@@ -208,6 +175,15 @@ export default function FriendJourney() {
                 <path d="M0 45H121" stroke="#594d61" strokeWidth="5" strokeLinecap="round"/>
                 <circle cx="20" cy="48" r="5" fill="#544a5d"/><circle cx="60" cy="48" r="5" fill="#544a5d"/><circle cx="99" cy="48" r="5" fill="#544a5d"/>
               </g>
+              <animateMotion
+                path={TAKRIM_RAIL_PATH}
+                dur="72s"
+                repeatCount="indefinite"
+                rotate="auto"
+                keyPoints="0.52;0.96"
+                keyTimes="0;1"
+                calcMode="linear"
+              />
             </g>
           </svg>
           {heroStations.map((station:any,index:number)=>{
