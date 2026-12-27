@@ -17,6 +17,18 @@ export default function FriendJourney() {
   const [chaos,setChaos] = useState<Item[]>([]);
   const [loading,setLoading] = useState(true);
   const [loadError,setLoadError] = useState<string|null>(null);
+  const isTakrim = String(friend?.name || "").trim().toLowerCase() === "takrim";
+  const heroStations = useMemo(() => {
+    const base = [
+      {id:"default-strangers",name:"STRANGERS",logo_url:null},
+      {id:"default-ideal-school",name:"Ideal School",logo_url:null},
+      {id:"default-hazera-taju",name:"Hazera Taju College",logo_url:null}
+    ];
+    return isTakrim ? [
+      ...base.map((item:any)=>stations.find((station:any)=>String(station.name||"").trim().toLowerCase()===item.name.toLowerCase())||item),
+      ...stations.filter((station:any)=>!base.some((item:any)=>item.name.toLowerCase()===String(station.name||"").trim().toLowerCase()))
+    ] : stations;
+  },[stations,isTakrim]);
 
   useEffect(() => {
     let alive = true;
