@@ -1449,3 +1449,18 @@ body{background:#fff5dc;color:#25203b}
 @media(prefers-reduced-motion:reduce) {
   .journey-hero-takrim .takrim-train {display:none !important;}
 }
+
+
+@media(max-width:760px) {
+  .takrim-railway-scroll {
+    position:relative;display:block;width:calc(100% + 32px);height:360px;margin:0 -16px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+    scrollbar-color:#cbb8e4 transparent;-webkit-overflow-scrolling:touch;
+  }
+  .takrim-railway {
+    position:relative;inset:auto;width:max(100%,920px);height:360px;min-width:920px;
+    overflow:hidden;pointer-events:none;
+  }
+  .takrim-railway-svg {position:absolute;inset:0;width:100%;height:100%;}
+  .takrim-live-station {transform:scale(.92);transform-origin:top left;}
+}
