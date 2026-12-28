@@ -2493,3 +2493,53 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 @media(prefers-reduced-motion:reduce){
  .playground-page :is(.arcade-tabs button,.riddle-options button,.meaning-card-grid button,.appreciation-grid button,.meaning-reveal>button,.arcade-reset,.arcade-spin,.reaction-pad,.memory-tile,.wheel-machine button){animation:none!important;transition:none!important}
 }
+
+
+/* Site-wide clickable affordance — every page, including friend pages and Backstage */
+:where(body) :is(button,[role="button"],a[href],summary){
+  -webkit-tap-highlight-color:rgba(232,121,82,.22);
+}
+:where(body) button:not(:disabled),
+:where(body) [role="button"],
+:where(body) a[href],
+:where(body) summary{
+  cursor:pointer;
+}
+:where(body) button:not(:disabled),
+:where(body) [role="button"]{
+  transition:box-shadow .2s ease,filter .2s ease,transform .2s ease;
+  box-shadow:0 0 0 1px rgba(232,121,82,.42),0 0 10px rgba(232,121,82,.22);
+}
+:where(body) button:not(:disabled):hover,
+:where(body) [role="button"]:hover{
+  filter:brightness(1.045);
+  box-shadow:0 0 0 2px rgba(232,121,82,.65),0 0 15px rgba(232,121,82,.5),0 0 25px rgba(111,143,206,.2);
+}
+:where(body) button:not(:disabled):focus-visible,
+:where(body) [role="button"]:focus-visible,
+:where(body) a[href]:focus-visible,
+:where(body) summary:focus-visible{
+  outline:3px solid #6b9fc0!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 2px #fff8ed,0 0 16px rgba(107,159,192,.65)!important;
+}
+:where(body) a[href]{
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:rgba(232,121,82,.5);
+  transition:color .2s ease,text-shadow .2s ease,filter .2s ease;
+}
+:where(body) a[href]:hover{
+  color:#c65e42;
+  text-shadow:0 0 8px rgba(232,121,82,.38);
+}
+:where(body) button:disabled{
+  cursor:default;
+  filter:saturate(.75);
+}
+@media(prefers-reduced-motion:reduce){
+  :where(body) button,:where(body) [role="button"],:where(body) a[href],:where(body) summary{
+    transition:none!important;
+    animation:none!important;
+  }
+}
