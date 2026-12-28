@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Camera, Heart, MapPin, Mountain, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import TakrimExtras, { TakrimStatusBadge } from "./takrim-extras";
+import { FriendNoteSection, TakrimStatusBadge } from "./takrim-extras";
 
 type Item = any;
 
@@ -223,6 +223,7 @@ export default function FriendJourney() {
         <p className="journey-pretitle">THIS ONE'S FOR</p>
         <h1>{friend.name}<span>.</span></h1>
         {friend.short_intro&&<p className="journey-intro">{friend.short_intro}</p>}
+        {!isTakrim&&<TakrimStatusBadge/>}
 
         <div className="journey-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
       </div>
@@ -230,7 +231,7 @@ export default function FriendJourney() {
       </>}
     </section>
 
-    {isTakrim&&<TakrimExtras stations={heroStations}/>}
+    
 
     <section className="thought-section">
       <div className="journey-label">01 / WHAT YOU MEAN TO MY LIFE</div>
@@ -270,7 +271,8 @@ export default function FriendJourney() {
 
     {chaos.length>0&&<section className="journey-extra"><div className="journey-label">06 / THE UNOFFICIAL HISTORY</div><h2>A little <em>chaos.</em></h2><div className="letter-grid">{chaos.map((x:any)=><article className="letter-card" key={x.id}><span>THE HALL OF CHAOS</span><h3>{x.title}</h3><p>{x.quote||x.story}</p></article>)}</div></section>}
 
+    <FriendNoteSection friendId={friend.id} friendName={friend.name}/>
+
     <footer className="journey-footer"><span>aYearOfUss</span><p>Not every chapter lasts forever. Every chapter leaves something with me.</p><small>WITH FONDNESS, ATIF ♡</small><a href="/">BACK TO THE BEGINNING <ArrowUpRight size={14}/></a></footer>
-    {isTakrim&&<a className="takrim-admin-link" href="/admin/takrim">Admin</a>}
   </main>;
 }
