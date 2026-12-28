@@ -2587,3 +2587,62 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
     transition: none !important;
   }
 }
+
+
+/* Make the Friendship Status badge unmistakable on friend profiles */
+.takrim-built-heading .takrim-status-row {
+  gap: 13px;
+  margin-top: 18px;
+}
+.takrim-status-row > span {
+  font-size: 10px;
+  letter-spacing: 1.25px;
+  font-weight: 800;
+}
+.takrim-status {
+  position: relative;
+  padding: 11px 21px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .45px;
+  border: 2px solid currentColor;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.72), 0 0 12px rgba(232,121,82,.38), 0 0 23px rgba(232,121,82,.24);
+  animation: friendship-status-pulse 2.2s ease-in-out infinite;
+}
+.takrim-status.status-active {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.75), 0 0 13px rgba(58,166,112,.52), 0 0 25px rgba(58,166,112,.32);
+}
+.takrim-status.status-quiet {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.75), 0 0 13px rgba(222,166,45,.55), 0 0 25px rgba(222,166,45,.32);
+}
+.takrim-status.status-closed {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.75), 0 0 13px rgba(210,91,91,.52), 0 0 25px rgba(210,91,91,.3);
+}
+.takrim-status.status-no-contact {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.75), 0 0 13px rgba(147,111,190,.55), 0 0 25px rgba(147,111,190,.3);
+}
+@keyframes friendship-status-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+/* Make the matching admin status selector easier to spot and use */
+.backstage-status-quick select {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid #d99a79;
+  box-shadow: 0 0 0 2px rgba(232,121,82,.14), 0 0 13px rgba(232,121,82,.3);
+}
+.backstage-status-quick select:focus-visible {
+  outline: 3px solid #6b9fc0;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .takrim-built-heading .takrim-status-row { gap: 10px; flex-wrap: wrap; }
+  .takrim-status { min-height: 38px; padding: 10px 17px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .takrim-status { animation: none !important; }
+}
