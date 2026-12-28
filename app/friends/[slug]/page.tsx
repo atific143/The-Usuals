@@ -188,7 +188,7 @@ export default function FriendJourney() {
           {heroStations.map((station:any,index:number)=>{
             const point=railGeometry.stations[index];
             if(!point) return null;
-            return <div className={"takrim-live-station "+(index%2===1?"takrim-station-raised":"")} key={station.id||station.name} style={{left:`${point.x/1986*100}%`,top:`${point.y/792*100}%`}}>
+            return <div className={"takrim-live-station takrim-live-station-"+index+" "+(index%2===1?"takrim-station-raised":"")} key={station.id||station.name} style={{left:`${point.x/1986*100}%`,top:`${point.y/792*100}%`}}>
               <span className="takrim-live-station-card">{station.logo_url&&<img src={station.logo_url} alt=""/>}{station.name}</span>
               <span className="takrim-live-station-pole"/>
               <span className="takrim-live-station-dot"/>
