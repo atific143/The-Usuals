@@ -4,8 +4,9 @@ import {supabase} from "@/lib/supabase";
 
 export function TakrimStatusBadge({status="Active"}:{status?:string}) {
   const normalized=status==="No contact but friend"?"no-contact":status==="Closed"?"closed":"active";
+  const displayStatus=status==="Active"?"Best Friend":status==="Closed"?"Broken Friendships":status;
   return <div className="takrim-status-row" aria-label={`Friendship status: ${status}`}>
-    <strong className={`takrim-status status-${normalized}`}>{status}</strong>
+    <strong className={`takrim-status status-${normalized}`}>{displayStatus}</strong>
   </div>;
 }
 
