@@ -2451,3 +2451,45 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
  .meaning-card-grid,.appreciation-grid{grid-template-columns:1fr}
  .meaning-card-grid button,.appreciation-grid button{min-height:100px}
 }
+
+
+/* Arcade interaction affordance: make every playable control visibly clickable */
+.playground-page :is(.arcade-tabs button,.riddle-options button,.meaning-card-grid button,.appreciation-grid button,.meaning-reveal>button,.arcade-reset,.arcade-spin,.reaction-pad,.memory-tile,.wheel-machine button){
+  position:relative;
+  cursor:pointer;
+  border-color:#d77b59;
+  box-shadow:0 0 0 2px #e9a17f55,0 0 12px #e8795266,3px 4px 0 #e9a17f;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,filter .18s ease;
+}
+.playground-page :is(.arcade-tabs button,.riddle-options button,.meaning-card-grid button,.appreciation-grid button,.meaning-reveal>button,.arcade-reset,.arcade-spin,.reaction-pad,.memory-tile,.wheel-machine button):not(:disabled):hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 0 2px #e8795288,0 0 18px #e87952aa,0 0 28px #e9a17f66,3px 5px 0 #d77b59;
+  filter:brightness(1.035);
+}
+.playground-page :is(.arcade-tabs button,.riddle-options button,.meaning-card-grid button,.appreciation-grid button,.meaning-reveal>button,.arcade-reset,.arcade-spin,.reaction-pad,.memory-tile,.wheel-machine button):focus-visible{
+  outline:3px solid #6b9fc0;
+  outline-offset:4px;
+  box-shadow:0 0 0 3px #fffaf0,0 0 0 6px #6b9fc0,0 0 20px #e87952aa;
+}
+.playground-page .riddle-options button:not(:disabled),
+.playground-page .meaning-card-grid button,
+.playground-page .appreciation-grid button,
+.playground-page .arcade-tabs button,
+.playground-page .arcade-reset,
+.playground-page .arcade-spin,
+.playground-page .meaning-reveal>button{
+  animation:arcade-button-glow 2.8s ease-in-out infinite;
+}
+.playground-page .riddle-options button.right,
+.playground-page .riddle-options button.wrong,
+.playground-page .arcade-tabs button.active,
+.playground-page .memory-tile:disabled{
+  animation:none;
+}
+@keyframes arcade-button-glow{
+  0%,100%{box-shadow:0 0 0 1px #e9a17f55,0 0 9px #e879524d,3px 4px 0 #e9a17f}
+  50%{box-shadow:0 0 0 2px #e8795288,0 0 17px #e8795288,0 0 23px #e9a17f44,3px 4px 0 #e9a17f}
+}
+@media(prefers-reduced-motion:reduce){
+ .playground-page :is(.arcade-tabs button,.riddle-options button,.meaning-card-grid button,.appreciation-grid button,.meaning-reveal>button,.arcade-reset,.arcade-spin,.reaction-pad,.memory-tile,.wheel-machine button){animation:none!important;transition:none!important}
+}
