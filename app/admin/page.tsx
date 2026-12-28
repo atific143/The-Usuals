@@ -82,7 +82,7 @@ const sections: Section[] = [
   ]}
 ];
 
-const blank = (section:Section) => Object.fromEntries(section.fields.map(f=>[f.key,f.type==="boolean"?false:f.type==="images"?"": ""]));
+const blank = (section:Section) => Object.fromEntries(section.fields.map(f=>[f.key,f.type==="boolean"?false:f.type==="images"?"":f.type==="json"?(f.key==="options"?"[]":"{}"):""]));
 
 const slugify = (value:string) => value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
@@ -351,7 +351,7 @@ export default function Backstage() {
     <div className="backstage-layout">
       <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.map(s=>{const selected=sectionKey===s.key;return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}<button type="button" className={sectionKey==="notes"?"active":""} aria-current={sectionKey==="notes"?"page":undefined} onClick={()=>setSectionKey("notes")}><Mail size={17}/><span>Notes inbox</span></button></nav>
       <section className="backstage-content">
-        {sectionKey!=="groups"&&sectionKey!=="notes"&&sectionKey!=="visitors"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","memories","letters","chaos","institutions","openCategories","quiz","settings"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
+        {sectionKey!=="groups"&&sectionKey!=="notes"&&sectionKey!=="visitors"&&<div className="backstage-people-subnav" aria-label="People management"><span>CONTENT & CONTROLS</span>{sections.filter(s=>["friends","stories","memories","letters","chaos","institutions","openCategories","quiz","settings"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
         <div className="backstage-heading"><div><p className="backstage-kicker">THE BACKSTAGE / {active.key.toUpperCase()}</p><h1>{active.label}<span>.</span></h1><p>{active.description}</p></div><div className="backstage-total">{String(rows.length).padStart(2,"0")}<small>IN THE FILES</small></div></div>
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
         {error&&<div className="backstage-error">{error}</div>}
