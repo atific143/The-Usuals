@@ -326,11 +326,11 @@ export default function Backstage() {
         {sectionKey==="notes"?<section className="backstage-notes-inbox">
           <div className="backstage-list-head"><div><span>MESSAGES FROM YOUR FRIENDS</span><h2>Your inbox.</h2></div><button type="button" onClick={()=>void refresh()}><ArrowUpRight size={16}/> Refresh</button></div>
           <div className="backstage-notes-list">
-            {rows.map(note=>{const sender=friends.find(person=>person.id===note.friend_id);return <article className="backstage-note-card" key={note.id}>
-              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">LEFT ON {sender?.name||"A FRIEND"}’S PAGE · TO YOU</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
+            {rows.map(note=><article className="backstage-note-card" key={note.id}>
+              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">FOR ME</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
               <p>{note.message}</p>
               <button type="button" className="backstage-note-delete" disabled={busy} onClick={()=>void removeRecord(note)}><Trash2 size={14}/> Delete message</button>
-            </article>})}
+            </article>)}
             {rows.length===0&&<div className="backstage-empty">No notes have arrived yet. They’ll appear here when someone sends one. ♡</div>}
           </div>
         </section>:<div className="backstage-workspace">
