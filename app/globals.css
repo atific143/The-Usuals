@@ -2543,3 +2543,47 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
     animation:none!important;
   }
 }
+
+
+/* Clear site-wide glow for interactive controls without replacing each page's own shadows */
+:where(body) :is(button:not(:disabled), [role="button"], a[href], summary) {
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(232,121,82,.24);
+}
+:where(body) :is(button:not(:disabled), [role="button"], a[href], summary) {
+  transition: filter .2s ease, text-shadow .2s ease, outline-color .2s ease, transform .2s ease;
+}
+:where(body) :is(button:not(:disabled), [role="button"]) {
+  filter: drop-shadow(0 0 3px rgba(232,121,82,.52)) drop-shadow(0 0 7px rgba(232,121,82,.28));
+}
+:where(body) :is(button:not(:disabled), [role="button"]):hover {
+  filter: brightness(1.06) drop-shadow(0 0 4px rgba(232,121,82,.85)) drop-shadow(0 0 11px rgba(232,121,82,.62)) drop-shadow(0 0 18px rgba(107,159,192,.24));
+}
+:where(body) a[href] {
+  text-decoration-color: rgba(232,121,82,.68);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+:where(body) a[href]:hover {
+  text-shadow: 0 0 5px rgba(232,121,82,.65), 0 0 12px rgba(232,121,82,.38);
+  filter: brightness(1.06);
+}
+:where(body) summary {
+  filter: drop-shadow(0 0 3px rgba(232,121,82,.4));
+}
+:where(body) summary:hover {
+  filter: brightness(1.05) drop-shadow(0 0 5px rgba(232,121,82,.72)) drop-shadow(0 0 12px rgba(232,121,82,.4));
+}
+:where(body) :is(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  filter: saturate(.72);
+}
+:where(body) :is(button, [role="button"], a[href], summary):focus-visible {
+  outline: 3px solid #6b9fc0;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(body) :is(button, [role="button"], a[href], summary) {
+    transition: none !important;
+  }
+}
