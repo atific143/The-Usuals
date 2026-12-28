@@ -2099,3 +2099,126 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
   from{filter:drop-shadow(0 0 2px rgba(255,72,91,.35))}
   to{filter:drop-shadow(0 0 7px rgba(45,119,255,.55))}
 }
+
+
+/* Dedicated phone layout: restore breathing room and readable type. */
+@media(max-width:760px){
+  html,body{font-size:16px!important;overflow-x:clip!important}
+  main{min-width:0!important;overflow-x:clip!important}
+  .wrap{width:calc(100% - 36px)!important;max-width:100%!important}
+  .announcement{min-height:34px!important;height:auto!important;padding:9px 42px 9px 14px!important;line-height:1.45!important;font-size:8px!important;letter-spacing:.65px!important}
+  .nav{min-width:0!important;gap:10px!important;padding:0 18px!important;height:66px!important}
+  .wordmark{font-size:25px!important;letter-spacing:-.6px!important;white-space:nowrap!important}
+  .wordmark small{font-size:8px!important;margin-left:4px!important}
+  .nav-cta{font-size:9px!important;padding:9px 10px!important;white-space:nowrap!important}
+  .hero{padding:44px 20px 42px!important;gap:8px!important;min-height:0!important}
+  .hero-copy{width:100%!important;min-width:0!important}
+  .hero h1{font-size:clamp(39px,10.8vw,52px)!important;line-height:1.06!important;letter-spacing:-1.8px!important;margin:20px 0 18px!important;overflow-wrap:anywhere}
+  .hero-lede{font-size:14px!important;line-height:1.75!important;max-width:100%!important}
+  .eyebrow{font-size:8px!important;line-height:1.5!important;padding:8px 10px!important}
+  .hero-actions{align-items:flex-start!important;flex-direction:column!important;gap:14px!important;margin-top:22px!important}
+  .button-dark{font-size:11px!important;padding:13px 16px!important}
+  .hand-note{font-size:13px!important;line-height:1.55!important}
+  .hero-foot{flex-wrap:wrap!important;gap:8px 18px!important;margin-top:30px!important;font-size:8px!important;line-height:1.5!important}
+  .hero-art{height:300px!important;min-height:300px!important;width:100%!important;transform:none!important;margin:0!important;overflow:visible!important}
+  .photo-stack{transform:scale(.76) rotate(2deg)!important;transform-origin:top center!important}
+  .scribble-note{right:0!important;top:40px!important;font-size:12px!important}
+  .ticker-welcome{white-space:normal!important;line-height:1.7!important;padding:14px 18px!important;font-size:11px!important}
+  .ticker{padding:12px 0!important;font-size:9px!important}
+  .intro-section{padding:58px 20px!important}
+  .section-kicker{display:flex!important;flex-wrap:wrap!important;gap:6px 12px!important;font-size:8px!important;line-height:1.6!important}
+  .intro-grid{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;margin-top:24px!important}
+  .intro-grid h2{font-size:clamp(38px,10vw,48px)!important;line-height:1.08!important;letter-spacing:-1.4px!important;margin:0!important}
+  .intro-grid>div{min-width:0!important;padding:0!important}
+  .intro-grid p{font-size:14px!important;line-height:1.8!important;margin:0 0 15px!important;overflow-wrap:anywhere}
+  .intro-sign{font-size:15px!important;line-height:1.7!important}
+  .people-section{padding:56px 0!important}
+  .people-section .wrap{width:calc(100% - 36px)!important}
+  .section-top{gap:15px!important}
+  .section-top h2{font-size:clamp(36px,9.5vw,48px)!important;line-height:1.08!important;letter-spacing:-1px!important}
+  .count-pill{font-size:8px!important;line-height:1.5!important;padding:8px 10px!important;white-space:normal!important}
+  .find-box{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;padding:28px 18px!important;margin-top:26px!important;min-width:0!important}
+  .find-copy h3{font-size:clamp(29px,8vw,38px)!important;line-height:1.13!important;margin:10px 0!important}
+  .find-copy p{font-size:13px!important;line-height:1.7!important}
+  .find-form{min-width:0!important;width:100%!important}
+  .find-form label{display:block!important;font-size:9px!important;line-height:1.65!important}
+  .input-row{min-width:0!important}
+  .input-row input{min-width:0!important;width:100%!important;font-size:15px!important}
+  .friend-strip{gap:10px!important}
+  .friend-chip{min-width:0!important;width:100%!important;padding:12px!important;font-size:12px!important}
+  .quote-section{padding:58px 0!important}
+  .quote-inner{padding:0 20px!important}
+  .quote-inner blockquote{font-size:clamp(34px,9vw,46px)!important;line-height:1.13!important;letter-spacing:-1px!important;margin:12px 0 20px!important}
+  .quote-credit{font-size:8px!important;line-height:1.7!important}
+  .footer{padding:28px 0 16px!important}
+  .footer-top{gap:15px!important}
+  .footer-top>span,.footer-top>a:last-child,.footer-bottom{font-size:8px!important;line-height:1.7!important}
+  .footer-bottom{flex-wrap:wrap!important;gap:8px 14px!important}
+
+  /* All friend pages */
+  .journey-nav{height:auto!important;min-height:58px!important;padding:10px 16px!important;gap:10px!important}
+  .journey-brand{font-size:23px!important;white-space:nowrap!important}
+  .back-link{font-size:8px!important;padding:9px 10px!important;white-space:nowrap!important}
+  .journey-hero:not(.journey-hero-takrim){min-height:440px!important;padding:48px 18px!important}
+  .journey-hero-inner{width:100%!important;max-width:100%!important}
+  .journey-hero h1{font-size:clamp(40px,11vw,54px)!important;line-height:1.08!important;letter-spacing:-1.5px!important;overflow-wrap:anywhere}
+  .journey-intro{font-size:14px!important;line-height:1.7!important;max-width:100%!important}
+  .journey-eyebrow,.journey-pretitle,.journey-label{font-size:8px!important;line-height:1.6!important;letter-spacing:1px!important}
+  .journey-scroll{font-size:8px!important;line-height:1.6!important;margin-top:28px!important}
+  .thought-section,.journey-track-section,.journey-extra{padding:48px 18px!important;min-width:0!important}
+  .thought-card{padding:23px 19px!important;margin:18px 0 0!important;width:100%!important;min-width:0!important}
+  .thought-card h2,.moments-heading h2,.journey-extra>h2{font-size:clamp(30px,8vw,39px)!important;line-height:1.12!important;letter-spacing:-.8px!important;overflow-wrap:anywhere}
+  .thought-card p,.trail-card p,.group-card p,.letter-card p{font-size:13px!important;line-height:1.8!important;overflow-wrap:anywhere}
+  .moments-heading{padding:20px 16px!important;margin:0 0 28px!important;min-width:0!important}
+  .moments-heading p{font-size:12px!important;line-height:1.7!important}
+  .trail-stop,.stop-left,.stop-right{padding:0 0 24px 22px!important}
+  .trail-card{padding:16px!important;min-width:0!important}
+  .trail-card h3,.group-card h3,.letter-card h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:anywhere}
+  .trail-tag{font-size:8px!important;line-height:1.5!important}
+  .trail-card time{font-size:8px!important}
+  .trail-gallery{gap:6px!important}
+  .trail-gallery img{height:105px!important}
+  .group-cards,.letter-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .group-card,.letter-card{min-width:0!important}
+  .group-card>div,.letter-card{padding:18px!important}
+  .photo-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .photo-memory-item{min-width:0!important;margin:0!important}
+  .friend-note-section{width:calc(100% - 36px)!important;padding:46px 0!important}
+  .friend-note-section h2{font-size:clamp(30px,8vw,38px)!important;line-height:1.15!important}
+  .friend-note-section textarea,.friend-note-section input{font-size:14px!important;max-width:100%!important}
+  .journey-footer{padding:40px 18px!important}
+  .journey-footer p{font-size:14px!important;line-height:1.7!important;max-width:100%!important}
+  .journey-footer small{font-size:8px!important;line-height:1.6!important}
+
+  /* The custom Takrim chapter: let its text breathe above the railway. */
+  .journey-hero-takrim{padding:0!important}
+  .takrim-built-hero{padding:24px 16px 0!important;gap:0!important;overflow:hidden!important}
+  .takrim-built-tag{font-size:8px!important;line-height:1.5!important;max-width:100%!important}
+  .takrim-built-photo{width:104px!important;margin:20px auto 14px!important}
+  .takrim-built-heading{width:100%!important;max-width:100%!important}
+  .takrim-built-heading h1{font-size:clamp(40px,11vw,54px)!important;line-height:1.08!important;letter-spacing:-1.2px!important;overflow-wrap:anywhere}
+  .takrim-built-subtitle{font-size:14px!important;line-height:1.7!important;max-width:100%!important;padding:0 4px!important}
+  .takrim-built-scroll{font-size:8px!important;line-height:1.6!important;margin:15px auto 20px!important}
+  .takrim-built-heading .takrim-status-row{justify-content:center!important;flex-wrap:wrap!important;gap:7px!important}
+  .takrim-railway-scroll{height:250px!important;margin:0!important;width:100%!important;overflow:hidden!important}
+  .takrim-railway{width:100%!important;min-width:0!important;height:250px!important}
+  .takrim-railway-svg{width:100%!important;height:100%!important}
+  .takrim-live-station{max-width:30%!important;transform:translateX(-50%) scale(.78)!important;transform-origin:top center!important}
+  .takrim-live-station-card{max-width:104px!important;min-height:30px!important;padding:5px 6px!important;font-size:8px!important;line-height:1.25!important;white-space:normal!important}
+  .takrim-train-overlay{max-width:30%!important}
+  /* Keep neon lettering crisp at phone scale. */
+  .journey-page :is(h1,h2,h3,h4,h5,h6,p,a,span,small,strong,em,b,i,label,button,li,time),
+  body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(h1,h2,h3,h4,h5,h6,p,a,span,small,strong,em,b,i,label,button,li,time){
+    text-shadow:0 0 2px rgba(255,255,255,.35),0 0 4px rgba(255,72,91,.24),0 0 7px rgba(50,126,255,.22)!important;
+  }
+}
+@media(max-width:390px){
+  .wordmark{font-size:22px!important}
+  .wordmark small{display:none!important}
+  .nav-cta{font-size:8px!important;padding:8px!important}
+  .hero h1{font-size:clamp(36px,10.5vw,43px)!important}
+  .hero-art{height:270px!important;min-height:270px!important}
+  .photo-stack{transform:scale(.68) rotate(2deg)!important}
+  .journey-brand{font-size:21px!important}
+  .back-link{font-size:7px!important;padding:8px!important}
+}
