@@ -2317,3 +2317,14 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 @keyframes music-pulse{0%,100%{box-shadow:3px 3px 0 #e87952}50%{box-shadow:3px 3px 0 #e87952,0 0 0 5px #d8ebd955}}
 .music-hint{display:inline-block;margin-top:12px;font:8px 'DM Mono',monospace;letter-spacing:1px;color:#d8c6a9;font-style:normal}
 @media(max-width:650px){.playground-nav-actions{gap:8px}.arcade-music-toggle{padding:9px 8px;font-size:7px;letter-spacing:.3px}.playground-back{font-size:7px}.music-hint{font-size:7px;line-height:1.8}}
+
+
+/* Backstage: keep advanced controls tucked inside their parent sections */
+.backstage-people-subnav{display:block;margin:0 0 24px;padding:0;border:0}
+.backstage-people-subnav>summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;list-style:none;cursor:pointer;width:max-content;max-width:100%;padding:10px 14px;border:1px solid rgba(55,43,73,.16);border-radius:12px;background:#fffdf7;color:#34294b;font:700 12px 'DM Sans',sans-serif}
+.backstage-people-subnav>summary::-webkit-details-marker{display:none}
+.backstage-people-subnav>summary:after{content:'+';font:18px 'DM Mono',monospace;color:#d56b49}
+.backstage-people-subnav[open]>summary:after{content:'−'}
+.backstage-people-subnav>summary span{font:10px 'DM Mono',monospace;letter-spacing:.03em;color:#8b7e70}
+.backstage-subnav-items{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0 0}
+@media(max-width:760px){.backstage-people-subnav>summary{width:100%;justify-content:space-between}.backstage-people-subnav>summary span{flex:1 1 100%}.backstage-subnav-items{gap:6px}}
