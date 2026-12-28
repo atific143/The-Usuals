@@ -50,7 +50,8 @@ const sections: Section[] = [
   { key:"chaos",label:"The nonsense",icon:Settings2,table:"chaos_entries",description:"Quotes, incidents and the unofficial history.",fields:[
     {key:"title",label:"Incident / quote title"},{key:"story",label:"What happened?",type:"textarea"},
     {key:"quote",label:"The legendary quote",type:"textarea"},
-    {key:"category",label:"Category",hint:"Example: inside joke, chaos, legendary moment."},
+    {key:"category",label:"Category",hint:"Use random-o-matic for the Random-O-Matic game."},
+    {key:"sort_order",label:"Display order",type:"number",hint:"Lower numbers appear first. Change these numbers to rearrange the game results."},
     {key:"group_id",label:"Which group? (optional)",type:"select"},
     {key:"image_urls",label:"Photos",type:"images"},
     {key:"is_published",label:"Publish this entry",type:"boolean"}
@@ -95,7 +96,7 @@ export default function Backstage() {
     if(!db || !isAdmin) return;
     setError("");
     const [main,people,gangs,places] = await Promise.all([
-      db.from(active.table).select("*").order("created_at",{ascending:false}),
+      db.from(active.table).select("*").order(active.key==="chaos"?"sort_order":"created_at",{ascending:active.key==="chaos",nullsFirst:false}),
       db.from("friends").select("id,name,slug").order("name"),
       db.from("friend_groups").select("id,name").order("name"),
       db.from("institutions").select("id,name").order("name")
