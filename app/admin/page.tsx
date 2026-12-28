@@ -13,6 +13,7 @@ type Section = { key:string; label:string; icon:any; table:string; description:s
 
 const sections: Section[] = [
   { key:"notes",label:"Notes inbox",icon:Mail,table:"takrim_notes",description:"Private messages left on your friends’ pages.",fields:[] },
+  { key:"visitors",label:"Visitor log",icon:Users,table:"takrim_visitors",description:"See the names visitors have left on the friend page.",fields:[] },
   { key:"friends",label:"People",icon:Users,table:"friends",description:"The people who made it into your story.",fields:[
     {key:"name",label:"Name you call them",hint:"This is the name they will type on the homepage."},
     {key:"nickname",label:"Full / other name"},
@@ -119,7 +120,7 @@ export default function Backstage() {
     if(!db || !isAdmin) return;
     setError("");
     const [main,people,gangs,places] = await Promise.all([
-      db.from(active.table).select("*").order(active.key==="chaos"||active.key==="memories"||active.key==="quiz"||active.key==="openCategories"?"sort_order":"created_at",{ascending:active.key==="chaos"||active.key==="memories"||active.key==="quiz"||active.key==="openCategories",nullsFirst:false}),
+      db.from(active.table).select("*").order(active.key==="settings"?"key":active.key==="chaos"||active.key==="memories"||active.key==="quiz"||active.key==="openCategories"?"sort_order":"created_at",{ascending:active.key==="chaos"||active.key==="memories"||active.key==="quiz"||active.key==="openCategories",nullsFirst:false}),
       db.from("friends").select("id,name,slug").order("name"),
       db.from("friend_groups").select("id,name").order("name"),
       db.from("institutions").select("id,name").order("name")
@@ -129,7 +130,7 @@ export default function Backstage() {
     setFriends(people.data||[]);
     setGroups(gangs.data||[]);
     setInstitutions(places.data||[]);
-  },[db,isAdmin,active.table]);
+  },[db,isAdmin,active.table,active.key]);
 
   useEffect(()=>{
     if(!db){setAuthLoading(false);setAuthError("Supabase connection is not configured for this deployment.");return;}
@@ -253,7 +254,7 @@ export default function Backstage() {
     if(active.key==="memories"||active.key==="chaos") next.image_urls=(row.image_urls||[]).join("\n");
     if(active.key==="quiz") next.options=JSON.stringify(row.options||[],null,2);
     if(active.key==="settings") next.value=JSON.stringify(row.value??{},null,2);
-    setEditing(row.id);setForm(next);setStationDraft({name:"",station_type:"school",description:"",logo_url:"",sort_order:1,is_published:true});setStationEditing(null);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");
+    setEditing(active.key==="settings"?row.key:row.id);setForm(next);setStationDraft({name:"",station_type:"school",description:"",logo_url:"",sort_order:1,is_published:true});setStationEditing(null);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");
     if(active.key==="friends")loadPeoplePhotos(row.id);
     window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -319,7 +320,7 @@ export default function Backstage() {
     if(!db||!window.confirm("Delete this entry? This cannot be undone."))return;
     setBusy(true);setError("");
     try{
-      const id=row.id;
+      const id=active.key==="settings"?row.key:row.id;
       if(active.key==="stories")await db.from("story_friends").delete().eq("story_id",id);
       if(active.key==="memories")await db.from("memory_friends").delete().eq("memory_id",id);
       if(active.key==="groups")await db.from("friend_group_members").delete().eq("group_id",id);
@@ -350,25 +351,25 @@ export default function Backstage() {
     <div className="backstage-layout">
       <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.map(s=>{const selected=sectionKey===s.key;return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}<button type="button" className={sectionKey==="notes"?"active":""} aria-current={sectionKey==="notes"?"page":undefined} onClick={()=>setSectionKey("notes")}><Mail size={17}/><span>Notes inbox</span></button></nav>
       <section className="backstage-content">
-        {sectionKey!=="groups"&&sectionKey!=="notes"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","memories","letters","chaos","institutions","openCategories","quiz","settings"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
+        {sectionKey!=="groups"&&sectionKey!=="notes"&&sectionKey!=="visitors"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","memories","letters","chaos","institutions","openCategories","quiz","settings"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
         <div className="backstage-heading"><div><p className="backstage-kicker">THE BACKSTAGE / {active.key.toUpperCase()}</p><h1>{active.label}<span>.</span></h1><p>{active.description}</p></div><div className="backstage-total">{String(rows.length).padStart(2,"0")}<small>IN THE FILES</small></div></div>
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
         {error&&<div className="backstage-error">{error}</div>}
-        {sectionKey==="notes"?<section className="backstage-notes-inbox">
-          <div className="backstage-list-head"><div><span>MESSAGES FROM YOUR FRIENDS</span><h2>Your inbox.</h2></div><button type="button" onClick={()=>void refresh()}><ArrowUpRight size={16}/> Refresh</button></div>
+        {(sectionKey==="notes"||sectionKey==="visitors")?<section className="backstage-notes-inbox">
+          <div className="backstage-list-head"><div><span>{sectionKey==="notes"?"MESSAGES FROM YOUR FRIENDS":"VISITOR CHECK-INS"}</span><h2>{sectionKey==="notes"?"Your inbox.":"Who stopped by."}</h2></div><button type="button" onClick={()=>void refresh()}><ArrowUpRight size={16}/> Refresh</button></div>
           <div className="backstage-notes-list">
             {rows.map(note=>{const sender=friends.find(person=>person.id===note.friend_id);return <article className="backstage-note-card" key={note.id}>
-              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">FROM {sender?.name||"A FRIEND"}’S PAGE · FOR ME</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
-              <p>{note.message}</p>
-              <button type="button" className="backstage-note-delete" disabled={busy} onClick={()=>void removeRecord(note)}><Trash2 size={14}/> Delete message</button>
+              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">{sectionKey==="notes"?`FROM ${sender?.name||"A FRIEND"}’S PAGE · FOR ME`:`VISITED ${sender?.name||"FRIEND"}’S PAGE`}</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
+              {sectionKey==="notes"&&<p>{note.message}</p>}
+              <button type="button" className="backstage-note-delete" disabled={busy} onClick={()=>void removeRecord(note)}><Trash2 size={14}/> {sectionKey==="notes"?"Delete message":"Delete visit"}</button>
             </article>})}
-            {rows.length===0&&<div className="backstage-empty">No notes have arrived yet. They’ll appear here when someone sends one. ♡</div>}
+            {rows.length===0&&<div className="backstage-empty">{sectionKey==="notes"?"No notes have arrived yet. They’ll appear here when someone sends one. ♡":"No visitor names have been recorded yet."}</div>}
           </div>
         </section>:<div className="backstage-workspace">
           <form className="backstage-editor" onSubmit={saveRecord}>
             <div className="backstage-editor-head"><div><span>{editing?"EDITING AN ENTRY":"ADD SOMETHING NEW"}</span><h2>{editing?"Make it better.":"Put it in the story."}</h2></div>{editing&&<button type="button" className="backstage-cancel" onClick={startNew}><X size={16}/> Cancel</button>}</div>
             <div className="backstage-fields">
-              {active.fields.map(field=><label key={field.key} className={field.type==="textarea"||field.type==="images"?"wide":""}>
+              {active.fields.map(field=><label key={field.key} className={field.type==="textarea"||field.type==="images"||field.type==="json"?"wide":""}>
                 <span>{field.label}</span>
                 {field.type==="textarea"||field.type==="json"?<textarea rows={field.type==="json"?8:4} value={form[field.key]??""} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.value}))} placeholder={field.type==="json"?"Enter valid JSON…":"Write it the way you remember it…"}/>:
                 field.type==="boolean"?<span className="backstage-toggle"><input type="checkbox" checked={!!form[field.key]} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.checked}))}/><span>{form[field.key]?"Yes, it's on":"Not yet"}</span></span>:
