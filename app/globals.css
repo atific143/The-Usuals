@@ -2346,3 +2346,80 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 .backstage-status-quick select{max-width:210px;padding:6px 10px;border:1px solid #dfcbbd;border-radius:999px;background:#fffaf2;color:#51465d;font:11px 'DM Sans',sans-serif;cursor:pointer}
 .takrim-status.status-no-contact{background:#eee7f7;color:#70518f}
 .takrim-status.status-closed{background:#f5e3df;color:#a14d43}
+
+
+/* Mobile regression pass — current homepage, friend pages, arcade and Backstage updates */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .hero-copy, .hero-art, .backstage-content, .backstage-editor, .backstage-list { min-width: 0; }
+  .hero-actions { flex-wrap: wrap; align-items: flex-start; row-gap: 12px; }
+  .atif-voice-note { width: min(100%, 390px); max-width: 100%; }
+  .atif-voice-note-button { min-height: 46px; max-width: 100%; white-space: normal; text-align: left; }
+  .atif-voice-note-pending { overflow-wrap: anywhere; }
+  .hero-foot { flex-wrap: wrap; row-gap: 9px; }
+  .friend-search-modal, .friend-transition-card { max-width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .backstage-topbar { gap: 10px; }
+  .backstage-brand { min-width: 0; }
+  .backstage-user { flex: 0 0 auto; }
+  .backstage-sidebar { scrollbar-width: thin; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .backstage-sidebar > button { min-height: 42px; scroll-snap-align: start; white-space: nowrap; }
+  .backstage-content { overflow-wrap: anywhere; }
+  .backstage-heading { flex-wrap: wrap; }
+  .backstage-heading > div:first-child { min-width: 0; }
+  .backstage-total { flex: 0 0 auto; }
+  .backstage-workspace { grid-template-columns: minmax(0, 1fr); }
+  .backstage-editor, .backstage-list { width: 100%; }
+  .backstage-editor-head, .backstage-list-head { flex-wrap: wrap; }
+  .backstage-record { align-items: flex-start; }
+  .backstage-record-main { min-width: 0; }
+  .backstage-status-quick { align-items: flex-start; }
+  .backstage-status-quick select { width: min(100%, 230px); max-width: 100%; min-height: 40px; }
+  .backstage-people-subnav > summary { min-height: 44px; }
+  .backstage-subnav-items button { min-height: 40px; }
+  .playground-nav-actions { min-width: 0; }
+  .playground-back { white-space: normal; text-align: right; }
+  .arcade-tabs button, .riddle-options button { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 30px); }
+  .announcement { padding: 0 12px; text-align: center; letter-spacing: .5px; }
+  .nav { gap: 8px; }
+  .wordmark { font-size: 25px; }
+  .wordmark small { display: none; }
+  .nav-cta { margin-right: 8px; padding: 8px 11px; font-size: 9px; }
+  .hero { padding-top: 48px; }
+  .hero h1 { font-size: clamp(42px, 12vw, 49px); letter-spacing: -3px; }
+  .hero-lede { font-size: 14px; }
+  .hero-actions { gap: 12px; }
+  .button-dark { min-height: 46px; padding: 13px 15px; }
+  .atif-voice-note { margin-top: 18px; }
+  .atif-voice-note-button { width: 100%; justify-content: flex-start; gap: 10px; font-size: 9px; letter-spacing: .45px; }
+  .atif-voice-note-arrow { margin-left: auto; }
+  .friend-search-overlay, .friend-transition { padding: 12px; }
+  .friend-search-person { align-items: flex-start; gap: 12px; }
+  .friend-search-person img, .friend-search-person > span { width: 64px; height: 64px; flex-basis: 64px; }
+  .friend-search-person h3 { font-size: 25px; overflow-wrap: anywhere; }
+  .backstage-topbar { padding: 0 12px; }
+  .backstage-brand { font-size: 19px; }
+  .backstage-user { gap: 7px; font-size: 8px; }
+  .backstage-sidebar { padding: 8px 10px; gap: 6px; }
+  .backstage-sidebar > button { padding: 9px 11px; font-size: 11px; }
+  .backstage-content { padding: 18px 12px 30px; }
+  .backstage-heading h1 { font-size: 34px; }
+  .backstage-editor, .backstage-list { padding: 14px; }
+  .backstage-status-quick { width: 100%; }
+  .backstage-status-quick select { width: 100%; }
+  .playground-nav { padding: 0 12px; }
+  .playground-brand { font-size: 20px; }
+  .arcade-music-toggle { padding: 8px 7px; }
+  .playground-back { max-width: 105px; line-height: 1.4; }
+  .arcade-machine { padding: 18px 12px; }
+  .game-bottom { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker .ticker-track, .arcade-machine, .friend-search-overlay, .friend-search-modal,
+  .friend-transition, .friend-transition-card, .arcade-music-toggle.playing {
+    animation: none !important;
+    transition: none !important;
+  }
+}
