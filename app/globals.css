@@ -2014,3 +2014,39 @@ html,body{width:100%;max-width:100%;overflow-x:clip!important}
   .takrim-railway{width:100%!important;min-width:0!important;max-width:100%!important;height:300px!important;margin:0!important;overflow:hidden!important;}
   .takrim-railway-svg{width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;}
 }
+
+/* TRUE RETRO ARCADE / OLD-SCHOOL NIGHT-LIGHT PASS — homepage + every friend chapter */
+:root{--retro-red:#e34d52;--retro-blue:#2879d8;--retro-night:#201b36;--retro-cream:#fff4df;--retro-gold:#f5c65e}
+body{background-color:#fff4df!important}
+.announcement,.ticker,.footer,.journey-footer{position:relative!important;isolation:isolate}
+.announcement{box-shadow:inset 0 -2px 0 #e34d52,0 3px 0 #2879d8!important;text-shadow:0 0 7px #ff9a79!important}
+.wordmark,.journey-brand{text-shadow:2px 2px 0 #f5c65e,0 0 9px #e34d5270!important}
+.nav-cta,.back-link{border:1px solid #2879d8!important;box-shadow:0 0 0 2px #2879d822,0 0 13px #2879d84a!important}
+.button-dark{background:#211b37!important;border:2px solid #e34d52!important;box-shadow:4px 4px 0 #2879d8,0 0 13px #e34d5255!important;text-shadow:0 0 7px #fff4df55!important}
+.button-dark:hover{background:#e34d52!important;box-shadow:0 0 18px #e34d52aa,3px 3px 0 #2879d8!important}
+.eyebrow,.section-kicker,.tiny-label{letter-spacing:1px!important;text-shadow:0 0 6px currentColor!important}
+.ticker{border-top:3px solid #2879d8!important;border-bottom:3px solid #e34d52!important;box-shadow:0 0 14px #e34d5240!important}
+.ticker-welcome{box-shadow:inset 0 0 0 2px #f5c65e,0 0 15px #f5c65e55!important}
+.people-section,.quote-section,.journey-track-section,.journey-extra{position:relative!important;isolation:isolate}
+.people-section:after,.journey-track-section:after{content:"";position:absolute;inset:12px 18px;pointer-events:none;z-index:0;border:1px dashed #e34d5270;border-radius:18px;box-shadow:inset 0 0 18px #2879d80d,0 0 10px #e34d5220}
+.people-inner,.quote-inner,.moments-heading,.route-moments,.thought-card,.journey-extra>*{position:relative;z-index:1}
+.count-pill{box-shadow:0 0 0 2px #e34d5220,0 0 12px #2879d833!important}
+.find-box{border:2px solid #2879d8!important;box-shadow:7px 7px 0 #e34d52,0 0 20px #2879d822!important}
+.find-box:before{content:"✦ INSERT COIN ✦";position:absolute;right:22px;top:14px;color:#e34d52;font:700 9px 'Space Mono',monospace;letter-spacing:1.5px;text-shadow:0 0 8px #e34d5280}
+.friend-chip{border:1px solid #2879d8!important;box-shadow:3px 3px 0 #e34d52,0 0 9px #2879d822!important}
+.quote-section{box-shadow:inset 0 4px 0 #e34d52,inset 0 -4px 0 #2879d8!important}
+.quote-inner blockquote{text-shadow:0 0 16px #e34d5233!important}
+.footer,.journey-footer{box-shadow:inset 0 3px 0 #e34d52,inset 0 6px 0 #2879d8!important}
+.journey-nav{border-bottom:2px dashed #2879d8!important;box-shadow:0 3px 0 #e34d5230!important}
+.thought-card,.trail-card,.feature-card,.group-card{border:1.5px solid #2879d8!important;box-shadow:6px 6px 0 #e34d52,0 0 15px #2879d81c!important}
+.thought-card h2,.moments-heading h2,.journey-extra h2{text-shadow:2px 2px 0 #f5c65e!important}
+.trail-tag{color:#d7434b!important;text-shadow:0 0 7px #e34d5250!important}
+.friend-note-section textarea,.friend-note-section input{border:1.5px solid #2879d8!important;box-shadow:inset 0 0 10px #2879d810!important}
+.friend-note-section button{background:#211b37!important;border:2px solid #e34d52!important;box-shadow:3px 3px 0 #2879d8,0 0 12px #e34d5244!important}
+@keyframes retroPilot{0%,100%{opacity:.65;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.35)}}
+.announcement:after{content:"● ● ●";position:absolute;right:clamp(22px,4vw,76px);top:50%;transform:translateY(-50%);font:10px 'Space Mono',monospace;letter-spacing:5px;color:#ff7774;text-shadow:0 0 5px #ff4c60,0 0 12px #ff4c60;animation:retroPilot 3s infinite}
+.announcement .announce-right{display:none!important}
+.nav-cta:after,.back-link:after{content:" ✦";color:#e34d52;text-shadow:0 0 7px #e34d52}
+@media(prefers-reduced-motion:no-preference){.count-pill,.ticker-welcome{animation:retroPilot 4s ease-in-out infinite}.nav-cta:hover,.back-link:hover{filter:drop-shadow(0 0 8px #2879d8)}}
+@media(max-width:760px){.announcement:after{right:14px;font-size:8px}.find-box:before{right:14px;top:10px;font-size:8px}.people-section:after,.journey-track-section:after{inset:8px 7px}.nav-cta,.back-link{box-shadow:0 0 8px #2879d833!important}}
+@media(prefers-reduced-motion:reduce){.announcement:after,.count-pill,.ticker-welcome{animation:none!important}}
