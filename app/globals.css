@@ -2222,3 +2222,40 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
   .journey-brand{font-size:21px!important}
   .back-link{font-size:7px!important;padding:8px!important}
 }
+
+
+/* Mobile Takrim railway: distribute station markers across the route instead of
+   letting desktop coordinates bunch them together on the right-hand side. */
+@media(max-width:760px){
+  .takrim-railway-scroll{
+    width:100%!important;max-width:100%!important;height:290px!important;
+    margin:0!important;overflow:hidden!important;
+  }
+  .takrim-railway{
+    position:relative!important;inset:auto!important;width:100%!important;
+    min-width:0!important;max-width:100%!important;height:290px!important;
+    overflow:hidden!important;
+  }
+  .takrim-railway-svg{width:100%!important;height:100%!important}
+  .takrim-live-station{
+    transform:translateX(-50%) scale(.82)!important;
+    transform-origin:top center!important;
+  }
+  .takrim-live-station-card{
+    max-width:108px!important;min-width:0!important;min-height:32px!important;
+    padding:6px 7px!important;font-size:8px!important;line-height:1.25!important;
+    white-space:normal!important;
+  }
+  .takrim-live-station.takrim-station-raised{--station-lift:34px!important}
+  .takrim-live-station-0{left:10%!important;top:68%!important}
+  .takrim-live-station-1{left:37%!important;top:76%!important}
+  .takrim-live-station-2{left:65%!important;top:56%!important}
+  .takrim-live-station-3{left:91%!important;top:34%!important}
+  .takrim-live-station-4{left:28%!important;top:43%!important}
+  .takrim-live-station-5{left:76%!important;top:78%!important}
+  .takrim-train-overlay{max-width:none!important;width:88px!important;height:35px!important}
+}
+@media(max-width:390px){
+  .takrim-railway-scroll,.takrim-railway{height:260px!important}
+  .takrim-live-station-card{max-width:94px!important;font-size:7.5px!important;padding:5px 6px!important}
+}
