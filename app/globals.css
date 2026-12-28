@@ -2308,3 +2308,12 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
  .balloon-field{gap:7px}
  .emoji-riddle{padding:18px 8px}
 }
+
+/* Original upbeat arcade soundtrack controls */
+.playground-nav-actions{display:flex;align-items:center;gap:18px}
+.arcade-music-toggle{border:1px solid #d9a17e;background:#292a23;color:#f8f0e3;padding:10px 13px;font:9px 'DM Mono',monospace;letter-spacing:.8px;cursor:pointer;box-shadow:3px 3px 0 #e87952;transition:transform .15s,background .15s}
+.arcade-music-toggle:hover{transform:translateY(-2px)}
+.arcade-music-toggle.playing{background:#d8ebd9;color:#244d35;border-color:#83b596;box-shadow:3px 3px 0 #e87952;animation:music-pulse 1.1s ease-in-out infinite}
+@keyframes music-pulse{0%,100%{box-shadow:3px 3px 0 #e87952}50%{box-shadow:3px 3px 0 #e87952,0 0 0 5px #d8ebd955}}
+.music-hint{display:inline-block;margin-top:12px;font:8px 'DM Mono',monospace;letter-spacing:1px;color:#d8c6a9;font-style:normal}
+@media(max-width:650px){.playground-nav-actions{gap:8px}.arcade-music-toggle{padding:9px 8px;font-size:7px;letter-spacing:.3px}.playground-back{font-size:7px}.music-hint{font-size:7px;line-height:1.8}}
