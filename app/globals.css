@@ -2338,3 +2338,11 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 .atif-voice-note-arrow{font-size:16px;color:#c66e50}
 .atif-voice-note-pending{margin:15px 0 0!important;padding:13px 15px;border-left:2px solid #d98b6d;background:#f7eee6;color:#76665e!important;font:italic 14px/1.6 'Playfair Display',serif!important}
 @media(max-width:760px){.atif-voice-note{margin-top:22px}.atif-voice-note-button{max-width:100%;font-size:10px;padding:12px 13px}}
+
+
+/* Quick friendship-status control in People */
+.backstage-status-quick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px}
+.backstage-status-quick>span{font:10px 'DM Mono',monospace;letter-spacing:.08em;color:#928579}
+.backstage-status-quick select{max-width:210px;padding:6px 10px;border:1px solid #dfcbbd;border-radius:999px;background:#fffaf2;color:#51465d;font:11px 'DM Sans',sans-serif;cursor:pointer}
+.takrim-status.status-no-contact{background:#eee7f7;color:#70518f}
+.takrim-status.status-closed{background:#f5e3df;color:#a14d43}
