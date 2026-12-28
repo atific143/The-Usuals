@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 type Row = Record<string, any>;
-type Field = { key: string; label: string; type?: "text"|"textarea"|"date"|"number"|"boolean"|"select"|"images"|"file"; options?: {value:string;label:string}[]; hint?: string };
+type Field = { key: string; label: string; type?: "text"|"textarea"|"date"|"number"|"boolean"|"select"|"images"|"file"|"json"; options?: {value:string;label:string}[]; hint?: string };
 type Section = { key:string; label:string; icon:any; table:string; description:string; fields:Field[] };
 
 const sections: Section[] = [
@@ -19,6 +19,10 @@ const sections: Section[] = [
     {key:"slug",label:"Page link (slug)",hint:"Example: nuren or takrim — no spaces."},
     {key:"short_intro",label:"Little introduction",type:"textarea"},
     {key:"personal_thoughts",label:"What you want to say about them",type:"textarea"},
+    {key:"cover_url",label:"Cover / banner image",type:"file"},
+    {key:"friendship_status",label:"Friendship status",type:"select",options:[{value:"Active",label:"Active"},{value:"No contact but friend",label:"No contact but friend"},{value:"Closed",label:"Closed"}]},
+    {key:"school_label",label:"School label"},
+    {key:"sort_order",label:"Homepage order",type:"number",hint:"Lower numbers appear first."},
     {key:"avatar_url",label:"Profile photo",type:"file"},
     {key:"is_featured",label:"Featured on the site",type:"boolean"},
     {key:"is_published",label:"Publish this person's page",type:"boolean"}
@@ -31,6 +35,7 @@ const sections: Section[] = [
     {key:"group_id",label:"Related group (optional)",type:"select"},
     {key:"institution_id",label:"Related place / institution (optional)",type:"select"},
     {key:"cover_url",label:"Story photo",type:"file"},
+    {key:"sort_order",label:"Display order",type:"number"},
     {key:"is_published",label:"Show on their page",type:"boolean"}
   ]},
   { key:"groups",label:"Groups",icon:FolderOpen,table:"friend_groups",description:"The little gangs, group chats and shared chaos.",fields:[
@@ -39,6 +44,7 @@ const sections: Section[] = [
     {key:"inside_jokes",label:"Inside jokes / group lore",type:"textarea"},
     {key:"cover_url",label:"Cover photo",type:"file"},
     {key:"group_photo_url",label:"Group photo",type:"file"},
+    {key:"sort_order",label:"Display order",type:"number"},
     {key:"is_published",label:"Publish this group",type:"boolean"}
   ]},
   { key:"letters",label:"Open when notes",icon:FileHeart,table:"open_when_messages",description:"Little notes for the days they need them.",fields:[
@@ -46,6 +52,23 @@ const sections: Section[] = [
     {key:"friend_id",label:"For whom? (leave blank for everyone)",type:"select"},
     {key:"image_url",label:"Optional photo",type:"file"},
     {key:"is_published",label:"Publish this note",type:"boolean"}
+  ]},
+  { key:"memories",label:"Photo memories",icon:Camera,table:"memories",description:"Photo sets, captions and shared moments.",fields:[
+    {key:"title",label:"Photo set title"},{key:"caption",label:"Caption",type:"textarea"},{key:"memory_date",label:"Date",type:"date"},
+    {key:"category",label:"Category"},{key:"friend_id",label:"Belongs to which person?",type:"select"},{key:"group_id",label:"Related group",type:"select"},
+    {key:"image_urls",label:"Photo URLs (one per line)",type:"images"},{key:"is_published",label:"Show on the website",type:"boolean"}
+  ]},
+  { key:"institutions",label:"Schools & places",icon:FolderOpen,table:"institutions",description:"Manage the institutions available for friendship journeys.",fields:[
+    {key:"name",label:"Institution name"},{key:"location",label:"Location"},{key:"description",label:"Description",type:"textarea"}
+  ]},
+  { key:"openCategories",label:"Open-when categories",icon:Mail,table:"open_when_categories",description:"Manage the categories shown in the open-when notes area.",fields:[
+    {key:"title",label:"Category title"},{key:"prompt",label:"Prompt / description",type:"textarea"},{key:"emoji",label:"Emoji"},{key:"sort_order",label:"Display order",type:"number"},{key:"is_published",label:"Publish category",type:"boolean"}
+  ]},
+  { key:"quiz",label:"Arcade quiz",icon:Settings2,table:"quiz_questions",description:"Edit the emoji quiz questions in the playground.",fields:[
+    {key:"question",label:"Question"},{key:"options",label:"Answer options (JSON array)",type:"json"},{key:"correct_answer",label:"Correct option index (starts at 0)",type:"number"},{key:"feedback",label:"Explanation",type:"textarea"},{key:"sort_order",label:"Display order",type:"number"},{key:"is_published",label:"Publish question",type:"boolean"}
+  ]},
+  { key:"settings",label:"Site settings",icon:Settings2,table:"site_settings",description:"Key/value settings for website features that read from the settings table.",fields:[
+    {key:"key",label:"Setting key"},{key:"value",label:"Setting value (JSON)",type:"json"}
   ]},
   { key:"chaos",label:"The nonsense",icon:Settings2,table:"chaos_entries",description:"Quotes, incidents and the unofficial history.",fields:[
     {key:"title",label:"Incident / quote title"},{key:"story",label:"What happened?",type:"textarea"},
@@ -59,7 +82,7 @@ const sections: Section[] = [
 ];
 
 const blank = (section:Section) => Object.fromEntries(section.fields.map(f=>[f.key,f.type==="boolean"?false:f.type==="images"?"": ""]));
-const ADMIN_LOGIN_ALIASES = ["atiffortanisha@ayearofuss.vercel"];
+
 const slugify = (value:string) => value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
 export default function Backstage() {
@@ -96,7 +119,7 @@ export default function Backstage() {
     if(!db || !isAdmin) return;
     setError("");
     const [main,people,gangs,places] = await Promise.all([
-      db.from(active.table).select("*").order(active.key==="chaos"?"sort_order":"created_at",{ascending:active.key==="chaos",nullsFirst:false}),
+      db.from(active.table).select("*").order(active.key==="chaos"||active.key==="memories"||active.key==="quiz"||active.key==="openCategories"?"sort_order":"created_at",{ascending:active.key==="chaos"||active.key==="memories"||active.key==="quiz"||active.key==="openCategories",nullsFirst:false}),
       db.from("friends").select("id,name,slug").order("name"),
       db.from("friend_groups").select("id,name").order("name"),
       db.from("institutions").select("id,name").order("name")
@@ -152,7 +175,6 @@ export default function Backstage() {
     e.preventDefault();if(!db)return;
     setBusy(true);setAuthError("");
     const submittedEmail=loginId.trim().toLowerCase();
-    if(!ADMIN_LOGIN_ALIASES.includes(submittedEmail)){setAuthError("That administrator email is not recognised.");setBusy(false);return;}
     try{
       const {error}=await db.auth.signInWithPassword({email:submittedEmail,password});
       if(error)throw error;
@@ -229,6 +251,8 @@ export default function Backstage() {
       db?.from("friend_stations").select("*").eq("friend_id",row.id).order("sort_order").then(({data,error})=>{if(error)setError(error.message);setPersonStations(data||[]);});
     }
     if(active.key==="memories"||active.key==="chaos") next.image_urls=(row.image_urls||[]).join("\n");
+    if(active.key==="quiz") next.options=JSON.stringify(row.options||[],null,2);
+    if(active.key==="settings") next.value=JSON.stringify(row.value??{},null,2);
     setEditing(row.id);setForm(next);setStationDraft({name:"",station_type:"school",description:"",logo_url:"",sort_order:1,is_published:true});setStationEditing(null);setPeoplePhotos([]);setExistingPeoplePhotos([]);setPeoplePhotoTitle("");setPeoplePhotoCaption("");setNotice("");setError("");
     if(active.key==="friends")loadPeoplePhotos(row.id);
     window.scrollTo({top:0,behavior:"smooth"});
@@ -245,12 +269,17 @@ export default function Backstage() {
       const friendId=payload.friend_id||null;
       delete payload.friend_id;
       if(active.key==="memories"||active.key==="chaos") payload.image_urls=String(payload.image_urls||"").split("\n").map((x:string)=>x.trim()).filter(Boolean);
+      if(active.key==="quiz"||active.key==="settings"){try{Object.keys(payload).forEach(k=>{if(typeof payload[k]==="string"&&(k==="options"||k==="value"))payload[k]=JSON.parse(payload[k]);});}catch{throw new Error("Please enter valid JSON for this field.");}}
       if(active.key==="friends"&&!payload.slug)payload.slug=slugify(payload.name||"");
       if(active.key==="groups"&&!payload.slug)payload.slug=slugify(payload.name||"");
       Object.keys(payload).forEach(k=>{if(payload[k]==="")payload[k]=null;});
       let saved:Row;
       if(editing){
-        const {data,error}=await db.from(active.table).update(payload).eq("id",editing).select().single();
+        const primaryKey=active.key==="settings"?"key":"id";
+        const {data,error}=await db.from(active.table).update(payload).eq(primaryKey,editing).select().single();
+        if(error)throw error;saved=data;
+      }else if(active.key==="settings"){
+        const {data,error}=await db.from(active.table).upsert(payload,{onConflict:"key"}).select().single();
         if(error)throw error;saved=data;
       }else{
         const {data,error}=await db.from(active.table).insert(payload).select().single();
@@ -305,7 +334,8 @@ export default function Backstage() {
         ];
         const results=await Promise.all(cleanup);const failed=results.find(x=>x.error);if(failed?.error)throw failed.error;
       }
-      const {error}=await db.from(active.table).delete().eq("id",id);if(error)throw error;
+      const primaryKey=active.key==="settings"?"key":"id";
+      const {error}=await db.from(active.table).delete().eq(primaryKey,active.key==="settings"?row.key:id);if(error)throw error;
       setNotice("Entry deleted.");await refresh();
     }catch(e:any){setError(e.message||"Could not delete this entry.");}
     setBusy(false);
@@ -318,9 +348,9 @@ export default function Backstage() {
   return <main className="backstage-app">
     <header className="backstage-topbar"><a className="backstage-brand" href="/">aYearOfUss<span>.</span><small> / BACKSTAGE</small></a><div className="backstage-user"><span>ATIF / ADMIN</span><button onClick={()=>db?.auth.signOut()} aria-label="Sign out"><LogOut size={17}/></button></div></header>
     <div className="backstage-layout">
-      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.filter(s=>s.key==="friends"||s.key==="groups").map(s=>{const selected=s.key==="groups"?sectionKey==="groups":sectionKey!=="groups";return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}<button type="button" className={sectionKey==="notes"?"active":""} aria-current={sectionKey==="notes"?"page":undefined} onClick={()=>setSectionKey("notes")}><Mail size={17}/><span>Notes inbox</span></button></nav>
+      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.map(s=>{const selected=sectionKey===s.key;return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}<button type="button" className={sectionKey==="notes"?"active":""} aria-current={sectionKey==="notes"?"page":undefined} onClick={()=>setSectionKey("notes")}><Mail size={17}/><span>Notes inbox</span></button></nav>
       <section className="backstage-content">
-        {sectionKey!=="groups"&&sectionKey!=="notes"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","letters","chaos"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
+        {sectionKey!=="groups"&&sectionKey!=="notes"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","memories","letters","chaos","institutions","openCategories","quiz","settings"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
         <div className="backstage-heading"><div><p className="backstage-kicker">THE BACKSTAGE / {active.key.toUpperCase()}</p><h1>{active.label}<span>.</span></h1><p>{active.description}</p></div><div className="backstage-total">{String(rows.length).padStart(2,"0")}<small>IN THE FILES</small></div></div>
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
         {error&&<div className="backstage-error">{error}</div>}
@@ -340,7 +370,7 @@ export default function Backstage() {
             <div className="backstage-fields">
               {active.fields.map(field=><label key={field.key} className={field.type==="textarea"||field.type==="images"?"wide":""}>
                 <span>{field.label}</span>
-                {field.type==="textarea"?<textarea rows={4} value={form[field.key]??""} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.value}))} placeholder="Write it the way you remember it…"/>:
+                {field.type==="textarea"||field.type==="json"?<textarea rows={field.type==="json"?8:4} value={form[field.key]??""} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.value}))} placeholder={field.type==="json"?"Enter valid JSON…":"Write it the way you remember it…"}/>:
                 field.type==="boolean"?<span className="backstage-toggle"><input type="checkbox" checked={!!form[field.key]} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.checked}))}/><span>{form[field.key]?"Yes, it's on":"Not yet"}</span></span>:
                 field.type==="select"?<select value={form[field.key]||""} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.value}))}><option value="">Choose one…</option>{(field.options|| (field.key==="friend_id"?friends:field.key==="group_id"?groups:institutions).map((o:Row)=>({value:o.id,label:o.name}))).map((o:Row)=><option key={o.value} value={o.value}>{o.label}</option>)}</select>:
                 field.type==="file"||field.type==="images"?<div className="backstage-upload"><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple={field.type==="images"} onChange={e=>handleFile(field,e.target.files)}/>{uploading===field.key?<small>Uploading…</small>:<small><ImagePlus size={14}/> {field.type==="images"?"Choose photos":"Choose an image"} · max 10 MB each</small>}{field.type==="images"?<textarea rows={2} value={form[field.key]||""} onChange={e=>setForm((v:Row)=>({...v,[field.key]:e.target.value}))} placeholder="Uploaded photo URLs appear here…"/>:form[field.key]?<img className="backstage-preview" src={form[field.key]} alt="Selected upload"/>:null}</div>:
