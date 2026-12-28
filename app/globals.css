@@ -2328,3 +2328,13 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 .backstage-people-subnav>summary span{font:10px 'DM Mono',monospace;letter-spacing:.03em;color:#8b7e70}
 .backstage-subnav-items{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0 0}
 @media(max-width:760px){.backstage-people-subnav>summary{width:100%;justify-content:space-between}.backstage-people-subnav>summary span{flex:1 1 100%}.backstage-subnav-items{gap:6px}}
+
+
+/* Personal voice-note invitation */
+.atif-voice-note{margin-top:28px;max-width:390px}
+.atif-voice-note-button{display:inline-flex;align-items:center;gap:13px;padding:13px 17px;border:1px solid #d9a18a;background:#f8e9df;color:#302a27;cursor:pointer;font:600 11px 'DM Mono',monospace;letter-spacing:.7px;text-transform:uppercase;box-shadow:4px 4px 0 #df997a;transition:transform .18s,box-shadow .18s}
+.atif-voice-note-button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #df997a}
+.atif-voice-note-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#dc8060;color:#fff;font-size:17px}
+.atif-voice-note-arrow{font-size:16px;color:#c66e50}
+.atif-voice-note-pending{margin:15px 0 0!important;padding:13px 15px;border-left:2px solid #d98b6d;background:#f7eee6;color:#76665e!important;font:italic 14px/1.6 'Playfair Display',serif!important}
+@media(max-width:760px){.atif-voice-note{margin-top:22px}.atif-voice-note-button{max-width:100%;font-size:10px;padding:12px 13px}}
