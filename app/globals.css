@@ -2003,3 +2003,14 @@ body{
   .intro-grid{gap:45px!important}
   .thought-section,.journey-track-section,.journey-extra{padding-inline:5vw!important}
 }
+
+
+/* Keep friend chapters on a single vertical page scroll. The mobile railway scales to the viewport instead of creating a second horizontal scroller. */
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+.journey-page-takrim,.journey-page{width:100%;max-width:100%;overflow-x:clip!important;overflow-y:visible!important}
+@media(max-width:760px){
+  .takrim-railway-scroll{width:100%!important;max-width:100%!important;height:300px!important;margin:0!important;overflow-x:hidden!important;overflow-y:hidden!important;scrollbar-width:none!important;}
+  .takrim-railway-scroll::-webkit-scrollbar,.takrim-railway::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+  .takrim-railway{width:100%!important;min-width:0!important;max-width:100%!important;height:300px!important;margin:0!important;overflow:hidden!important;}
+  .takrim-railway-svg{width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;}
+}
