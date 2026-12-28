@@ -1706,3 +1706,7 @@ body{background:#fff5dc;color:#25203b}
 .backstage-note-delete:hover{background:#fff0ef;border-color:#e9c9c5}
 .backstage-note-delete:disabled{opacity:.5;cursor:wait}
 @media(max-width:640px){.backstage-note-card{padding:18px}.backstage-note-top{flex-direction:column;gap:10px}.backstage-note-top time{text-align:left}}
+
+.friend-note-section .friend-note-name{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:15px 17px;border:1px solid #e8deeb;border-radius:14px;background:#fffdf9;color:#302b3f;font:500 15px/1.4 'DM Sans',sans-serif;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.friend-note-section .friend-note-name::placeholder{color:#9a909d}
+.friend-note-section .friend-note-name:focus{border-color:#b7a0d4;box-shadow:0 0 0 3px rgba(183,160,212,.16)}
