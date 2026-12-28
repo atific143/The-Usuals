@@ -2050,3 +2050,52 @@ body{background-color:#fff4df!important}
 @media(prefers-reduced-motion:no-preference){.count-pill,.ticker-welcome{animation:retroPilot 4s ease-in-out infinite}.nav-cta:hover,.back-link:hover{filter:drop-shadow(0 0 8px #2879d8)}}
 @media(max-width:760px){.announcement:after{right:14px;font-size:8px}.find-box:before{right:14px;top:10px;font-size:8px}.people-section:after,.journey-track-section:after{inset:8px 7px}.nav-cta,.back-link{box-shadow:0 0 8px #2879d833!important}}
 @media(prefers-reduced-motion:reduce){.announcement:after,.count-pill,.ticker-welcome{animation:none!important}}
+
+
+/* Neon sign lettering — apply a visible red/blue night-light glow to ALL
+   readable copy on the public homepage and every friend chapter. */
+:root{
+  --neon-red:rgba(255,72,91,.42);
+  --neon-blue:rgba(50,126,255,.42);
+  --neon-pink:rgba(255,91,177,.22);
+}
+body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(
+  h1,h2,h3,h4,h5,h6,p,a,span,small,strong,em,b,i,label,button,
+  li,time,blockquote,cite,figcaption,summary,dt,dd
+),
+.journey-page :is(
+  h1,h2,h3,h4,h5,h6,p,a,span,small,strong,em,b,i,label,button,
+  li,time,blockquote,cite,figcaption,summary,dt,dd
+){
+  text-shadow:
+    0 0 2px rgba(255,255,255,.42),
+    0 0 5px var(--neon-red),
+    0 0 10px var(--neon-blue),
+    0 0 17px var(--neon-pink)!important;
+}
+body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(h1,h2,h3,h4,h5,h6),
+.journey-page :is(h1,h2,h3,h4,h5,h6){
+  text-shadow:
+    0 0 2px rgba(255,255,255,.55),
+    0 0 7px rgba(255,65,89,.72),
+    0 0 15px rgba(44,119,255,.68),
+    0 0 25px rgba(255,76,170,.34)!important;
+}
+body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(a,button),
+.journey-page :is(a,button){
+  text-shadow:0 0 4px rgba(255,105,125,.75),0 0 9px rgba(48,126,255,.62)!important;
+}
+body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::placeholder,
+.journey-page :is(input,textarea)::placeholder{
+  text-shadow:0 0 5px rgba(48,126,255,.38)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not(:has(.journey-page)):not(:has(.backstage-app)) .hero h1,
+  .journey-page .journey-hero h1{
+    animation:neonTextPulse 4.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes neonTextPulse{
+  from{filter:drop-shadow(0 0 2px rgba(255,72,91,.35))}
+  to{filter:drop-shadow(0 0 7px rgba(45,119,255,.55))}
+}
