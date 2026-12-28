@@ -16,15 +16,18 @@ export default function Playground(){
  const [stars,setStars]=useState<number[]>([]),[riddleIndex,setRiddleIndex]=useState(()=>Math.floor(Math.random()*riddles.length)),[answer,setAnswer]=useState<number|null>(null),[popped,setPopped]=useState<number[]>([]);
  const startAt=useRef(0),waitTimer=useRef<ReturnType<typeof setTimeout>|null>(null),mismatchTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const audioRef=useRef<AudioContext|null>(null),musicTimer=useRef<ReturnType<typeof setInterval>|null>(null);
- const [musicOn,setMusicOn]=useState(false);
+ const [musicOn,setMusicOn]=useState(false),[autoplayBlocked,setAutoplayBlocked]=useState(false);
  function tone(ctx:AudioContext,freq:number,when:number,duration:number,wave:OscillatorType,volume:number){
   const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,when);
   gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.012);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
   osc.connect(gain);gain.connect(ctx.destination);osc.start(when);osc.stop(when+duration+.025);
  }
- function startMusic(){
+ async function startMusic(){
   const AudioCtx=window.AudioContext;if(!AudioCtx)return;
-  const ctx=audioRef.current??new AudioCtx();audioRef.current=ctx;void ctx.resume();
+  const ctx=audioRef.current??new AudioCtx();audioRef.current=ctx;
+  try{await ctx.resume();}catch{setAutoplayBlocked(true);return}
+  if(ctx.state!=="running"){setAutoplayBlocked(true);return}
+  setAutoplayBlocked(false);
   if(musicTimer.current)clearInterval(musicTimer.current);
   const melody=[659,0,784,880,0,784,659,523,587,0,659,784,0,659,523,587];
   const bass=[131,0,131,0,165,0,165,0,110,0,110,0,147,0,147,0];
@@ -40,8 +43,8 @@ export default function Playground(){
   tick();musicTimer.current=setInterval(tick,60000/132/4);setMusicOn(true);
  }
  function stopMusic(){if(musicTimer.current)clearInterval(musicTimer.current);musicTimer.current=null;setMusicOn(false);if(audioRef.current)void audioRef.current.suspend();}
- function toggleMusic(){if(musicOn)stopMusic();else startMusic();}
- useEffect(()=>()=>{if(waitTimer.current)clearTimeout(waitTimer.current);if(mismatchTimer.current)clearTimeout(mismatchTimer.current);if(musicTimer.current)clearInterval(musicTimer.current);if(audioRef.current)void audioRef.current.close()},[]);
+ function toggleMusic(){if(musicOn)stopMusic();else void startMusic();}
+ useEffect(()=>{void startMusic();return ()=>{if(waitTimer.current)clearTimeout(waitTimer.current);if(mismatchTimer.current)clearTimeout(mismatchTimer.current);if(musicTimer.current)clearInterval(musicTimer.current);if(audioRef.current)void audioRef.current.close()}},[]);
  function resetMemory(){if(mismatchTimer.current)clearTimeout(mismatchTimer.current);setDeck(makeDeck());setPicked([]);setMatched([]);setMoves(0);setLocked(false)}
  function flip(card:Card){if(locked||picked.includes(card.id)||matched.includes(card.pair))return;if(!picked.length){setPicked([card.id]);return}const first=deck.find(c=>c.id===picked[0]);setPicked([picked[0],card.id]);setMoves(m=>m+1);setLocked(true);if(first?.pair===card.pair){setMatched(old=>[...old,card.pair]);setPicked([]);setLocked(false)}else mismatchTimer.current=setTimeout(()=>{setPicked([]);setLocked(false)},750)}
  function startReaction(){if(waitTimer.current)clearTimeout(waitTimer.current);setReactionTime(null);setReaction("waiting");waitTimer.current=setTimeout(()=>{startAt.current=performance.now();setReaction("ready")},1300+Math.random()*3000)}
@@ -49,7 +52,7 @@ export default function Playground(){
  function nextGame(){if(waitTimer.current)clearTimeout(waitTimer.current);if(mismatchTimer.current)clearTimeout(mismatchTimer.current);if(step===order.length-1){setOrder(shuffle(games));setStep(0)}else setStep(s=>s+1);setDeck(makeDeck());setPicked([]);setMatched([]);setMoves(0);setLocked(false);setReaction("idle");setReactionTime(null);setFortune("");setStars([]);setRiddleIndex(Math.floor(Math.random()*riddles.length));setAnswer(null);setPopped([])}
  const won=matched.length===faces.length,riddle=riddles[riddleIndex];
  return <main className="playground-page">
- <header className="playground-nav"><Link href="/" className="playground-brand">aYearOfUss<span>.</span></Link><div className="playground-nav-actions"><button className={`arcade-music-toggle ${musicOn?"playing":""}`} onClick={toggleMusic} aria-pressed={musicOn}>{musicOn?"♫ MUSIC ON":"♫ PLAY THE VIBE"}</button><Link href="/" className="playground-back">↖ BACK TO OUR LITTLE WORLD</Link></div></header>
+ <header className="playground-nav"><Link href="/" className="playground-brand">aYearOfUss<span>.</span></Link><div className="playground-nav-actions"><button className={`arcade-music-toggle ${musicOn?"playing":""}`} onClick={toggleMusic} aria-pressed={musicOn}>{musicOn?"♫ MUSIC ON":autoplayBlocked?"♫ TAP TO ENABLE":"♫ SOUND OFF"}</button><Link href="/" className="playground-back">↖ BACK TO OUR LITTLE WORLD</Link></div></header>
  <section className="playground-hero"><div className="playground-kicker">✳ THE ARCADE IS OPEN · EST. 2026</div><div className="playground-spark spark-left">✳</div><h1>THE <em>PLAY</em><br/>GROUND<span>!</span></h1><p>No menus, no decisions — just one surprise game after another. ♡<br/><span className="music-hint">ORIGINAL ARCADE BEAT · TAP PLAY THE VIBE FOR THE SOUNDTRACK</span></p><div className="arcade-sticker">NO RULES<br/>JUST FUN <b>✦</b></div></section>
  <section className="arcade-wrap"><div className="arcade-progress"><span>YOUR RANDOM ARCADE RUN</span><b>{String(step+1).padStart(2,"0")} <i>/</i> 06</b><div className="arcade-progress-track"><i style={{width:`${(step+1)/games.length*100}%`}}/></div></div>
  <section className="arcade-machine" key={game}>
