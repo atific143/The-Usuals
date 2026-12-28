@@ -30,7 +30,7 @@ export function FriendNoteSection({friendId,friendName}:{friendId:string;friendN
   }
   return <section className="takrim-note-section friend-note-section">
     <h2>Leave a note for me.</h2>
-    <p className="friend-note-context">A little note about ${friendName} and this keepsake.</p>
+    <p className="friend-note-context">A little note about {friendName} and this keepsake.</p>
     <textarea maxLength={500} rows={4} value={message} onChange={e=>{setMessage(e.target.value);if(notice)setNotice("");}} placeholder="Write a little note..." aria-label="Your note"/>
     <div className="takrim-note-actions"><small>{message.length}/500</small><button type="button" onClick={()=>void sendNote()} disabled={sending}>{sending?"Sending...":"Send"}</button></div>
     {notice&&<p className="takrim-note-confirm" role="status">{notice}</p>}
