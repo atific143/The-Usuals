@@ -150,7 +150,7 @@ export default function FriendJourney() {
             <p>THIS ONE'S FOR</p>
             <h1>{friend.name}<span>.</span></h1>
             {friend.short_intro&&<div className="takrim-built-subtitle">{friend.short_intro}</div>}
-            <TakrimStatusBadge/>
+            <TakrimStatusBadge status={friend.friendship_status||"Active"}/>
             <div className="takrim-built-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
           </div>
         </div>
@@ -223,7 +223,7 @@ export default function FriendJourney() {
         <p className="journey-pretitle">THIS ONE'S FOR</p>
         <h1>{friend.name}<span>.</span></h1>
         {friend.short_intro&&<p className="journey-intro">{friend.short_intro}</p>}
-        {!isTakrim&&<TakrimStatusBadge/>}
+        {!isTakrim&&<TakrimStatusBadge status={friend.friendship_status||"Active"}/>}
 
         <div className="journey-scroll">SCROLL THROUGH OUR STORY <span>↓</span></div>
       </div>
