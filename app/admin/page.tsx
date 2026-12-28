@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import {
   ArrowLeft, ArrowUpRight, Camera, Check, ChevronDown, FileHeart, FolderOpen,
-  ImagePlus, LogOut, Plus, Save, Search, Settings2, Trash2, Users, X
+  ImagePlus, LogOut, Mail, Plus, Save, Search, Settings2, Trash2, Users, X
 } from "lucide-react";
 
 type Row = Record<string, any>;
@@ -12,6 +12,7 @@ type Field = { key: string; label: string; type?: "text"|"textarea"|"date"|"numb
 type Section = { key:string; label:string; icon:any; table:string; description:string; fields:Field[] };
 
 const sections: Section[] = [
+  { key:"notes",label:"Notes inbox",icon:Mail,table:"takrim_notes",description:"Private messages left on your friends’ pages.",fields:[] },
   { key:"friends",label:"People",icon:Users,table:"friends",description:"The people who made it into your story.",fields:[
     {key:"name",label:"Name you call them",hint:"This is the name they will type on the homepage."},
     {key:"nickname",label:"Full / other name"},
@@ -316,13 +317,23 @@ export default function Backstage() {
   return <main className="backstage-app">
     <header className="backstage-topbar"><a className="backstage-brand" href="/">aYearOfUss<span>.</span><small> / BACKSTAGE</small></a><div className="backstage-user"><span>ATIF / ADMIN</span><button onClick={()=>db?.auth.signOut()} aria-label="Sign out"><LogOut size={17}/></button></div></header>
     <div className="backstage-layout">
-      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.filter(s=>s.key==="friends"||s.key==="groups").map(s=>{const selected=s.key==="groups"?sectionKey==="groups":sectionKey!=="groups";return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}</nav>
+      <nav className="backstage-sidebar" aria-label="Backstage sections"><div className="backstage-side-title">YOUR LITTLE ARCHIVE</div>{sections.filter(s=>s.key==="friends"||s.key==="groups").map(s=>{const selected=s.key==="groups"?sectionKey==="groups":sectionKey!=="groups";return <button type="button" key={s.key} aria-current={selected?"page":undefined} className={selected?"active":""} onClick={()=>setSectionKey(s.key)}><s.icon size={17}/><span>{s.label}</span></button>})}<button type="button" className={sectionKey==="notes"?"active":""} aria-current={sectionKey==="notes"?"page":undefined} onClick={()=>setSectionKey("notes")}><Mail size={17}/><span>Notes inbox</span></button></nav>
       <section className="backstage-content">
-        {sectionKey!=="groups"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","letters","chaos"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
+        {sectionKey!=="groups"&&sectionKey!=="notes"&&<div className="backstage-people-subnav" aria-label="People management"><span>PEOPLE</span>{sections.filter(s=>["friends","stories","letters","chaos"].includes(s.key)).map(s=><button type="button" key={s.key} className={sectionKey===s.key?"active":""} onClick={()=>setSectionKey(s.key)}>{s.label}</button>)}</div>}
         <div className="backstage-heading"><div><p className="backstage-kicker">THE BACKSTAGE / {active.key.toUpperCase()}</p><h1>{active.label}<span>.</span></h1><p>{active.description}</p></div><div className="backstage-total">{String(rows.length).padStart(2,"0")}<small>IN THE FILES</small></div></div>
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
         {error&&<div className="backstage-error">{error}</div>}
-        <div className="backstage-workspace">
+        {sectionKey==="notes"?<section className="backstage-notes-inbox">
+          <div className="backstage-list-head"><div><span>MESSAGES FROM YOUR FRIENDS</span><h2>Your inbox.</h2></div><button type="button" onClick={()=>void refresh()}><ArrowUpRight size={16}/> Refresh</button></div>
+          <div className="backstage-notes-list">
+            {rows.map(note=>{const sender=friends.find(person=>person.id===note.friend_id);return <article className="backstage-note-card" key={note.id}>
+              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">FOR {sender?.name||"A FRIEND"}</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
+              <p>{note.message}</p>
+              <button type="button" className="backstage-note-delete" disabled={busy} onClick={()=>void removeRecord(note)}><Trash2 size={14}/> Delete message</button>
+            </article>})}
+            {rows.length===0&&<div className="backstage-empty">No notes have arrived yet. They’ll appear here when someone sends one. ♡</div>}
+          </div>
+        </section>:<div className="backstage-workspace">
           <form className="backstage-editor" onSubmit={saveRecord}>
             <div className="backstage-editor-head"><div><span>{editing?"EDITING AN ENTRY":"ADD SOMETHING NEW"}</span><h2>{editing?"Make it better.":"Put it in the story."}</h2></div>{editing&&<button type="button" className="backstage-cancel" onClick={startNew}><X size={16}/> Cancel</button>}</div>
             <div className="backstage-fields">
@@ -372,7 +383,7 @@ export default function Backstage() {
             <button className="backstage-save" disabled={busy||!!uploading}><Save size={17}/>{busy?"SAVING…":editing?"SAVE CHANGES":"SAVE TO THE ARCHIVE"}</button>
           </form>
           <section className="backstage-list"><div className="backstage-list-head"><div><span>ALREADY HERE</span><h2>The files.</h2></div><button onClick={startNew}><Plus size={16}/> New</button></div><div className="backstage-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Find an entry…"/></div><div className="backstage-records">{filtered.map((row,i)=><article key={row.id} className="backstage-record"><div className="backstage-record-no">{String(i+1).padStart(2,"0")}</div><div className="backstage-record-main"><strong>{row.name||row.title||row.slug||"Untitled entry"}</strong><span>{row.slug?"/friends/"+row.slug:row.is_published===true?"PUBLISHED":row.is_published===false?"DRAFT":row.location||row.category||"IN THE ARCHIVE"}</span></div><button onClick={()=>startEdit(row)} aria-label="Edit entry"><Settings2 size={16}/></button><button onClick={()=>removeRecord(row)} aria-label="Delete entry"><Trash2 size={16}/></button></article>)}{filtered.length===0&&<div className="backstage-empty">Nothing here yet. Add the first one. ✳</div>}</div></section>
-        </div>
+        </div>}
         <p className="backstage-bottom-note">SAVE AS YOU GO. PUBLISH WHEN YOU’RE READY. ♡</p>
       </section>
     </div>
