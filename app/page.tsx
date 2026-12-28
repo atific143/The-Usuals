@@ -5,20 +5,21 @@ import { ArrowUpRight, Camera } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 type Friend = { id:string; name:string; slug:string; short_intro:string|null; avatar_url:string|null; is_featured:boolean };
+type Group = { id:string; name:string; slug:string|null; is_published:boolean };
 export default function Home() {
   const [friends,setFriends] = useState<Friend[]>([]);
   const [name,setName] = useState("");
   const [openingFriend,setOpeningFriend] = useState<Friend|null>(null);
   const router = useRouter();
-  const [friendGroups,setFriendGroups] = useState<{friend_id:string;group:{id:string;name:string;slug:string|null;is_published:boolean}|null}[]>([]);
+  const [groups,setGroups] = useState<Group[]>([]);
   const [searched,setSearched] = useState(false);
   const [groupName,setGroupName] = useState("");
   const [groupSearched,setGroupSearched] = useState(false);
   const [voiceNoteOpen,setVoiceNoteOpen] = useState(false);
-  useEffect(()=>{ if(!supabase) return; Promise.all([supabase.from("friends").select("id,name,slug,short_intro,avatar_url,is_featured").eq("is_published",true).order("sort_order"),supabase.from("friend_group_members").select("friend_id,group:friend_groups(id,name,slug,is_published)")]).then(([people,links])=>{setFriends((people.data||[]) as Friend[]);setFriendGroups((links.data||[]) as any[]);}); },[]);
+  useEffect(()=>{ if(!supabase) return; Promise.all([supabase.from("friends").select("id,name,slug,short_intro,avatar_url,is_featured").eq("is_published",true).order("sort_order"),supabase.from("friend_groups").select("id,name,slug,is_published").eq("is_published",true).not("slug","is",null).order("name")]).then(([people,groupRows])=>{setFriends((people.data||[]) as Friend[]);setGroups((groupRows.data||[]) as Group[]);}); },[]);
   function findFriend(e:React.FormEvent){e.preventDefault(); const query=name.trim().toLowerCase(); const match=friends.find(f=>f.name.toLowerCase()===query||f.name.toLowerCase().includes(query)); if(!match){setSearched(true);setOpeningFriend(null);return;} setSearched(false);setOpeningFriend(match);window.setTimeout(()=>router.push(`/friends/${match.slug}`),720);}
-  const publishedGroups=Array.from(new Map(friendGroups.filter(x=>x.group?.is_published&&x.group.slug).map(x=>[x.group!.id,x.group!])).values());
-  const matchingGroups=groupName.trim()?publishedGroups.filter(g=>g.name.toLowerCase().includes(groupName.trim().toLowerCase())):[];
+  const publishedGroups=groups.filter(g=>g.is_published&&g.slug);
+  const matchingGroups=groupName.trim()?publishedGroups.filter(g=>{const q=groupName.trim().toLowerCase();const n=g.name.toLowerCase();if(n.includes(q)||q.includes(n))return true;const qt=q.split(/\\s+/);const nt=n.split(/\\s+/);return qt.every(word=>nt.some(part=>part.includes(word)||word.includes(part)||part.slice(0,5)===word.slice(0,5)));}):[];
   function findGroup(e:React.FormEvent){e.preventDefault();if(matchingGroups.length===1){setGroupSearched(false);router.push(`/groups/${matchingGroups[0].slug}`);return;}if(matchingGroups.length>1){setGroupSearched(false);return;}setGroupSearched(true);}
   return <main>
     <div className="announcement"><span>✳</span> EST. IN THE LAST DAYS OF 2026 <span className="announce-right">A PLACE FOR OUR KIND OF PEOPLE ↗</span></div>
