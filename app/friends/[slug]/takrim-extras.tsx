@@ -2,9 +2,10 @@
 import {useState} from "react";
 import {supabase} from "@/lib/supabase";
 
-export function TakrimStatusBadge() {
-  return <div className="takrim-status-row" aria-label="Friendship status">
-    <strong className="takrim-status status-active">Active</strong>
+export function TakrimStatusBadge({status="Active"}:{status?:string}) {
+  const normalized=status==="No contact but friend"?"no-contact":status==="Closed"?"closed":"active";
+  return <div className="takrim-status-row" aria-label={`Friendship status: ${status}`}>
+    <strong className={`takrim-status status-${normalized}`}>{status}</strong>
   </div>;
 }
 
