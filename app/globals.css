@@ -2336,7 +2336,7 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 .atif-voice-note-button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #df997a}
 .atif-voice-note-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#dc8060;color:#fff;font-size:17px}
 .atif-voice-note-arrow{font-size:16px;color:#c66e50}
-.atif-voice-note-pending{margin:15px 0 0!important;padding:13px 15px;border-left:2px solid #d98b6d;background:#f7eee6;color:#76665e!important;font:italic 14px/1.6 'Playfair Display',serif!important}
+.atif-voice-player{margin:15px 0 0;padding:14px 15px;border-left:2px solid #d98b6d;background:#f7eee6;color:#76665e}.atif-voice-player p{margin:0 0 10px;font:italic 14px/1.6 'Playfair Display',serif}.atif-voice-player audio{display:block;width:100%;max-width:340px;height:38px;accent-color:#c66e50}
 @media(max-width:760px){.atif-voice-note{margin-top:22px}.atif-voice-note-button{max-width:100%;font-size:10px;padding:12px 13px}}
 
 
