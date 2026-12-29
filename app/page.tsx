@@ -56,7 +56,7 @@ export default function Home() {
     <div className="friends-chase-lane" aria-label="Six cartoon friends running together">
       <img
         className="friends-chase-gif"
-        src="/images/chibi-friends-running-transparent-fixed.gif"
+        src="/images/chibi-friends-running.gif"
         alt="Six cartoon friends running together"
         draggable="false"
       />
