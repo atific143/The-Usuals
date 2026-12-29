@@ -63,8 +63,8 @@ export default function Home() {
     </div>
     <style jsx>{`
       .friends-chase-lane{height:190px;width:100%;overflow:hidden;position:relative;display:block;background:transparent;isolation:isolate}
-      .friends-chase-gif{display:block;position:absolute;left:-55%;top:50%;height:145px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:center;flex:none;animation:friends-walk-across 16s linear infinite}
-      @keyframes friends-walk-across{0%{left:-55%;transform:translateY(-50%)}25%{transform:translateY(calc(-50% - 5px))}50%{transform:translateY(calc(-50% + 4px))}75%{transform:translateY(calc(-50% - 4px))}100%{left:100%;transform:translateY(-50%)}}
+      .friends-chase-gif{display:block;position:absolute;left:-100%;top:50%;height:145px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:center;flex:none;animation:friends-walk-across 12s linear infinite}
+      @keyframes friends-walk-across{0%{left:-100%;transform:translateY(-50%)}25%{transform:translateY(calc(-50% - 5px))}50%{transform:translateY(calc(-50% + 4px))}75%{transform:translateY(calc(-50% - 4px))}100%{left:100%;transform:translateY(-50%)}}
       @media(max-width:760px){.friends-chase-lane{height:145px}.friends-chase-gif{height:108px;max-width:88vw;animation-duration:13s}}
       @media(prefers-reduced-motion:reduce){.friends-chase-gif{animation:none;right:50%;top:50%;transform:translate(50%,-50%)}}
     `}</style>
