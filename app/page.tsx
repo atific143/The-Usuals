@@ -62,10 +62,11 @@ export default function Home() {
       />
     </div>
     <style jsx>{`
-      .friends-chase-lane{height:145px;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:flex-end;background:transparent;isolation:isolate}
-      .friends-chase-gif{display:block;height:145px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:right center;flex:none}
-      @media(max-width:760px){.friends-chase-lane{height:108px}.friends-chase-gif{height:108px;max-width:88vw}}
-      @media(prefers-reduced-motion:reduce){.friends-chase-gif{animation:none}}
+      .friends-chase-lane{height:145px;width:100%;overflow:hidden;position:relative;display:block;background:transparent;isolation:isolate}
+      .friends-chase-gif{display:block;position:absolute;left:100%;top:0;height:145px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:center;flex:none;animation:friends-run-across 13s linear infinite}
+      @keyframes friends-run-across{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 100vw))}}
+      @media(max-width:760px){.friends-chase-lane{height:108px}.friends-chase-gif{height:108px;max-width:88vw;animation-duration:11s}}
+      @media(prefers-reduced-motion:reduce){.friends-chase-gif{animation:none;left:50%;transform:translateX(-50%)}}
     `}</style>
     <div className="ticker"><div className="ticker-track"><span>THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span><span aria-hidden="true">THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span></div></div>
 
