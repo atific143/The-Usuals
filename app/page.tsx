@@ -62,11 +62,11 @@ export default function Home() {
       />
     </div>
     <style jsx>{`
-      .friends-chase-lane{height:145px;width:100%;overflow:hidden;position:relative;display:block;background:transparent;isolation:isolate}
-      .friends-chase-gif{display:block;position:absolute;left:100%;top:0;height:145px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:center;flex:none;animation:friends-run-across 13s linear infinite}
-      @keyframes friends-run-across{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 100vw))}}
-      @media(max-width:760px){.friends-chase-lane{height:108px}.friends-chase-gif{height:108px;max-width:88vw;animation-duration:11s}}
-      @media(prefers-reduced-motion:reduce){.friends-chase-gif{animation:none;left:50%;transform:translateX(-50%)}}
+      .friends-chase-lane{height:190px;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:transparent;isolation:isolate;perspective:900px}
+      .friends-chase-gif{display:block;height:125px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:center;flex:none;transform-origin:center bottom;animation:friends-run-toward-viewer 4.8s cubic-bezier(.18,.62,.34,1) infinite}
+      @keyframes friends-run-toward-viewer{0%{transform:translateY(18px) scale(.52);opacity:.45}55%{transform:translateY(0) scale(1.02);opacity:1}100%{transform:translateY(-8px) scale(1.48);opacity:0}}
+      @media(max-width:760px){.friends-chase-lane{height:145px}.friends-chase-gif{height:100px;max-width:88vw;animation-duration:4.8s}}
+      @media(prefers-reduced-motion:reduce){.friends-chase-gif{animation:none;transform:scale(1);opacity:1}}
     `}</style>
     <div className="ticker"><div className="ticker-track"><span>THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span><span aria-hidden="true">THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span></div></div>
 
