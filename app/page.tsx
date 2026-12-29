@@ -143,18 +143,17 @@ export default function Home() {
       </svg>
     </div>
     <style jsx>{`
-      .friends-chase-lane{height:112px;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;background:transparent;isolation:isolate}
-      .friends-chase-art{width:min(900px,94vw);height:100%;overflow:visible;flex:none;animation:friends-run-across 22s linear infinite}
+      .friends-chase-lane{height:112px;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:flex-end;background:transparent;isolation:isolate}
+      .friends-chase-art{width:min(900px,48vw);height:100%;overflow:visible;flex:none;animation:none}
       .chase-pack{transform-box:fill-box;transform-origin:center;animation:friends-bounce .42s ease-in-out infinite alternate}
       .chase-runner{transform-box:fill-box;transform-origin:center bottom;animation:runner-hop .38s ease-in-out infinite alternate}
       .chase-runner:nth-of-type(2){animation-delay:-.09s}.chase-runner:nth-of-type(3){animation-delay:-.18s}.chase-runner:nth-of-type(4){animation-delay:-.27s}.chase-runner:nth-of-type(5){animation-delay:-.12s}.chase-runner:nth-of-type(6){animation-delay:-.22s}
       .leg{transform-box:fill-box;transform-origin:top center;animation:leg-run .24s ease-in-out infinite alternate}
       .leg-b{animation-delay:-.24s}
-      @keyframes friends-run-across{from{transform:translateX(-102%)}to{transform:translateX(102vw)}}
       @keyframes friends-bounce{from{translate:0 2px}to{translate:0 -5px}}
       @keyframes runner-hop{from{translate:0 2px}to{translate:0 -3px}}
       @keyframes leg-run{from{rotate:-17deg}to{rotate:19deg}}
-      @media(max-width:760px){.friends-chase-lane{height:82px}.friends-chase-art{width:760px;max-width:none;animation-duration:18s}}
+      @media(max-width:760px){.friends-chase-lane{height:82px}.friends-chase-art{width:min(760px,100vw);max-width:100%}}
       @media(prefers-reduced-motion:reduce){.friends-chase-art,.chase-pack,.chase-runner,.leg{animation:none!important}.friends-chase-art{transform:none}}
     `}</style>
     <div className="ticker"><div className="ticker-track"><span>THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span><span aria-hidden="true">THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span></div></div>
