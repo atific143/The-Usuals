@@ -30,7 +30,8 @@ const appreciationNotes=[{icon:"🌷",title:"For always being there",message:"Ju
  }
  async function startMusic(){
   const AudioCtx=window.AudioContext;if(!AudioCtx)return;
-  const ctx=audioRef.current??new AudioCtx();audioRef.current=ctx;
+  let ctx=audioRef.current;
+  if(!ctx||ctx.state==="closed"){ctx=new AudioCtx();audioRef.current=ctx;}
   try{await ctx.resume();}catch{setAutoplayBlocked(true);return}
   if(ctx.state!=="running"){setAutoplayBlocked(true);return}
   setAutoplayBlocked(false);
@@ -50,10 +51,10 @@ const appreciationNotes=[{icon:"🌷",title:"For always being there",message:"Ju
  }
  function stopMusic(){if(musicTimer.current)clearInterval(musicTimer.current);musicTimer.current=null;setMusicOn(false);if(audioRef.current)void audioRef.current.suspend();}
  function toggleMusic(){if(musicOn)stopMusic();else void startMusic();}
- useEffect(()=>{void startMusic();return ()=>{if(waitTimer.current)clearTimeout(waitTimer.current);if(mismatchTimer.current)clearTimeout(mismatchTimer.current);if(musicTimer.current)clearInterval(musicTimer.current);if(audioRef.current)void audioRef.current.close()}},[]);
+ useEffect(()=>()=>{if(waitTimer.current)clearTimeout(waitTimer.current);if(mismatchTimer.current)clearTimeout(mismatchTimer.current);if(musicTimer.current)clearInterval(musicTimer.current);if(audioRef.current)void audioRef.current.close()},[]);
  function resetMemory(){if(mismatchTimer.current)clearTimeout(mismatchTimer.current);setDeck(makeDeck());setPicked([]);setMatched([]);setMoves(0);setLocked(false)}
  function flip(card:Card){if(locked||picked.includes(card.id)||matched.includes(card.pair))return;if(!picked.length){setPicked([card.id]);return}const first=deck.find(c=>c.id===picked[0]);setPicked([picked[0],card.id]);setMoves(m=>m+1);setLocked(true);if(first?.pair===card.pair){setMatched(old=>[...old,card.pair]);setPicked([]);setLocked(false);if(matched.length===faces.length-1)finishResult(true)}else mismatchTimer.current=setTimeout(()=>{setPicked([]);setLocked(false)},750)}
- function playResultSound(won:boolean){const ctx=audioRef.current??new window.AudioContext();audioRef.current=ctx;void ctx.resume();const now=ctx.currentTime+.03,notes=won?[523.25,659.25,783.99,1046.5]:[392,349.23,293.66];notes.forEach((freq,i)=>{const delay=i*(won?.13:.19),duration=won?.23:.31,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=won?"triangle":"sine";osc.frequency.setValueAtTime(freq,now+delay);gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(won?.13:.075,now+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+duration);});}
+ async function playResultSound(won:boolean){const AudioCtx=window.AudioContext;if(!AudioCtx)return;let ctx=audioRef.current;if(!ctx||ctx.state==="closed"){ctx=new AudioCtx();audioRef.current=ctx;}try{await ctx.resume();}catch{return}if(ctx.state!=="running")return;const now=ctx.currentTime+.03,notes=won?[523.25,659.25,783.99,1046.5]:[392,349.23,293.66];notes.forEach((freq,i)=>{const delay=i*(won?.13:.19),duration=won?.23:.31,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=won?"triangle":"sine";osc.frequency.setValueAtTime(freq,now+delay);gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(won?.13:.075,now+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+duration);});}
  function finishResult(won:boolean){const key=String(step)+"-"+game;if(lastResultRef.current===key)return;lastResultRef.current=key;playResultSound(won);}
  function startReaction(){if(waitTimer.current)clearTimeout(waitTimer.current);setReactionTime(null);setReaction("waiting");waitTimer.current=setTimeout(()=>{startAt.current=performance.now();setReaction("ready")},1300+Math.random()*3000)}
  function tapReaction(){if(reaction==="waiting"){if(waitTimer.current)clearTimeout(waitTimer.current);setReaction("early");finishResult(false)}else if(reaction==="ready"){const elapsed=Math.round(performance.now()-startAt.current);setReactionTime(elapsed);setReaction("idle");finishResult(elapsed<500)}}
