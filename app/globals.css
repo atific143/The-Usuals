@@ -2688,3 +2688,13 @@ body:not(:has(.journey-page)):not(:has(.backstage-app)) :is(input,textarea)::pla
 .group-search-result span{font-weight:700}
 .group-search-result small{font:9px 'DM Mono',monospace;letter-spacing:.07em;color:#8d687f}
 @media(max-width:640px){.group-search-result{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* Homepage pre-launch beta marker in the open center of the top navigation */
+.nav{position:relative}
+.beta-launch-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border:1px solid #cfc1df;border-radius:999px;background:#f0e9f7;color:#6e5c7f;box-shadow:0 3px 12px #8b78a51c;font:8px 'DM Mono',monospace;letter-spacing:1px}
+.beta-launch-tag strong{font-size:9px;color:#44334f;letter-spacing:1.25px}
+.beta-tag-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#e88b68;box-shadow:0 0 0 3px #e88b6826}
+.beta-tag-divider{height:13px;width:1px;background:#c8bad7;margin:0 2px}
+@media(max-width:760px){.beta-launch-tag{position:static;transform:none;margin-left:auto;margin-right:0;padding:7px 8px;gap:5px;font-size:6px;letter-spacing:.25px}.beta-launch-tag strong{font-size:7px;letter-spacing:.35px}.beta-tag-divider{height:10px}.beta-tag-dot{width:6px;height:6px;flex-basis:6px}.nav{gap:6px!important}.nav-cta{margin-left:0!important;margin-right:0!important;padding:7px 6px!important;font-size:8px!important;gap:4px!important}}
+@media(max-width:390px){.beta-launch-tag{padding:6px 6px;font-size:5px;letter-spacing:0}.beta-launch-tag strong{font-size:6px}.beta-tag-divider{display:none}}
