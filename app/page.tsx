@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Camera } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -15,7 +15,9 @@ export default function Home() {
   const [searched,setSearched] = useState(false);
   const [groupName,setGroupName] = useState("");
   const [groupSearched,setGroupSearched] = useState(false);
-  const [voiceNoteOpen,setVoiceNoteOpen] = useState(false);
+  const voiceAudioRef = useRef<HTMLAudioElement|null>(null);
+  const [voiceNotePlaying,setVoiceNotePlaying] = useState(false);
+  function toggleVoiceNote(){ const audio=voiceAudioRef.current; if(!audio) return; if(audio.paused){ void audio.play().then(()=>setVoiceNotePlaying(true)).catch(()=>setVoiceNotePlaying(false)); } else { audio.pause(); setVoiceNotePlaying(false); } }
   useEffect(()=>{ if(!supabase) return; Promise.all([supabase.from("friends").select("id,name,slug,short_intro,avatar_url,is_featured").eq("is_published",true).order("sort_order"),supabase.from("friend_groups").select("id,name,slug,is_published").eq("is_published",true).not("slug","is",null).order("name")]).then(([people,groupRows])=>{setFriends((people.data||[]) as Friend[]);setGroups((groupRows.data||[]) as Group[]);}); },[]);
   function findFriend(e:React.FormEvent){e.preventDefault(); const query=name.trim().toLowerCase(); const match=friends.find(f=>f.name.toLowerCase()===query||f.name.toLowerCase().includes(query)); if(!match){setSearched(true);setOpeningFriend(null);return;} setSearched(false);setOpeningFriend(match);window.setTimeout(()=>router.push(`/friends/${match.slug}`),720);}
   const publishedGroups=groups.filter(g=>g.is_published&&g.slug);
@@ -34,7 +36,7 @@ export default function Home() {
         <h1>Ordinary days.<br/><em>Extraordinary</em> people<span className="period">.</span></h1>
         <p className="hero-lede">A little corner for the extraordinary people who became aYearOfUss in my life — the ones around today, the ones from another chapter, and everyone who left a little something behind.</p>
         <div className="hero-actions"><a className="button-dark" href="#people">Find your name <ArrowUpRight size={17}/></a><span className="hand-note">come find your little corner in my heart dost! <span>♡</span></span></div>
-        <div className="atif-voice-note"><button type="button" className="atif-voice-note-button" onClick={()=>setVoiceNoteOpen(v=>!v)} aria-expanded={voiceNoteOpen} aria-controls="atif-voice-player"><span className="atif-voice-note-icon">♫</span><span>A voice note from Atif</span><span className="atif-voice-note-arrow">{voiceNoteOpen?"−":"↗"}</span></button>{voiceNoteOpen&&<div className="atif-voice-player" id="atif-voice-player"><p>Ekta chhoto voice note, just for you. ♡</p><audio controls preload="metadata"><source src="/voice-note.mp3" type="audio/mpeg"/>Your browser does not support audio playback.</audio></div>}</div>
+        <div className="atif-voice-note"><button type="button" className="atif-voice-note-button" onClick={toggleVoiceNote} aria-pressed={voiceNotePlaying}><span className="atif-voice-note-icon">{voiceNotePlaying?"Ⅱ":"♫"}</span><span>A voice note from Atif</span><span className="atif-voice-note-arrow">{voiceNotePlaying?"Ⅱ":"▶"}</span></button><audio ref={voiceAudioRef} preload="metadata" onEnded={()=>setVoiceNotePlaying(false)} onPause={()=>setVoiceNotePlaying(false)} onPlay={()=>setVoiceNotePlaying(true)}><source src="/voice-note.mp3" type="audio/mpeg"/>Your browser does not support audio playback.</audio></div>
         <div className="hero-foot"><span>COLLECTED WITH LOVE, NOT IN ORDER</span><span>MY LITTLE ARCHIVE · 2026</span></div>
       </div>
       <div className="hero-art">
