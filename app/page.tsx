@@ -56,15 +56,15 @@ export default function Home() {
     <div className="friends-chase-lane" aria-label="Six cartoon friends running together">
       <img
         className="friends-chase-gif"
-        src="/images/chibi-friends-running.gif"
+        src="/images/chibi-friends-running-transparent-fixed.gif"
         alt="Six cartoon friends running together"
         draggable="false"
       />
     </div>
     <style jsx>{`
-      .friends-chase-lane{height:112px;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:flex-end;background:transparent;isolation:isolate}
-      .friends-chase-gif{display:block;width:min(900px,48vw);height:100%;object-fit:contain;object-position:right center;flex:none}
-      @media(max-width:760px){.friends-chase-lane{height:82px}.friends-chase-gif{width:min(760px,100vw);max-width:100%}}
+      .friends-chase-lane{height:145px;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:flex-end;background:transparent;isolation:isolate}
+      .friends-chase-gif{display:block;height:145px;width:auto;max-width:min(650px,45vw);object-fit:contain;object-position:right center;flex:none}
+      @media(max-width:760px){.friends-chase-lane{height:108px}.friends-chase-gif{height:108px;max-width:88vw}}
       @media(prefers-reduced-motion:reduce){.friends-chase-gif{animation:none}}
     `}</style>
     <div className="ticker"><div className="ticker-track"><span>THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span><span aria-hidden="true">THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span> THE PEOPLE <span>✳</span> THE STORIES <span>✳</span> THE MEMORIES <span>✳</span> THE NONSENSE <span>✳</span></span></div></div>
