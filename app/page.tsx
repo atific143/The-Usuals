@@ -26,6 +26,7 @@ export default function Home() {
         <div className="name-band band-three"><span>RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF</span></div>
         <div className="name-band band-four"><span>RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF</span></div>
         <div className="name-band band-five"><span>RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF</span></div>
+        <div className="name-band band-six"><span>RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF   RAIHAN NUREN TAKRIM DURLOB TANISHA NIJHUM SHAAN HOSSAIN ZARIF SHITAB SAMI ATIHAR RAIYAN RAYAN SIAM MUSTAFIZ TAWSIF</span></div>
       </div>
       <div className="topline"><span className="mini-mark">aYearOfUss<span>.</span></span><span className="status"><i /> TEMPORARILY OFFLINE</span></div>
       <section className="offline-content" aria-labelledby="offline-title">
@@ -52,11 +53,10 @@ export default function Home() {
       <footer className="bottomline"><span>MADE OF PEOPLE · KEPT IN MEMORIES</span><span>WE'LL MEET AGAIN <b>↗</b></span></footer>
       <style jsx>{`
         .closed-screen,.closed-screen *{font-family:'Bowlby One SC',sans-serif}.closed-screen{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,54px);color:#e7f9df;background:#ee8a37;isolation:isolate}
-        .closed-screen:before{content:"";position:absolute;inset:-10%;z-index:0;pointer-events:none;opacity:.55;background:repeating-linear-gradient(130deg,transparent 0 170px,rgba(231,249,223,.58) 171px 175px,transparent 176px 340px)}
         .name-ribbons{position:absolute;inset:-35%;z-index:0;overflow:hidden;pointer-events:none;opacity:.34}
         .name-band{position:absolute;left:-35%;width:190%;height:auto;display:block;overflow:visible;white-space:nowrap;border:0;background:transparent;box-shadow:none;transform:rotate(-45deg);color:rgba(231,249,223,.9);font-size:clamp(25px,4.2vw,62px);line-height:1.1;font-weight:400;letter-spacing:1px;text-shadow:0 3px 16px rgba(70,0,35,.2)}
         .name-band span{display:block;min-width:max-content;animation:name-flow 30s linear infinite;will-change:transform}
-        .band-one{top:7%;}.band-two{top:27%;}.band-three{top:47%;}.band-four{top:67%;}.band-five{top:87%;}
+        .band-one{top:7%;}.band-two{top:27%;}.band-three{top:47%;}.band-four{top:67%;}.band-five{top:87%;}.band-six{top:-13%;}
         .band-two span,.band-four span{animation-direction:reverse;animation-duration:38s}
         @keyframes name-flow{0%{transform:translate3d(-14%,0,0)}50%{transform:translate3d(6%,0,0)}100%{transform:translate3d(-14%,0,0)}}
         @media(prefers-reduced-motion:reduce){.name-band span{animation:none}}
