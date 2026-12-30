@@ -53,11 +53,11 @@ export default function Home() {
       <style jsx>{`
         .closed-screen{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,54px);color:#fff;background:radial-gradient(ellipse at 18% 82%,rgba(255,177,43,.95),transparent 38%),radial-gradient(ellipse at 82% 12%,rgba(184,0,91,.95),transparent 42%),linear-gradient(125deg,#e95a31 0%,#d52b62 48%,#97004e 100%);isolation:isolate}
         .name-ribbons{position:absolute;inset:-35%;z-index:0;overflow:hidden;pointer-events:none;opacity:.34}
-        .name-band{position:absolute;left:-35%;width:170%;height:48px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border:1px solid rgba(255,244,205,.65);background:rgba(255,232,178,.075);box-shadow:0 5px 18px rgba(70,0,35,.08);transform:rotate(-45deg);color:rgba(255,247,222,.9);font-size:clamp(10px,1.15vw,14px);font-weight:900;letter-spacing:2.5px}
-        .name-band span{display:block;min-width:max-content;animation:name-flow 34s linear infinite}
+        .name-band{position:absolute;left:-35%;width:190%;height:auto;display:block;overflow:visible;white-space:nowrap;border:0;background:transparent;box-shadow:none;transform:rotate(-45deg);color:rgba(255,247,222,.94);font-size:clamp(25px,4.2vw,62px);line-height:1.1;font-weight:950;letter-spacing:1px;text-shadow:0 3px 16px rgba(70,0,35,.2)}
+        .name-band span{display:block;min-width:max-content;animation:name-flow 30s ease-in-out infinite}
         .band-one{top:7%;}.band-two{top:27%;}.band-three{top:47%;}.band-four{top:67%;}.band-five{top:87%;}
-        .band-two span,.band-four span{animation-direction:reverse;animation-duration:42s}
-        @keyframes name-flow{0%{transform:translate3d(-12%,0,0) skewY(-2deg)}50%{transform:translate3d(0,7px,0) skewY(2deg)}100%{transform:translate3d(-12%,0,0) skewY(-2deg)}}
+        .band-two span,.band-four span{animation-direction:reverse;animation-duration:38s}
+        @keyframes name-flow{0%{transform:translate3d(-14%,0,0) skewY(-3deg)}25%{transform:translate3d(-4%,12px,0) skewY(2deg)}50%{transform:translate3d(6%,0,0) skewY(-2deg)}75%{transform:translate3d(-4%,-12px,0) skewY(3deg)}100%{transform:translate3d(-14%,0,0) skewY(-3deg)}}
         @media(prefers-reduced-motion:reduce){.name-band span{animation:none}}
         .grain{position:absolute;inset:0;z-index:-1;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
         .topline,.bottomline{display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}.mini-mark{font-size:18px;font-weight:850;letter-spacing:-.8px}.mini-mark span{color:#ffe08a}
