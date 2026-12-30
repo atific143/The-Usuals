@@ -12,7 +12,7 @@ type Field = { key: string; label: string; type?: "text"|"textarea"|"date"|"numb
 type Section = { key:string; label:string; icon:any; table:string; description:string; fields:Field[] };
 
 const sections: Section[] = [
-  { key:"notes",label:"Inbox",icon:Mail,table:"takrim_notes",description:"Private messages left on your friends’ pages.",fields:[] },
+  { key:"notes",label:"Inbox",icon:Mail,table:"site_messages",description:"Messages left on the offline homepage.",fields:[] },
   { key:"visitors",label:"Visitor log",icon:Users,table:"takrim_visitors",description:"See the names visitors have left on the friend page.",fields:[] },
   { key:"friends",label:"People",icon:Users,table:"friends",description:"The people who made it into your story.",fields:[
     {key:"name",label:"Name you call them",hint:"This is the name they will type on the homepage."},
@@ -356,13 +356,13 @@ export default function Backstage() {
         {notice&&<div className="backstage-notice"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
         {error&&<div className="backstage-error">{error}</div>}
         {(sectionKey==="notes"||sectionKey==="visitors")?<section className="backstage-notes-inbox">
-          <div className="backstage-list-head"><div><span>{sectionKey==="notes"?"MESSAGES FROM YOUR FRIENDS":"VISITOR CHECK-INS"}</span><h2>{sectionKey==="notes"?"Your inbox.":"Who stopped by."}</h2></div><button type="button" onClick={()=>void refresh()}><ArrowUpRight size={16}/> Refresh</button></div>
+          <div className="backstage-list-head"><div><span>{sectionKey==="notes"?"MESSAGES FROM THE HOMEPAGE":"VISITOR CHECK-INS"}</span><h2>{sectionKey==="notes"?"Your inbox.":"Who stopped by."}</h2></div><button type="button" onClick={()=>void refresh()}><ArrowUpRight size={16}/> Refresh</button></div>
           <div className="backstage-notes-list">
-            {rows.map(note=>{const sender=friends.find(person=>person.id===note.friend_id);return <article className="backstage-note-card" key={note.id}>
-              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">{sectionKey==="notes"?`FROM ${sender?.name||"A FRIEND"}’S PAGE · FOR ME`:`VISITED ${sender?.name||"FRIEND"}’S PAGE`}</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
+            {rows.map(note=><article className="backstage-note-card" key={note.id}>
+              <div className="backstage-note-top"><div><span className="backstage-note-person">{note.visitor_name?.trim()||"Anonymous"}</span><span className="backstage-note-for">{sectionKey==="notes"?"LEFT ON THE HOMEPAGE":`VISITED ${friends.find(person=>person.id===note.friend_id)?.name||"FRIEND"}’S PAGE`}</span></div><time>{note.created_at?new Date(note.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):""}</time></div>
               {sectionKey==="notes"&&<p>{note.message}</p>}
               <button type="button" className="backstage-note-delete" disabled={busy} onClick={()=>void removeRecord(note)}><Trash2 size={14}/> {sectionKey==="notes"?"Delete message":"Delete visit"}</button>
-            </article>})}
+            </article>)}
             {rows.length===0&&<div className="backstage-empty">{sectionKey==="notes"?"No notes have arrived yet. They’ll appear here when someone sends one. ♡":"No visitor names have been recorded yet."}</div>}
           </div>
         </section>:<div className="backstage-workspace">
