@@ -28,6 +28,7 @@ export default function Home() {
     <header className="nav wrap">
       <a className="wordmark" href="#">aYearOfUss<span>.</span><small> by Atifur Rahman</small></a>
       <div className="beta-launch-tag" aria-label="Beta version, pre-launch testing on 30 December 2026"><span className="beta-tag-dot"/> <strong>BETA VERSION</strong><span className="beta-tag-divider"/> PRE-LAUNCH TEST · 30 DEC 2026</div>
+      <a className="nav-cta" href="/create-corner">Create your corner <ArrowUpRight size={15}/></a>
       <a className="nav-cta" href="#people">Find your place <ArrowUpRight size={15}/></a>
     </header>
 
